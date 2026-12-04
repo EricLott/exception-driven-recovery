@@ -1,0 +1,76 @@
+{
+  "numTotalTestSuites": 1,
+  "numPassedTestSuites": 1,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 4,
+  "numPassedTests": 4,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796421554761,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [],
+          "fullName": "scopes readiness, business reports, issue reads and SSE streams to each authenticated tenant",
+          "status": "passed",
+          "title": "scopes readiness, business reports, issue reads and SSE streams to each authenticated tenant",
+          "duration": 268.55820000000006,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "requires a fresh proof for the correct issuer, body, verb, route, tenant and role",
+          "status": "passed",
+          "title": "requires a fresh proof for the correct issuer, body, verb, route, tenant and role",
+          "duration": 135.84320000000002,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "records operator identity, rejects a cross-tenant ticket, and keeps replay claims across restart",
+          "status": "passed",
+          "title": "records operator identity, rejects a cross-tenant ticket, and keeps replay claims across restart",
+          "duration": 210.36789999999996,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "rejects reused credentials and shared backend origins at configuration time",
+          "status": "passed",
+          "title": "rejects reused credentials and shared backend origins at configuration time",
+          "duration": 2.6385999999999967,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796421555689,
+      "endTime": 1796421556306.6387,
+      "status": "passed",
+      "message": "",
+      "name": "tests/unit/staging-gateway.test.mjs"
+    }
+  ]
+}

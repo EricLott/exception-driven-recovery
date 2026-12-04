@@ -23,10 +23,13 @@ export interface Incident {
     diff?: string
     rootCause?: string
     provider?: string
+    model?: string | null
+    repairSource?: string | null
     agentConfidence?: number | null
     agentRisk?: string
     reason?: string
     checks?: { name: string; passed: boolean; detail?: string }[]
+    deployment?: { ok: boolean; previousSha?: string; activeSha: string; rolledBack: boolean }
     usage?: { inputTokens?: number | null; outputTokens?: number | null; estimatedCost?: number | null } | null
   }
   issue?: unknown
@@ -35,6 +38,7 @@ export interface Incident {
 export interface Operation {
   scenarioId: string
   sha: string
+  readOnly?: boolean
 }
 
 export class ApplicationFault extends Error {
@@ -50,9 +54,9 @@ export function sanitizeFault(value: unknown): Fault {
   const error = value instanceof Error ? value : new Error()
   const name = /^(TypeError|RangeError|SyntaxError|ReferenceError|Error|ContractError|AssertionError)$/.test(error.name)
     ? error.name : 'ApplicationError'
-  const property = /Cannot read properties of (null|undefined)/.exec(error.message)
+  const property = /Cannot read properties of (null|undefined)/.exec(String(error.message).slice(0,512))
   const message = property ? property[0] : 'Application operation failed'
-  const frames = String(error.stack ?? '').split('\n').slice(1, 25).flatMap(line => {
+  const frames = String(error.stack ?? '').slice(0,8192).split('\n').slice(1, 25).flatMap(line => {
     // Keep a compact source suffix. Drop usernames, full URLs, arguments and free-form frame text.
     const match = /(?:^|[\\/\s(])([\w.-]{1,64}\.(?:[cm]?[jt]sx?))(?:(?:\?[^\s):]{0,100})?):(\d{1,7}):(\d{1,7})\)?\s*$/.exec(line)
     if (!match) return []

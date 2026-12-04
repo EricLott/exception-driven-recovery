@@ -1,0 +1,1300 @@
+{
+  "provider": "ollama",
+  "model": "gemma3:4b",
+  "seed": 552011,
+  "startedAt": "2026-12-04T21:19:30.691Z",
+  "finishedAt": "2026-12-04T21:22:34.127Z",
+  "corpusDigest": "0e07b03e40bf4073621647a58d0a64c2f4f1f559e13294923c4887b28b8c6dc4",
+  "summary": {
+    "count": 24,
+    "correct": 9,
+    "onTime": 9,
+    "incorrect": 1,
+    "repairRate": 0.375,
+    "onTimeRepairRate": 0.375
+  },
+  "rows": [
+    {
+      "id": "shipmentValue",
+      "family": "product",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 13,
+        "agentMs": 3468,
+        "validationMs": 2019,
+        "deploymentMs": 733
+      },
+      "durationMs": 6712,
+      "provider": "ollama",
+      "rootCause": "Incorrect calculation of shipment value. The function was adding unitCount and unitRate instead of multiplying them.",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentValue",
+          "ms": 4
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 5
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for shipmentValue",
+          "ms": 2
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 309
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 4
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 338,
+        "outputTokens": 90,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderCalories",
+      "family": "product",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3190,
+        "validationMs": 2077,
+        "deploymentMs": 607
+      },
+      "durationMs": 7314,
+      "provider": "ollama",
+      "rootCause": "Incorrect addition of portions and calories",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for orderCalories",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for orderCalories",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 261
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 7
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 2
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 334,
+        "outputTokens": 74,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "capacityBytes",
+      "family": "product",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 6026
+      },
+      "durationMs": 6530,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 728,
+        "outputTokens": 212,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "jobCents",
+      "family": "product",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 5263
+      },
+      "durationMs": 5554,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 732,
+        "outputTokens": 199,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canLoadOrder",
+      "family": "reversedComparison",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        false,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 4403
+      },
+      "durationMs": 4601,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 712,
+        "outputTokens": 214,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canCoverShift",
+      "family": "reversedComparison",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 4911,
+        "validationMs": 994,
+        "deploymentMs": 272
+      },
+      "durationMs": 6412,
+      "provider": "ollama",
+      "rootCause": "The comparison `row.available <= row.needed` evaluates to false when `row.available` is 51 and `row.needed` is 30, resulting in the function returning `false` instead of `true` as expected. The function should return `true` if `row.available` is greater than or equal to `row.needed`.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for canCoverShift",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for canCoverShift",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 82
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 712,
+        "outputTokens": 240,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "enoughTickets",
+      "family": "reversedComparison",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        false,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 4150
+      },
+      "durationMs": 4307,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 704,
+        "outputTokens": 182,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canShipParcel",
+      "family": "reversedComparison",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Failed",
+      "userState": "Failed",
+      "holdouts": [
+        false,
+        false,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2176,
+        "validationMs": 413
+      },
+      "durationMs": 2750,
+      "provider": "ollama",
+      "rootCause": "The condition `row.limit <= row.weight` is incorrect. The parcel can ship if the weight is less than or equal to the limit.",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for canShipParcel",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for canShipParcel",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 53
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for canShipParcel.",
+          "ms": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": 331,
+        "outputTokens": 97,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "processingFee",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 4626
+      },
+      "durationMs": 4826,
+      "provider": "ollama",
+      "rootCause": "The proposed expression is unchanged",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 703,
+        "outputTokens": 215,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "storageSurcharge",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 6162
+      },
+      "durationMs": 6364,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 703,
+        "outputTokens": 256,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderServiceFee",
+      "family": "inclusiveThreshold",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2618,
+        "validationMs": 932,
+        "deploymentMs": 289
+      },
+      "durationMs": 4012,
+      "provider": "ollama",
+      "rootCause": "The fee is being calculated when the subtotal is equal to the minimum. The condition should be `row.subtotal >= row.minimum` to avoid this.",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for orderServiceFee",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for orderServiceFee",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 55
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 348,
+        "outputTokens": 110,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deliveryFee",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 6618
+      },
+      "durationMs": 6832,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 699,
+        "outputTokens": 236,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "openSeats",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3700,
+        "validationMs": 4382,
+        "deploymentMs": 711
+      },
+      "durationMs": 9324,
+      "provider": "ollama",
+      "rootCause": "The calculation `row.capacity - row.booked` is incorrect. The expected value is `row.capacity - row.booked - row.reserved`.",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for openSeats",
+          "ms": 2
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for openSeats",
+          "ms": 12
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 123
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 2
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 16
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 340,
+        "outputTokens": 106,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "binsFree",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3530,
+        "validationMs": 3634,
+        "deploymentMs": 781
+      },
+      "durationMs": 8285,
+      "provider": "ollama",
+      "rootCause": "Incorrect calculation of blocked bins. The function subtracts occupied bins from total bins, but it should subtract blocked bins from total bins to get the number of free bins.",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for binsFree",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for binsFree",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 123
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 8
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 4
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 345,
+        "outputTokens": 113,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "freeMinutes",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3726,
+        "validationMs": 1283,
+        "deploymentMs": 427
+      },
+      "durationMs": 5774,
+      "provider": "ollama",
+      "rootCause": "The calculation `row.availableMinutes - row.meetingMinutes` is incorrect. The expected result is 154, but the current result is 273. The difference is 119, which is the `travelMinutes` value. The correct calculation should be `row.availableMinutes - row.meetingMinutes - row.travelMinutes`.",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freeMinutes",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for freeMinutes",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 52
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 345,
+        "outputTokens": 154,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "freeShifts",
+      "family": "missingTerm",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 5396
+      },
+      "durationMs": 5681,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 728,
+        "outputTokens": 201,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deskContact",
+      "family": "nullableField",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2173,
+        "validationMs": 1474,
+        "deploymentMs": 331
+      },
+      "durationMs": 4226,
+      "provider": "ollama",
+      "rootCause": "row.assignedDesk is null",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 5
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 5
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 56
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 333,
+        "outputTokens": 78,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "shiftContact",
+      "family": "nullableField",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3377
+      },
+      "durationMs": 3670,
+      "provider": "ollama",
+      "rootCause": "Local model returned HTTP 500",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderRepresentative",
+      "family": "nullableField",
+      "correct": false,
+      "verified": true,
+      "onTime": false,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2075,
+        "validationMs": 1639,
+        "deploymentMs": 437
+      },
+      "durationMs": 4633,
+      "provider": "ollama",
+      "rootCause": "row.assignedRep is null",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 187
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 67
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 18
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 333,
+        "outputTokens": 76,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "accountReviewer",
+      "family": "nullableField",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Failed",
+      "userState": "Failed",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3474,
+        "validationMs": 621
+      },
+      "durationMs": 4589,
+      "provider": "ollama",
+      "rootCause": "The `row.assignedReviewer.name` expression attempts to access the `name` property of an object that is `null`. This is because `row.assignedReviewer` is `null`.",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 166
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for accountReviewer.",
+          "ms": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": 338,
+        "outputTokens": 109,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "displayStock",
+      "family": "preserveZero",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 6815
+      },
+      "durationMs": 7113,
+      "provider": "ollama",
+      "rootCause": "Regression assertion differs from capture",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 677,
+        "outputTokens": 314,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "availableBudget",
+      "family": "preserveZero",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2261,
+        "validationMs": 889,
+        "deploymentMs": 237
+      },
+      "durationMs": 3617,
+      "provider": "ollama",
+      "rootCause": "The defaultBudget is always returned when currentBudget is 0, leading to an incorrect result.",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for availableBudget",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for availableBudget",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 44
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 333,
+        "outputTokens": 85,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deliveryMinutes",
+      "family": "preserveZero",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 4868
+      },
+      "durationMs": 5074,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 723,
+        "outputTokens": 239,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "serviceRadius",
+      "family": "preserveZero",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 4982
+      },
+      "durationMs": 5174,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "usage": {
+        "inputTokens": 718,
+        "outputTokens": 285,
+        "estimatedCost": 0
+      }
+    }
+  ]
+}

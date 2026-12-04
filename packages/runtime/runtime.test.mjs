@@ -21,6 +21,7 @@ test('compiled candidates need independent evidence; failed health checks restor
     approveCandidate: ({ confidence }) => policyAllowed && confidence > 0.9,
   };
   const runtime = await createRuntime(options);
+  await expect(createRuntime(options)).rejects.toThrow('live runtime owner');
   const original = runtime.activeSha();
   expect(() => runtime.invoke(scenario)).toThrow();
   const makeProposal = (content) => ({
@@ -56,6 +57,7 @@ test('compiled candidates need independent evidence; failed health checks restor
     expect(result.ok).toBe(true);
     const rollback = await runtime.deploy(attempt, scenario, result, { failHealth: true });
     expect(rollback.rolledBack, rollback.reason).toBe(true);
+    expect(rollback.rollbackVerified).toBe(true);
     expect(runtime.activeSha()).toBe(original);
     expect(() => runtime.invoke(scenario)).toThrow();
   });
@@ -70,9 +72,12 @@ test('compiled candidates need independent evidence; failed health checks restor
   await run(valid, evidence, async (attempt, result) => {
     expect((await runtime.deploy(attempt, scenario, result)).reason).toContain('active version changed');
   });
+  const deployedSha = runtime.activeSha();
+  await runtime.close();
+  expect(() => runtime.invoke(scenario)).toThrow('closed');
   const reopened = await createRuntime(options);
   expect(reopened.invoke(scenario)).toBe(22);
-  expect(reopened.activeSha()).toBe(runtime.activeSha());
+  expect(reopened.activeSha()).toBe(deployedSha);
   const next = { ...scenario, input: { total: 12, retained: 2, rounded: true }, expected: 14 };
   const nextAttempt = await reopened.begin();
   try {
@@ -86,10 +91,19 @@ test('compiled candidates need independent evidence; failed health checks restor
     await reopened.release(nextAttempt);
   }
   // Simulate a host crash between active ref promotion and its health confirmation.
+  await reopened.close();
   await git(path.join(options.directory, 'repository'), 'update-ref', 'refs/edr/rollback', original);
+  const previousArtifact = path.join(options.directory, 'releases', original, 'bundle.json');
+  const priorBytes = await readFile(previousArtifact);
+  await writeFile(previousArtifact, '{}');
+  await expect(createRuntime(options)).rejects.toThrow('artifact integrity');
+  expect(await readFile(previousArtifact, 'utf8')).toBe('{}');
+  expect(await git(path.join(options.directory, 'repository'), 'rev-parse', 'refs/edr/rollback')).toBe(original);
+  await writeFile(previousArtifact, priorBytes);
   const restored = await createRuntime(options);
   expect(restored.activeSha()).toBe(original);
   expect(() => restored.invoke(scenario)).toThrow();
+  await restored.close();
   // A dirty baseline must never be served as if it matched the recorded SHA.
   await writeFile(path.join(options.directory, 'repository', file), initial.replace('+', '-'));
   await expect(createRuntime(options)).rejects.toThrow('differs from the committed release');

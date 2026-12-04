@@ -1,0 +1,290 @@
+{
+  "startedAt": "2026-12-04T21:51:26.990Z",
+  "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+  "environment": "two isolated containers on one local Docker host",
+  "baselineRead": {
+    "status": 200,
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "output": 29
+  },
+  "fault": {
+    "status": 409,
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "error": "Business operation failed"
+  },
+  "failedHealth": false,
+  "retained": {
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "artifact": "2843d1ddbb596c0359db5b079061f76912848d9adbce250097bd07d7afb0b478",
+    "promoted": false
+  },
+  "standbyRead": {
+    "status": 200,
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "output": 29
+  },
+  "promoted": {
+    "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+    "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+    "promoted": true
+  },
+  "replayed": {
+    "status": 200,
+    "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+    "output": 17
+  },
+  "isolation": [
+    {
+      "uid": 65532,
+      "gid": 65532,
+      "rootReadOnly": true,
+      "osReadable": true,
+      "scratchWriteErrno": "EROFS",
+      "effectiveCaps": "0000000000000000",
+      "noNewPrivileges": true,
+      "networkDevices": [
+        "lo"
+      ],
+      "node": "v22.23.5",
+      "hostname": "da991ce8a1a7",
+      "candidateSha": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+      "bundleSha256": "2843d1ddbb596c0359db5b079061f76912848d9adbce250097bd07d7afb0b478",
+      "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "containerId": "da991ce8a1a72a392d494a96bd05a02134551da9991a1ef0609fe5b1eb6e8520",
+      "network": "none",
+      "mounts": 0,
+      "pidsLimit": 64,
+      "memoryBytes": 268435456,
+      "cpuLimit": 0.5
+    },
+    {
+      "uid": 65532,
+      "gid": 65532,
+      "rootReadOnly": true,
+      "osReadable": true,
+      "scratchWriteErrno": "EROFS",
+      "effectiveCaps": "0000000000000000",
+      "noNewPrivileges": true,
+      "networkDevices": [
+        "lo"
+      ],
+      "node": "v22.23.5",
+      "hostname": "22ebef19913b",
+      "candidateSha": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+      "bundleSha256": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+      "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "containerId": "22ebef19913b5a17be8fb7bb385580b354dfcf400e1e52b056877a083fb1c07a",
+      "network": "none",
+      "mounts": 0,
+      "pidsLimit": 64,
+      "memoryBytes": 268435456,
+      "cpuLimit": 0.5
+    }
+  ],
+  "proposalIsolation": [
+    {
+      "containerName": "edr-stage-agent-87e5802ce8be48bab2a7e752846111a6",
+      "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "network": "none",
+      "readOnly": true,
+      "uid": 1000,
+      "hostMarkerVisible": false,
+      "tokenPresent": false,
+      "writeBlocked": true,
+      "externalInterfaces": 0
+    }
+  ],
+  "audit": {
+    "events": [
+      {
+        "seq": 1,
+        "previous": "",
+        "action": "target-registered",
+        "details": {
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "artifact": "2843d1ddbb596c0359db5b079061f76912848d9adbce250097bd07d7afb0b478"
+        },
+        "hash": "2526b7df322ba10fedbc63495f41c4dc6ab5a6d5ff3eaa375e4415872338a486",
+        "signature": "iu-opZqxlr9ARmhVngYkwf8lw4cPVEZw42RDhP6WBJS5ujJRHt1P1jEOXLyLBp2oPx-H9l_Ht8_8easAS3AABg"
+      },
+      {
+        "seq": 2,
+        "previous": "2526b7df322ba10fedbc63495f41c4dc6ab5a6d5ff3eaa375e4415872338a486",
+        "action": "lease-acquired",
+        "details": {
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "worker": "primary",
+          "epoch": 1,
+          "at": 1796421099517
+        },
+        "hash": "1a349fee7691784f9a93bc610be3764f9be63fa870a5b910fb3201320ae06d60",
+        "signature": "xiEJ8w-_FtedvlK6ecyVsUqoYsZhpz_mWzgMPokyicBtwUufzFwGg-R9FVvItDgPfoDpJKwYLA4Nyc-XMwUTAA"
+      },
+      {
+        "seq": 3,
+        "previous": "1a349fee7691784f9a93bc610be3764f9be63fa870a5b910fb3201320ae06d60",
+        "action": "release-prepared",
+        "details": {
+          "requestId": "failed-preview",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421159516,
+          "worker": "primary",
+          "epoch": 1,
+          "at": 1796421099527
+        },
+        "hash": "77910681d102f4941b5acf8fc0777b4930bdaeb95e86de4bf4af40c57fcbb9e7",
+        "signature": "VvBFLX5piQzXqiwyE9GxFWdUPpamC4eKe2qqq6V4eAqCeSAs7NCYvDX1GqakOcgdAqyvc-NYTJnaOafdpycPCw"
+      },
+      {
+        "seq": 4,
+        "previous": "77910681d102f4941b5acf8fc0777b4930bdaeb95e86de4bf4af40c57fcbb9e7",
+        "action": "lease-acquired",
+        "details": {
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421102647
+        },
+        "hash": "4a195c30180889b5a17e55281433eec6d5810f576814e1be6ab08a8722eaace8",
+        "signature": "GFY9fNZ6zXbFiFMhobYxzQP1FZIxQoH1ClERel0xYjxGiY6HWowhXRIMjWGLjFCaSXpEHZtDN-zBLA00r3FLAQ"
+      },
+      {
+        "seq": 5,
+        "previous": "4a195c30180889b5a17e55281433eec6d5810f576814e1be6ab08a8722eaace8",
+        "action": "release-retained",
+        "details": {
+          "requestId": "failed-preview",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421159516,
+          "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421102658
+        },
+        "hash": "633a3340a5e8d6cfa53dc2b81b0701696122706c9f4210faccecdeb688a92cc8",
+        "signature": "jMzFjXkwMjcBfGkHv7Do0a_q1fUmiwBXN8uRBJQZYZP8rV9l82gMP3zxpwqUPTeTKZshW8njzTleH_Y4x6bwCQ"
+      },
+      {
+        "seq": 6,
+        "previous": "633a3340a5e8d6cfa53dc2b81b0701696122706c9f4210faccecdeb688a92cc8",
+        "action": "release-prepared",
+        "details": {
+          "requestId": "verified-release",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421164306,
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421104306
+        },
+        "hash": "bdda762acfa2e259f2e3d578a6f09a58aa17031312a97603daa2d4c5db0bfd75",
+        "signature": "JkYS4IiyfNMGpmGl5tI_xfrQb_Q1v03qse_ZlLywb5HQ7xVeYxpmnAuta05-0ZxWD2wzZFECx5tKlxixyt_HAg"
+      },
+      {
+        "seq": 7,
+        "previous": "bdda762acfa2e259f2e3d578a6f09a58aa17031312a97603daa2d4c5db0bfd75",
+        "action": "release-promoted",
+        "details": {
+          "requestId": "verified-release",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421164306,
+          "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421104313
+        },
+        "hash": "9cdb523d87aab1cd8be374622589f38fbae5e40cc9bddc1763abed85d5238d47",
+        "signature": "HtGMohgqeT0mZMKj8MSJelyiYvFft6tJhFsnqh8ids89WajJ2uZAqhRC3t71vCVw3Pi1zAaZ5vY0YRBsqBRJDg"
+      }
+    ],
+    "checkpoint": {
+      "seq": 7,
+      "hash": "9cdb523d87aab1cd8be374622589f38fbae5e40cc9bddc1763abed85d5238d47"
+    },
+    "verificationKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEApnMMNx4UVjBTECk8EHUPxp9QBkEZDWxVNlhXHmpRo74=\n-----END PUBLIC KEY-----\n"
+  },
+  "incident": {
+    "id": "EDR-721D1F08-3D0",
+    "state": "Recovered",
+    "phases": {
+      "localizationMs": 2,
+      "agentMs": 2527,
+      "validationMs": 1264,
+      "deploymentMs": 2262
+    },
+    "checks": [
+      {
+        "name": "Original failure",
+        "passed": true,
+        "detail": "Business contract failed for releasedParcels",
+        "ms": 2
+      },
+      {
+        "name": "File policy",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 4
+      },
+      {
+        "name": "Source grammar",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 0
+      },
+      {
+        "name": "Regression red",
+        "passed": true,
+        "detail": "Business contract failed for releasedParcels",
+        "ms": 1
+      },
+      {
+        "name": "TypeScript build",
+        "passed": true,
+        "detail": "1 TypeScript modules compiled",
+        "ms": 167
+      },
+      {
+        "name": "Regression green",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 1
+      },
+      {
+        "name": "Existing tests",
+        "passed": true,
+        "detail": "1 cases passed",
+        "ms": 1
+      },
+      {
+        "name": "Confidence policy",
+        "passed": true,
+        "detail": "Evidence score 0.98 verified independently of the proposal",
+        "ms": 0
+      }
+    ]
+  },
+  "finishedAt": "2026-12-04T21:51:44.327Z"
+}

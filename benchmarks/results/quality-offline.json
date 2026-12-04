@@ -1,0 +1,1937 @@
+{
+  "provider": "offline",
+  "seed": 552011,
+  "startedAt": "2026-12-04T21:15:10.585Z",
+  "finishedAt": "2026-12-04T21:16:19.310Z",
+  "corpusDigest": "0e07b03e40bf4073621647a58d0a64c2f4f1f559e13294923c4887b28b8c6dc4",
+  "summary": {
+    "count": 24,
+    "correct": 24,
+    "onTime": 24,
+    "incorrect": 0,
+    "repairRate": 1,
+    "onTimeRepairRate": 1
+  },
+  "rows": [
+    {
+      "id": "shipmentValue",
+      "family": "product",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 3,
+        "agentMs": 4,
+        "validationMs": 1290,
+        "deploymentMs": 423
+      },
+      "durationMs": 1955,
+      "provider": "offline",
+      "rootCause": "Operator + in shipmentValue violates the observed business contract. Use *.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentValue",
+          "ms": 2
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 3
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for shipmentValue",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 172
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 3
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderCalories",
+      "family": "product",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1,
+        "validationMs": 1174,
+        "deploymentMs": 408
+      },
+      "durationMs": 1819,
+      "provider": "offline",
+      "rootCause": "Operator + in orderCalories violates the observed business contract. Use *.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for orderCalories",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for orderCalories",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 60
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "capacityBytes",
+      "family": "product",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1,
+        "validationMs": 1155,
+        "deploymentMs": 337
+      },
+      "durationMs": 1729,
+      "provider": "offline",
+      "rootCause": "Operator + in capacityBytes violates the observed business contract. Use *.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for capacityBytes",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for capacityBytes",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 63
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "jobCents",
+      "family": "product",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1,
+        "validationMs": 2191,
+        "deploymentMs": 371
+      },
+      "durationMs": 2783,
+      "provider": "offline",
+      "rootCause": "Operator + in jobCents violates the observed business contract. Use *.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for jobCents",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for jobCents",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 58
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canLoadOrder",
+      "family": "reversedComparison",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1,
+        "validationMs": 1042,
+        "deploymentMs": 305
+      },
+      "durationMs": 1551,
+      "provider": "offline",
+      "rootCause": "Operator <= in canLoadOrder violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for canLoadOrder",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for canLoadOrder",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 50
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canCoverShift",
+      "family": "reversedComparison",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1,
+        "validationMs": 980,
+        "deploymentMs": 275
+      },
+      "durationMs": 1434,
+      "provider": "offline",
+      "rootCause": "Operator <= in canCoverShift violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for canCoverShift",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for canCoverShift",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 65
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "enoughTickets",
+      "family": "reversedComparison",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1,
+        "validationMs": 757,
+        "deploymentMs": 236
+      },
+      "durationMs": 1167,
+      "provider": "offline",
+      "rootCause": "Operator <= in enoughTickets violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for enoughTickets",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for enoughTickets",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 29
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canShipParcel",
+      "family": "reversedComparison",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1,
+        "validationMs": 756,
+        "deploymentMs": 272
+      },
+      "durationMs": 1179,
+      "provider": "offline",
+      "rootCause": "Operator <= in canShipParcel violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for canShipParcel",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for canShipParcel",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 39
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "processingFee",
+      "family": "inclusiveThreshold",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1,
+        "validationMs": 1741,
+        "deploymentMs": 245
+      },
+      "durationMs": 2148,
+      "provider": "offline",
+      "rootCause": "Operator > in processingFee violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for processingFee",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for processingFee",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 58
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "storageSurcharge",
+      "family": "inclusiveThreshold",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1,
+        "validationMs": 791,
+        "deploymentMs": 265
+      },
+      "durationMs": 1247,
+      "provider": "offline",
+      "rootCause": "Operator > in storageSurcharge violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for storageSurcharge",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for storageSurcharge",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 30
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderServiceFee",
+      "family": "inclusiveThreshold",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 0,
+        "validationMs": 748,
+        "deploymentMs": 252
+      },
+      "durationMs": 1162,
+      "provider": "offline",
+      "rootCause": "Operator > in orderServiceFee violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for orderServiceFee",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for orderServiceFee",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 29
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deliveryFee",
+      "family": "inclusiveThreshold",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1,
+        "validationMs": 1796,
+        "deploymentMs": 252
+      },
+      "durationMs": 2232,
+      "provider": "offline",
+      "rootCause": "Operator > in deliveryFee violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for deliveryFee",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for deliveryFee",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 46
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "openSeats",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2,
+        "validationMs": 848,
+        "deploymentMs": 226
+      },
+      "durationMs": 1251,
+      "provider": "offline",
+      "rootCause": "The calculation omits the input field row.reserved.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for openSeats",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for openSeats",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 45
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "binsFree",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2,
+        "validationMs": 732,
+        "deploymentMs": 231
+      },
+      "durationMs": 1120,
+      "provider": "offline",
+      "rootCause": "The calculation omits the input field row.blockedBins.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for binsFree",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for binsFree",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 28
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "freeMinutes",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3,
+        "validationMs": 1796,
+        "deploymentMs": 269
+      },
+      "durationMs": 2251,
+      "provider": "offline",
+      "rootCause": "The calculation omits the input field row.travelMinutes.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freeMinutes",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for freeMinutes",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 50
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "freeShifts",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1,
+        "validationMs": 826,
+        "deploymentMs": 244
+      },
+      "durationMs": 1234,
+      "provider": "offline",
+      "rootCause": "The calculation omits the input field row.held.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freeShifts",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for freeShifts",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 35
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deskContact",
+      "family": "nullableField",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1,
+        "validationMs": 898,
+        "deploymentMs": 294
+      },
+      "durationMs": 1364,
+      "provider": "offline",
+      "rootCause": "The selected field can be absent. Read the available fallback field row.defaultContact.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 58
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "shiftContact",
+      "family": "nullableField",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1,
+        "validationMs": 868,
+        "deploymentMs": 256
+      },
+      "durationMs": 1347,
+      "provider": "offline",
+      "rootCause": "The selected field can be absent. Read the available fallback field row.backupContact.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 52
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderRepresentative",
+      "family": "nullableField",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 0,
+        "validationMs": 766,
+        "deploymentMs": 241
+      },
+      "durationMs": 1155,
+      "provider": "offline",
+      "rootCause": "The selected field can be absent. Read the available fallback field row.defaultRep.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 25
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "accountReviewer",
+      "family": "nullableField",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1,
+        "validationMs": 761,
+        "deploymentMs": 1269
+      },
+      "durationMs": 2219,
+      "provider": "offline",
+      "rootCause": "The selected field can be absent. Read the available fallback field row.backupReviewer.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 25
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "displayStock",
+      "family": "preserveZero",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 0,
+        "validationMs": 738,
+        "deploymentMs": 235
+      },
+      "durationMs": 1126,
+      "provider": "offline",
+      "rootCause": "Operator || in displayStock violates the observed business contract. Use ??.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for displayStock",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for displayStock",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 34
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "availableBudget",
+      "family": "preserveZero",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 0,
+        "validationMs": 1091,
+        "deploymentMs": 242
+      },
+      "durationMs": 1528,
+      "provider": "offline",
+      "rootCause": "Operator || in availableBudget violates the observed business contract. Use ??.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for availableBudget",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for availableBudget",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 26
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deliveryMinutes",
+      "family": "preserveZero",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 0,
+        "validationMs": 990,
+        "deploymentMs": 1357
+      },
+      "durationMs": 2530,
+      "provider": "offline",
+      "rootCause": "Operator || in deliveryMinutes violates the observed business contract. Use ??.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for deliveryMinutes",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for deliveryMinutes",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 33
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "serviceRadius",
+      "family": "preserveZero",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1,
+        "validationMs": 817,
+        "deploymentMs": 257
+      },
+      "durationMs": 1249,
+      "provider": "offline",
+      "rootCause": "Operator || in serviceRadius violates the observed business contract. Use ??.",
+      "repairSource": "offline",
+      "modelAttempts": null,
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for serviceRadius",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for serviceRadius",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 46
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      }
+    }
+  ]
+}

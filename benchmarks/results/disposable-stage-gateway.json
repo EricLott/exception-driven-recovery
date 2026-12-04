@@ -1,0 +1,297 @@
+{
+  "startedAt": "2026-12-04T21:53:53.757Z",
+  "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+  "environment": "two isolated containers on one local Docker host",
+  "crossTenantStatus": 401,
+  "baselineRead": {
+    "status": 200,
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "output": 29
+  },
+  "fault": {
+    "status": 409,
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "error": "Business operation failed"
+  },
+  "failedHealth": false,
+  "retained": {
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "artifact": "2843d1ddbb596c0359db5b079061f76912848d9adbce250097bd07d7afb0b478",
+    "promoted": false
+  },
+  "standbyRead": {
+    "status": 200,
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "output": 29
+  },
+  "operatorApprovalStatus": 200,
+  "reusedApprovalStatus": 409,
+  "promoted": {
+    "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+    "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+    "promoted": true
+  },
+  "replayed": {
+    "status": 200,
+    "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+    "output": 17
+  },
+  "isolation": [
+    {
+      "uid": 65532,
+      "gid": 65532,
+      "rootReadOnly": true,
+      "osReadable": true,
+      "scratchWriteErrno": "EROFS",
+      "effectiveCaps": "0000000000000000",
+      "noNewPrivileges": true,
+      "networkDevices": [
+        "lo"
+      ],
+      "node": "v22.23.5",
+      "hostname": "aae73c850807",
+      "candidateSha": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+      "bundleSha256": "2843d1ddbb596c0359db5b079061f76912848d9adbce250097bd07d7afb0b478",
+      "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "containerId": "aae73c850807cc7163dbc7812fbea04eee2124422df5c5da21b195aad61bb093",
+      "network": "none",
+      "mounts": 0,
+      "pidsLimit": 64,
+      "memoryBytes": 268435456,
+      "cpuLimit": 0.5
+    },
+    {
+      "uid": 65532,
+      "gid": 65532,
+      "rootReadOnly": true,
+      "osReadable": true,
+      "scratchWriteErrno": "EROFS",
+      "effectiveCaps": "0000000000000000",
+      "noNewPrivileges": true,
+      "networkDevices": [
+        "lo"
+      ],
+      "node": "v22.23.5",
+      "hostname": "c7d78b5a1d56",
+      "candidateSha": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+      "bundleSha256": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+      "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "containerId": "c7d78b5a1d56edfc1ece55d02622ff24162c7ff645dd601091790acaa8b08264",
+      "network": "none",
+      "mounts": 0,
+      "pidsLimit": 64,
+      "memoryBytes": 268435456,
+      "cpuLimit": 0.5
+    }
+  ],
+  "proposalIsolation": [
+    {
+      "containerName": "edr-stage-agent-a249e1c6e09e40219fface702c1722e2",
+      "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "network": "none",
+      "readOnly": true,
+      "uid": 1000,
+      "hostMarkerVisible": false,
+      "tokenPresent": false,
+      "writeBlocked": true,
+      "externalInterfaces": 0
+    }
+  ],
+  "onlineLedgerRestore": {
+    "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+    "checkpointVerified": true
+  },
+  "audit": {
+    "events": [
+      {
+        "seq": 1,
+        "previous": "",
+        "action": "target-registered",
+        "details": {
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "artifact": "2843d1ddbb596c0359db5b079061f76912848d9adbce250097bd07d7afb0b478"
+        },
+        "hash": "2526b7df322ba10fedbc63495f41c4dc6ab5a6d5ff3eaa375e4415872338a486",
+        "signature": "vx4v1YPBtdWbnK_SzzTJvwmeaX5TnbbnC-a2tgYTywKVKfDEhveJr_xlj1PERXCTUVnLvFkf0D-tcKlGpEl4Cw"
+      },
+      {
+        "seq": 2,
+        "previous": "2526b7df322ba10fedbc63495f41c4dc6ab5a6d5ff3eaa375e4415872338a486",
+        "action": "lease-acquired",
+        "details": {
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "worker": "primary",
+          "epoch": 1,
+          "at": 1796421262149
+        },
+        "hash": "6ac5cb00d0f6c2c06c1284eb91eea642ec64b05e9dd4f81f678483c09fa958b6",
+        "signature": "XQ1TlbQPKfKyQ9OZ2AZGMQcZGr-IDuA2n9KxRa-gxuKYOp1m8urVrUq8bkqAq-IMdgVDOL78hLOrv0xWk9TkBw"
+      },
+      {
+        "seq": 3,
+        "previous": "6ac5cb00d0f6c2c06c1284eb91eea642ec64b05e9dd4f81f678483c09fa958b6",
+        "action": "release-prepared",
+        "details": {
+          "requestId": "failed-preview",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421322147,
+          "worker": "primary",
+          "epoch": 1,
+          "at": 1796421262159
+        },
+        "hash": "3f0f3b571339c6ff79c52201b1628e053b8ce2a1e08853b4c90a5fd3d675b86e",
+        "signature": "y3ck0NBPm-ALnKH1Vre5c-hsfltwTewxgdb7oN2RxkdFfFelzR7ggAd4xaLBzNGZn99ESpB5q1AZbTkr8sfvBw"
+      },
+      {
+        "seq": 4,
+        "previous": "3f0f3b571339c6ff79c52201b1628e053b8ce2a1e08853b4c90a5fd3d675b86e",
+        "action": "lease-acquired",
+        "details": {
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421266094
+        },
+        "hash": "86875d5e70f681ab4740bbbeeb81e797f17fe719b4654fdb87af27052274635f",
+        "signature": "l2Og-Pjkz6U3NyZ0XN8pbFlAIN-AU0HeBF3FDJ_WXX92-S60PqQ27DyokH60gBkJP3QePX0CskWcHvbaEC0eDA"
+      },
+      {
+        "seq": 5,
+        "previous": "86875d5e70f681ab4740bbbeeb81e797f17fe719b4654fdb87af27052274635f",
+        "action": "release-retained",
+        "details": {
+          "requestId": "failed-preview",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421322147,
+          "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421266115
+        },
+        "hash": "6c4d854583442346ff2a779659832e83803a01461f0714b04768f5ed29c89216",
+        "signature": "kEy0EtAY2ZoioHPtYrSMSTUMmT0FnlbeWahXT_zbPUJ9rWq3vUE4kRRZEOHnO5kHMtu_d8xgdH4mqWyDZ0W9AQ"
+      },
+      {
+        "seq": 6,
+        "previous": "6c4d854583442346ff2a779659832e83803a01461f0714b04768f5ed29c89216",
+        "action": "release-prepared",
+        "details": {
+          "requestId": "verified-release",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421333279,
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421273327
+        },
+        "hash": "309e2e058c878671a9a527ef795127374b1cb9c5eea0378e08e5bc0870bfdb6b",
+        "signature": "rrEik8-TFU0PnaB1nGOfyDWyD-uPG_UOuCZDZvDE6R_sGZ6vse-9oUNqr24xk23dFSbR4c4U2Ac1et8YPgyIAA"
+      },
+      {
+        "seq": 7,
+        "previous": "309e2e058c878671a9a527ef795127374b1cb9c5eea0378e08e5bc0870bfdb6b",
+        "action": "release-promoted",
+        "details": {
+          "requestId": "verified-release",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421333279,
+          "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421273405
+        },
+        "hash": "3627a28f4832ed460de3bba79968f5c84673620d9894942f41cea35d2f72ea12",
+        "signature": "V_u5gC9j8hYILuha7x2aCysrMbnU56_koPHmSp6rZqJG7mXsJxqgnme1eG3kJQeNWzs07_Kbfn7EtOpR-kCaAQ"
+      }
+    ],
+    "checkpoint": {
+      "seq": 7,
+      "hash": "3627a28f4832ed460de3bba79968f5c84673620d9894942f41cea35d2f72ea12"
+    },
+    "verificationKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAriv/1ekaS+7UKrbSpGKNC3OdJUZuK4ZCW/pWos8E9Tw=\n-----END PUBLIC KEY-----\n"
+  },
+  "incident": {
+    "id": "EDR-FF9EAAA4-291",
+    "state": "Recovered",
+    "phases": {
+      "localizationMs": 4,
+      "agentMs": 6173,
+      "validationMs": 1997,
+      "deploymentMs": 13631
+    },
+    "checks": [
+      {
+        "name": "Original failure",
+        "passed": true,
+        "detail": "Business contract failed for releasedParcels",
+        "ms": 1
+      },
+      {
+        "name": "File policy",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 57
+      },
+      {
+        "name": "Source grammar",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 0
+      },
+      {
+        "name": "Regression red",
+        "passed": true,
+        "detail": "Business contract failed for releasedParcels",
+        "ms": 83
+      },
+      {
+        "name": "TypeScript build",
+        "passed": true,
+        "detail": "1 TypeScript modules compiled",
+        "ms": 204
+      },
+      {
+        "name": "Regression green",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 1
+      },
+      {
+        "name": "Existing tests",
+        "passed": true,
+        "detail": "1 cases passed",
+        "ms": 1
+      },
+      {
+        "name": "Confidence policy",
+        "passed": true,
+        "detail": "Evidence score 0.98 verified independently of the proposal",
+        "ms": 0
+      }
+    ]
+  },
+  "finishedAt": "2026-12-04T21:54:33.721Z"
+}

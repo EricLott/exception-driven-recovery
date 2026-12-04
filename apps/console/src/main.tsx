@@ -4,8 +4,8 @@ import { Button, FluentProvider, makeStyles, tokens, webDarkTheme, webLightTheme
 import { Apps20Regular, Branch20Regular, ChevronRight16Regular, Grid20Regular, Pulse24Regular } from '@fluentui/react-icons'
 import { createRecoverySdk, subscribe, type Incident, type Operation } from '../../../packages/sdk/src'
 import { RecoveryBoundary } from '../../../packages/sdk/src/RecoveryBoundary'
-import { loadReplay, loadSession, observeIncident, saveSession, type Session } from '../../../packages/sdk/src/session'
-import { formatDuration, request, type Dashboard } from './api'
+import { loadReplay, loadSession, observeIncident, saveSession, type ReplayTicket, type Session } from '../../../packages/sdk/src/session'
+import { formatDuration, request, ServiceError, type Dashboard } from './api'
 import { BusinessApp, RecoveryCard, throwApplicationFault, type RunResult } from './BusinessApp'
 import { Overview } from './Overview'
 import './styles.css'
@@ -15,7 +15,8 @@ const useStyles = makeStyles({
   brand: { display: 'grid', placeItems: 'center', width: '40px', height: '40px', borderRadius: tokens.borderRadiusLarge,
     backgroundColor: tokens.colorBrandBackground, color: tokens.colorNeutralForegroundOnBrand },
 })
-const empty: Dashboard = { incidents: [], scenarios: [], activeSha: '', slaMs: 120000 }
+const empty: Dashboard = { incidents: [], scenarios: [], activeSha: '', slaMs: 120000, totalIncidents:0,
+  metrics:{states:{},recovered:0,recoveryDurationMsSum:0,withinSlaRecovered:0} }
 const route = () => location.hash === '#application' ? 'application' : 'overview'
 const to = (view: string) => { location.hash = view === 'application' ? 'application' : 'overview' }
 function pending(operation: Operation, slaMs: number): Session {
@@ -105,29 +106,34 @@ function Console() {
     return () => clearTimeout(timer)
   },[session,setLocalSession])
 
-  const execute = useCallback(async (id: string, wasReplay: boolean) => {
+  const execute = useCallback(async (id: string, ticket?: ReplayTicket) => {
     if (!id) return
-    setBusy(true); setReplayed(wasReplay); setResult(null); setServiceError('')
+    setBusy(true); setReplayed(!!ticket); setResult(null); setServiceError('')
     let responses: RunResult[]
     try {
-      const operation = () => request<RunResult>('/api/run',{scenarioId:id})
-      responses = id === 'concurrent' && !wasReplay ? await Promise.all([operation(),operation()]) : [await operation()]
-    } catch {
-      setBusy(false); setServiceError('The local service could not run the operation. Try again when the service reconnects.'); return
+      const operation = () => request<RunResult>('/api/run',{scenarioId:id,replay:ticket})
+      responses = id === 'concurrent' && !ticket ? await Promise.all([operation(),operation()]) : [await operation()]
+    } catch (error) {
+      setBusy(false)
+      if (ticket && error instanceof ServiceError && error.status === 409)
+        setServiceError('Automatic replay stopped. The service could not confirm the corrected release for incident ' + ticket.incidentId + '.')
+      else setServiceError('The local service could not run the operation. Try again when the service reconnects.')
+      return
     }
     setBusy(false)
     for (const response of responses) {
-      if (response.ok) setResult(response)
-      else if (wasReplay) setServiceError('The operation still failed on the promoted release. The automatic replay has stopped.')
+      if (ticket && response.sha !== ticket.targetSha) setServiceError('The release changed during replay. Check incident ' + ticket.incidentId + '.')
+      else if (response.ok) setResult(response)
+      else if (ticket) setServiceError('The operation still failed on the promoted release. Check incident ' + ticket.incidentId + '.')
       // Surface the business exception to the global SDK, as an unhandled application rejection.
-      else void Promise.resolve().then(() => throwApplicationFault(response,id))
+      else void Promise.resolve().then(() => throwApplicationFault(response,id,context.current.data.scenarios.find(s=>s.id===id)?.readOnly === true))
     }
   },[])
   const startedReplay = useRef(false)
   useEffect(() => {
     if (replay && data.scenarios.length && !startedReplay.current) {
       startedReplay.current = true
-      void execute(replay.scenarioId,true)
+      void execute(replay.scenarioId,replay)
     }
   },[data.scenarios.length,replay,execute])
   function closeRecovery() {
@@ -149,7 +155,7 @@ function Console() {
         {loading ? <p role="status">Loading the local workspace…</p> :
         <RecoveryBoundary key={boundaryKey} capture={error=>void sdk.capture(error)} fallback={session ? <RecoveryCard session={session} close={closeRecovery}/> : <p role="status">Opening incident…</p>}>
         {view === 'overview' ? <Overview data={data} openApp={()=>to('application')}/> : <BusinessApp data={data} enabled={enabled} setEnabled={value=>{localStorage.setItem('edr:enabled',String(value));setEnabledState(value)}}
-          session={session} close={closeRecovery} selected={selected} select={id=>{setSelected(id);setResult(null);setServiceError('')}} run={()=>void execute(data.scenarios.find(s=>s.id===selected)?.id ?? data.scenarios[0]?.id,false)}
+          session={session} close={closeRecovery} selected={selected} select={id=>{setSelected(id);setResult(null);setServiceError('')}} run={()=>void execute(data.scenarios.find(s=>s.id===selected)?.id ?? data.scenarios[0]?.id)}
           result={result} busy={busy} replayed={replayed} serviceError={serviceError}/>}</RecoveryBoundary>}
       </main><footer>Local environment<span>Recovery SLA · {formatDuration(data.slaMs)}</span></footer>
     </div></div>

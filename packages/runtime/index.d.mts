@@ -1,6 +1,6 @@
 import type { BusinessCase, RepairProposal } from '../repair/index.mjs';
 import type { ApproveCandidate, LocalizationEvidence, PatchSize, ValidateCandidate, ValidationCheck } from './policy.mjs';
-import type { RunCase, StageInstance } from './staging.mjs';
+import type { ReleaseArtifact, RunCase, StageInstance } from './staging.mjs';
 
 export interface RuntimeOptions {
   directory: string;
@@ -45,12 +45,27 @@ export interface DeploymentResult {
   previousSha?: string;
   staged?: boolean;
   rolledBack: boolean;
+  rollbackVerified?: boolean;
+  recoveryPending?: boolean;
+  cleanupWarning?: string;
   reason: string;
 }
 
 export interface RecoveryRuntime {
   readonly baselineSha: string;
   activeSha(): string;
+  activeArtifact(): ReleaseArtifact;
+  /** For an external deployment target, verify its serving revision and the
+   * original read-only business contract before reconciling an interrupted job. */
+  confirmDeployment?(request: {
+    candidateSha: string;
+    previousSha: string;
+    scenario: BusinessCase;
+  }): Promise<boolean>;
+  /** False when the release requires rollback recovery or the runtime is closed. */
+  recoveryReady(): boolean;
+  /** Wait for active operations and release exclusive ownership of the data directory. */
+  close(): Promise<void>;
   invoke: RunCase;
   begin(sha?: string): Promise<Worktree>;
   release(attempt: Worktree): Promise<void>;

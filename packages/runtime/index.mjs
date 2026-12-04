@@ -8,7 +8,8 @@ import * as catalog from '../../sample/catalog.mjs';
 import { compile, loadBuild } from './build.mjs';
 import { assessEvidence, screenProposal } from './policy.mjs';
 import { stage } from './staging.mjs';
-import { git, verifyTree } from './git.mjs';
+import { git, verifyTree, refTransaction } from './git.mjs';
+import { ownDirectory, verifiedBundle, releaseArtifact } from './releases.mjs';
 
 const defaultSample = fileURLToPath(new URL('../../sample/application/', import.meta.url));
 const activeRef = 'refs/edr/active', pendingRef = 'refs/edr/rollback';
@@ -52,7 +53,43 @@ async function inspectSources(directory) {
   return sources;
 }
 
-export async function createRuntime({
+export async function createRuntime(options) {
+  const directory = path.resolve(options.directory);
+  await mkdir(directory, { recursive: true });
+  const unlock = ownDirectory(directory);
+  try {
+    const engine = await initialize(options);
+    const pending = new Set();
+    let closed;
+    function guard() { if (closed) throw new Error('The release runtime is closed.'); }
+    function track(fn) {
+      return (...args) => {
+        guard();
+        const operation = Promise.resolve().then(() => fn(...args));
+        pending.add(operation);
+        operation.then(() => pending.delete(operation), () => pending.delete(operation));
+        return operation;
+      };
+    }
+    return Object.freeze({
+      baselineSha: engine.baselineSha, activeSha() { guard(); return engine.activeSha(); },
+      activeArtifact() { guard(); return engine.activeArtifact(); },
+      recoveryReady: () => !closed && engine.recoveryReady(),
+      invoke(test) { guard(); return engine.invoke(test); },
+      begin: track(engine.begin), release: track(engine.release),
+      validate: track(engine.validate), deploy: track(engine.deploy),
+      close() {
+        closed ??= Promise.allSettled([...pending]).then(unlock);
+        return closed;
+      },
+    });
+  } catch (error) {
+    unlock();
+    throw error;
+  }
+}
+
+async function initialize({
   directory, sampleRoot = defaultSample, existingTests = catalog.existingTests,
   permittedFiles = catalog.permittedFiles, validateCandidate, approveCandidate, stageInstance = stage,
 }) {
@@ -60,6 +97,7 @@ export async function createRuntime({
   const buildsDirectory = path.join(data, 'releases');
   const permit = new Set(permittedFiles);
   await mkdir(seed, { recursive: true });
+  if (!(await lstat(seed)).isDirectory()) throw new Error('Invalid release repository directory.');
   if (!(await exists(path.join(seed, '.git')))) {
     if ((await readdir(seed)).length) throw new Error('A new deployment repository must be empty.');
     const sources = await inspectSources(sampleRoot);
@@ -69,24 +107,29 @@ export async function createRuntime({
     await git(seed, 'add', '--', '.');
     await git(seed, 'commit', '--quiet', '-m', 'Application baseline');
   }
+  if (!(await lstat(path.join(seed, '.git'))).isDirectory()) throw new Error('Invalid release repository metadata.');
   const baselineSha = await git(seed, 'rev-parse', 'refs/heads/baseline');
-  let active = await git(seed, 'rev-parse', '--verify', activeRef).catch(() => null);
-  if (!active) {
-    await git(seed, 'update-ref', activeRef, baselineSha, '0'.repeat(40));
-    active = baselineSha;
-  }
-  // An interrupted local promotion restores the last healthy ref before accepting traffic.
-  const pending = await git(seed, 'rev-parse', '--verify', pendingRef).catch(() => null);
-  if (pending) {
-    await git(seed, 'update-ref', activeRef, pending, active);
-    await git(seed, 'update-ref', '-d', pendingRef, pending);
-    active = pending;
-  }
+  const getRef = (ref) => git(seed, 'for-each-ref', '--format=%(objectname)', ref);
+  const selected = await getRef(activeRef), pending = await getRef(pendingRef);
+  if (pending && (!selected || (selected !== pending && await git(seed, 'rev-parse', selected + '^') !== pending)))
+    throw new Error('Rollback journal does not match the promoted release. Manual review is required.');
+  let active = pending || selected || baselineSha;
   const worktrees = path.join(data, 'w');
   await mkdir(worktrees, { recursive: true });
+  if (!(await lstat(worktrees)).isDirectory()) throw new Error('Invalid worktree directory.');
+  // Only the owner can reach startup. Remove abandoned runtime-generated worktrees
+  // registered by Git and located directly inside this release's worktree directory.
+  const listing = await git(seed, 'worktree', 'list', '--porcelain', '-z');
+  for (const entry of listing.split('\0').filter(e => e.startsWith('worktree '))) {
+    const location = path.resolve(entry.slice('worktree '.length));
+    const relative = path.relative(worktrees, location);
+    if (/^r[a-zA-Z0-9]{6}$/.test(relative)) await git(seed, 'worktree', 'remove', '--force', location);
+  }
   const attempts = new WeakMap();
   const accepted = new WeakMap();
+  let recoveryPending = false;
   async function begin(sha = active) {
+    if (recoveryPending) throw new Error('The pending rollback requires restart and verification.');
     if (!shaPattern.test(sha)) throw new Error('Invalid deployed revision.');
     // mkdtemp reserves an empty, unique directory. Short paths also fit Git for Windows.
     const location = await mkdtemp(path.join(worktrees, 'r'));
@@ -96,36 +139,39 @@ export async function createRuntime({
     return attempt;
   }
   async function release(attempt) {
-    if (!attempts.has(attempt)) return;
-    await git(seed, 'worktree', 'remove', '--force', attempt.path);
-    attempts.delete(attempt);
+    const record = attempts.get(attempt);
+    if (!record) return;
+    if (record.phase === 'validating') throw new Error('Cannot release a worktree during validation.');
+    record.removal ??= git(seed, 'worktree', 'remove', '--force', attempt.path)
+      .then(() => { attempts.delete(attempt); })
+      .catch(error => { delete record.removal; throw error; });
+    await record.removal;
   }
-  let currentApp;
-  async function materialize(revision, build) {
-    // Serialize the actual compiler output. Verify the stored bytes again when loading a release.
-    const serialized = JSON.stringify(build.modules);
-    const destination = path.join(buildsDirectory, revision, 'bundle.json');
-    await mkdir(path.dirname(destination), { recursive: true });
-    await writeFile(destination, serialized, 'utf8');
-    const stored = await readFile(destination, 'utf8');
-    if (hash(serialized) !== hash(stored)) throw new Error('Release artifact integrity failure.');
-    return { ...build, modules: JSON.parse(stored) };
-  }
-  {
-    const initial = active === baselineSha ? null : await begin(active);
+  async function healthyRelease(revision, install = false) {
+    const initial = revision === baselineSha ? null : await begin(revision);
     try {
       const sources = await inspectSources(initial?.path ?? seed);
       const tests = await savedRegressions(initial?.path ?? seed);
-      await verifyTree(seed, active, { ...sources, ...tests });
-      const built = await materialize(active, compile(sources));
-      currentApp = loadBuild(built, sources);
+      await verifyTree(seed, revision, { ...sources, ...tests });
+      const built = await verifiedBundle(buildsDirectory, revision, compile(sources), install);
+      const app = loadBuild(built, sources);
+      for (const test of existingTests) app(test);
+      for (const test of Object.values(tests)) app(JSON.parse(test));
+      const parent = revision === baselineSha ? null : await git(seed, 'rev-parse', revision + '^');
+      return { app, artifact: releaseArtifact(revision, parent, sources, built) };
     } finally {
       if (initial) await release(initial);
     }
   }
+  let current = await healthyRelease(active, !selected);
+  if (!selected) await refTransaction(seed, ['create ' + activeRef + ' ' + active]);
+  if (pending) await refTransaction(seed, [
+    'update ' + activeRef + ' ' + pending + ' ' + selected,
+    'delete ' + pendingRef + ' ' + pending,
+  ]);
   async function validate(attempt, scenario, proposal, diagnostic) {
     const record = attempts.get(attempt);
-    if (record?.phase !== 'open') throw new Error('An open isolated worktree is required.');
+    if (record?.phase !== 'open' || record.removal) throw new Error('An open isolated worktree is required.');
     record.phase = 'validating';
     const checks = [];
     let diff = '', patchSize = { files: 0, added: 0, removed: 0, lines: 0 }, confidence = 0;
@@ -223,6 +269,8 @@ export async function createRuntime({
       return result;
     } catch (error) {
       return { ok: false, decision, confidence, risk: decision === 'Escalated' ? 'high' : 'elevated', checks, diff, patchSize, reason: message(error) };
+    } finally {
+      record.phase = 'finished';
     }
   }
   let queue = Promise.resolve();
@@ -232,30 +280,46 @@ export async function createRuntime({
     accepted.delete(result);
     const previous = await git(seed, 'rev-parse', activeRef);
     if (previous !== attempt.sha) return { ok: false, rolledBack: false, activeSha: active, reason: 'The active version changed before promotion.' };
-    const built = await materialize(candidate.sha, candidate.build);
+    const built = await verifiedBundle(buildsDirectory, candidate.sha, candidate.build, true);
     const app = loadBuild(built, candidate.sources);
-    const instance = await stageInstance(app, [candidate.regression, ...existingTests.slice(0, 1)]);
-    let promoted = false, pending = false;
+    const artifact = releaseArtifact(candidate.sha, previous, candidate.sources, built);
+    const instance = await stageInstance(app, [candidate.regression, ...existingTests.slice(0, 1)], artifact);
+    let promoted = false, outcome;
     try {
-      if (!(await instance.health())) throw new Error('Staging health check failed.');
-      await git(seed, 'update-ref', pendingRef, previous, '0'.repeat(40));
-      pending = true;
-      await git(seed, 'update-ref', activeRef, candidate.sha, previous);
+      if (await instance.health() !== true) throw new Error('Staging health check failed.');
+      await refTransaction(seed, ['create ' + pendingRef + ' ' + previous,
+        'update ' + activeRef + ' ' + candidate.sha + ' ' + previous]);
       promoted = true;
       if (failHealth) instance.fail();
-      if (!(await instance.health())) throw new Error('Post-promotion health check returned HTTP 503.');
-      await git(seed, 'update-ref', '-d', pendingRef, previous);
-      pending = false;
-      currentApp = app;
+      if (await instance.health() !== true) throw new Error('Post-promotion health check failed.');
+      await verifiedBundle(buildsDirectory, candidate.sha, candidate.build);
+      await refTransaction(seed, ['verify ' + activeRef + ' ' + candidate.sha, 'delete ' + pendingRef + ' ' + previous]);
+      current = { app, artifact };
       active = candidate.sha;
-      return { ok: true, activeSha: active, previousSha: previous, staged: true, rolledBack: false, reason: 'Staging and post-promotion health checks passed.' };
+      outcome = { ok: true, activeSha: active, previousSha: previous, staged: true, rolledBack: false, reason: 'Staging and post-promotion health checks passed.' };
     } catch (error) {
-      if (promoted) await git(seed, 'update-ref', activeRef, previous, candidate.sha);
-      if (pending) await git(seed, 'update-ref', '-d', pendingRef, previous);
-      return { ok: false, activeSha: active, previousSha: previous, staged: true, rolledBack: promoted, reason: message(error) };
+      if (promoted) {
+        // Keep the journal if the previous release cannot be verified. Startup retries recovery.
+        try {
+          const restored = await healthyRelease(previous);
+          await refTransaction(seed, ['update ' + activeRef + ' ' + previous + ' ' + candidate.sha,
+            'delete ' + pendingRef + ' ' + previous]);
+          current = restored;
+        } catch (restoreError) {
+          recoveryPending = true;
+          outcome = { ok: false, activeSha: active, previousSha: previous, staged: true, rolledBack: false,
+            rollbackVerified: false, recoveryPending: true, reason: 'Rollback needs review. ' + message(restoreError) };
+        }
+      }
+      outcome ??= { ok: false, activeSha: active, previousSha: previous, staged: true,
+        rolledBack: promoted, rollbackVerified: promoted, reason: message(error) };
     } finally {
-      await instance.close();
+      // Cleanup happens after the transaction. A shutdown error cannot undo a committed promotion.
+      try { await instance.close(); } catch (error) {
+        if (outcome) outcome.cleanupWarning = message(error);
+      }
     }
+    return outcome;
   }
   function deploy(attempt, scenario, validation, { failHealth = false } = {}) {
     const candidate = accepted.get(validation);
@@ -264,6 +328,7 @@ export async function createRuntime({
     queue = next.catch(() => {});
     return next;
   }
-  return Object.freeze({ baselineSha, activeSha: () => active, invoke: (fixture) => currentApp(fixture),
+  return Object.freeze({ baselineSha, activeSha: () => active, recoveryReady: () => !recoveryPending,
+    activeArtifact: () => current.artifact, invoke: (fixture) => current.app(fixture),
     begin, release, validate, deploy });
 }

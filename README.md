@@ -57,6 +57,8 @@ Try **Duplicate receiving failures** in the local app to see two reports share o
 
 The offline agent searches a small set of TypeScript business-rule edits. Its median correct recovery took **2.74 seconds**. On a separate berth-capacity defect, it passed **10/10 hidden cases** after repair. The local model escalated that case. These results measure a small, controlled set of business rules with a trusted expected result for each reported input. [Benchmark methods, all five configurations, and raw results](BENCHMARKS.md)
 
+A newer local pipeline recovered **29/29 business-rule cases within 120 seconds**, with zero incorrect promotions in those cases. The bounded solver authored every patch. Qwen selected the patch in 20 cases, and the solver chose the patch after a verified fallback in nine. Separate controls escalated a protected edit, rejected a regression, and rolled back a failed release. [Independent repair assessment](docs/repair-grade.md)
+
 ## Run the checks or extend the lab
 
 | Command | Purpose |
@@ -78,6 +80,10 @@ Start with a synthetic issue and let Copilot triage it. Keep the repository's ow
 
 ### Production readiness
 
-The architecture has clear boundaries for separating incident intake, repair workers, validation, and release control. The implementation runs on one local host, uses SQLite, and limits automatic repair to a small set of TypeScript business expressions. The benchmark covers a small set of synthetic failures. It provides evidence about those repairs and user recovery times. Enterprise throughput, failover, and safety on unfamiliar production incidents remain unmeasured.
+Two reviewers scored the **disposable enterprise staging profile 92/100** using a synthetic dispatch service on one Docker host. The drill passed signed release approval, tenant isolation, a worker takeover, post-failover request replay, and live release-ledger restore. It measured 80 authenticated reads during the restore drill. Whole-host recovery, customer workloads, and independent operation of audit and release controls still need a target-specific pilot. [Staging assessment](docs/staging-enterprise-grade.md)
 
 Start an enterprise pilot in observation mode. Let the service owner review triage and repair proposals before using the existing release process. Before expanding deployment authority, verify durable queues and worker coordination, tenant and credential isolation, approval and audit controls, and rollback under load. Measure incorrect promotions and recovery within the user deadline on incidents outside the demo catalog. [Enterprise integration and failure cases](docs/github-reference-architecture.md)
+
+[Repair evaluation](docs/repair-grade.md) · [Enterprise readiness assessment](docs/enterprise-grade.md)
+
+Use the [disposable staging drill](staging/README.md) to test signed approvals, tenant-scoped requests, worker takeover, and replay through the deployed version on a local Docker Engine.

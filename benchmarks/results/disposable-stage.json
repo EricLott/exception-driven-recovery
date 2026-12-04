@@ -1,0 +1,286 @@
+{
+  "startedAt": "2026-12-04T21:50:02.411Z",
+  "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+  "environment": "two isolated containers on one local Docker host",
+  "baselineRead": {
+    "status": 200,
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "output": 29
+  },
+  "fault": {
+    "status": 409,
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "error": "Business operation failed"
+  },
+  "failedHealth": false,
+  "retained": {
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "artifact": "2843d1ddbb596c0359db5b079061f76912848d9adbce250097bd07d7afb0b478",
+    "promoted": false
+  },
+  "standbyRead": {
+    "status": 200,
+    "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+    "output": 29
+  },
+  "promoted": {
+    "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+    "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+    "promoted": true
+  },
+  "replayed": {
+    "status": 200,
+    "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+    "output": 17
+  },
+  "isolation": [
+    {
+      "uid": 65532,
+      "gid": 65532,
+      "rootReadOnly": true,
+      "effectiveCaps": "0000000000000000",
+      "noNewPrivileges": true,
+      "networkDevices": [
+        "lo"
+      ],
+      "node": "v22.23.5",
+      "hostname": "c03169c549a4",
+      "candidateSha": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+      "bundleSha256": "2843d1ddbb596c0359db5b079061f76912848d9adbce250097bd07d7afb0b478",
+      "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "containerId": "c03169c549a4926a0336605c79725d96cd34aabe9a2c400b7895fe5f4a9cdb0e",
+      "network": "none",
+      "mounts": 0,
+      "pidsLimit": 64,
+      "memoryBytes": 268435456,
+      "cpuLimit": 0.5
+    },
+    {
+      "uid": 65532,
+      "gid": 65532,
+      "rootReadOnly": true,
+      "effectiveCaps": "0000000000000000",
+      "noNewPrivileges": true,
+      "networkDevices": [
+        "lo"
+      ],
+      "node": "v22.23.5",
+      "hostname": "3a05529bcd6e",
+      "candidateSha": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+      "bundleSha256": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+      "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "containerId": "3a05529bcd6ef5253c582e21cf2604a996e4651f6de2508385833f7ff67e07d8",
+      "network": "none",
+      "mounts": 0,
+      "pidsLimit": 64,
+      "memoryBytes": 268435456,
+      "cpuLimit": 0.5
+    }
+  ],
+  "proposalIsolation": [
+    {
+      "containerName": "edr-stage-agent-0a4ad7df437e4d338b6871adcee6296e",
+      "imageId": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+      "network": "none",
+      "readOnly": true,
+      "uid": 1000,
+      "hostMarkerVisible": false,
+      "tokenPresent": false,
+      "writeBlocked": true,
+      "externalInterfaces": 0
+    }
+  ],
+  "audit": {
+    "events": [
+      {
+        "seq": 1,
+        "previous": "",
+        "action": "target-registered",
+        "details": {
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "artifact": "2843d1ddbb596c0359db5b079061f76912848d9adbce250097bd07d7afb0b478"
+        },
+        "hash": "2526b7df322ba10fedbc63495f41c4dc6ab5a6d5ff3eaa375e4415872338a486",
+        "signature": "Y8LcmOVFY6TdySVxmY_uJkuS_9NH7YKyAAay5UmhxSutjn55g3aoEJkBIA04iWZ7s2XML4jn2xas0w-9aPOABQ"
+      },
+      {
+        "seq": 2,
+        "previous": "2526b7df322ba10fedbc63495f41c4dc6ab5a6d5ff3eaa375e4415872338a486",
+        "action": "lease-acquired",
+        "details": {
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "worker": "primary",
+          "epoch": 1,
+          "at": 1796421017337
+        },
+        "hash": "9a5b20debe21d9c9addbc3d88bb5dea93e1b8d1e8ee8341a5b361947109e8cdd",
+        "signature": "qFMM9DS49-2S1ND4qfoRHkexfwHFHEn03k-8UgxMUffwTFoqGv6E6847KQIamsJyY-Q2uBMmkTtvXQUpt5BdBg"
+      },
+      {
+        "seq": 3,
+        "previous": "9a5b20debe21d9c9addbc3d88bb5dea93e1b8d1e8ee8341a5b361947109e8cdd",
+        "action": "release-prepared",
+        "details": {
+          "requestId": "failed-preview",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421077336,
+          "worker": "primary",
+          "epoch": 1,
+          "at": 1796421017347
+        },
+        "hash": "b8129d8e128500f69ad197d2390e24d3db67230a79581728ea952a9228b29793",
+        "signature": "6_AM0R2DMkSP_SntsnEvuoAAhcfMBkARggTa4Znn6WdWSqAdGYtdipFJCvOXiKKSiq8eZbQgqUdUJjdMWX9mDw"
+      },
+      {
+        "seq": 4,
+        "previous": "b8129d8e128500f69ad197d2390e24d3db67230a79581728ea952a9228b29793",
+        "action": "lease-acquired",
+        "details": {
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421021971
+        },
+        "hash": "d50e5e19ba51b98bf52df23c9497cf393368fdfea641a8fa46e5df134033b128",
+        "signature": "c-C5ykLUvlnNCw4W1hCNC9UVB53RaheTVJe0jMSbS2qNTmh7oryd7f3cqHUdO3AO10UPBeSHaCWPv7ha9f3JDA"
+      },
+      {
+        "seq": 5,
+        "previous": "d50e5e19ba51b98bf52df23c9497cf393368fdfea641a8fa46e5df134033b128",
+        "action": "release-retained",
+        "details": {
+          "requestId": "failed-preview",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421077336,
+          "revision": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421021976
+        },
+        "hash": "cbc9c9b6a81e2d18deba12cb4f40294d764ecac8ebd96d9de8f93723cc1f794a",
+        "signature": "C2D0UmJ939ec__j0FzCS1KW2f8j_JxvZmLxFixWAfQ_Zol3d1lIG0DEC1AB9HayU1Hl_g0VZ3D08tDXEYCIcCw"
+      },
+      {
+        "seq": 6,
+        "previous": "cbc9c9b6a81e2d18deba12cb4f40294d764ecac8ebd96d9de8f93723cc1f794a",
+        "action": "release-prepared",
+        "details": {
+          "requestId": "verified-release",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421083969,
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421023971
+        },
+        "hash": "13752fa4184fe5495eccb2d70360eac7101719014941ff3437d27542c7bf19f0",
+        "signature": "mgjF6uEN6-awx8sNl-rzgM4mrEVcon1IrLDZTmz69jxJ8K7eRZazp5FdJihLuJZLVflQ4skpNtRxuyWzHCFqCg"
+      },
+      {
+        "seq": 7,
+        "previous": "13752fa4184fe5495eccb2d70360eac7101719014941ff3437d27542c7bf19f0",
+        "action": "release-promoted",
+        "details": {
+          "requestId": "verified-release",
+          "tenant": "dispatch-demo",
+          "target": "staging",
+          "previous": "8c08907c78801bf9c36f6499f18a0de9e117dc47",
+          "candidate": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "artifact": "2eed053d76fd611d1adc1d7482c90d2f9bbb91d0897593e8009cdc6f1c72595d",
+          "operator": "dispatch-release-owner",
+          "expiresAt": 1796421083969,
+          "revision": "90be27a1ebc1f197e01409cdac49fcc1fba2fe0a",
+          "worker": "standby",
+          "epoch": 2,
+          "at": 1796421023976
+        },
+        "hash": "75539634a6d958aea94a30ec5a057f5b1c099ad84c6de00a13befaef157c1818",
+        "signature": "Kh_OzO9QDwD30C99Shdevmowd8_Hk3C_aKvh0QBsDjfb-mqXv8mp-nmrVlh3vLv0XrYoD8zPYoNAci-E-LPMBQ"
+      }
+    ],
+    "checkpoint": {
+      "seq": 7,
+      "hash": "75539634a6d958aea94a30ec5a057f5b1c099ad84c6de00a13befaef157c1818"
+    },
+    "verificationKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAD3HPNLST8zyIOa9uFChg/tIc022xdal6TJ+ACXy8lAQ=\n-----END PUBLIC KEY-----\n"
+  },
+  "incident": {
+    "id": "EDR-3A351B6E-FAC",
+    "state": "Recovered",
+    "phases": {
+      "localizationMs": 21,
+      "agentMs": 2966,
+      "validationMs": 1092,
+      "deploymentMs": 2553
+    },
+    "checks": [
+      {
+        "name": "Original failure",
+        "passed": true,
+        "detail": "Business contract failed for releasedParcels",
+        "ms": 1
+      },
+      {
+        "name": "File policy",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 4
+      },
+      {
+        "name": "Source grammar",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 0
+      },
+      {
+        "name": "Regression red",
+        "passed": true,
+        "detail": "Business contract failed for releasedParcels",
+        "ms": 1
+      },
+      {
+        "name": "TypeScript build",
+        "passed": true,
+        "detail": "1 TypeScript modules compiled",
+        "ms": 140
+      },
+      {
+        "name": "Regression green",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 1
+      },
+      {
+        "name": "Existing tests",
+        "passed": true,
+        "detail": "1 cases passed",
+        "ms": 2
+      },
+      {
+        "name": "Confidence policy",
+        "passed": true,
+        "detail": "Evidence score 0.98 verified independently of the proposal",
+        "ms": 0
+      }
+    ]
+  },
+  "finishedAt": "2026-12-04T21:50:24.037Z"
+}

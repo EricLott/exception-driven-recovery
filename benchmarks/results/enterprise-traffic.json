@@ -1,0 +1,39 @@
+{
+  "recordedAt": "2026-12-04T21:26:49.107Z",
+  "clients": 4,
+  "requestsPerClient": 80,
+  "pauseBetweenRequestsMs": 200,
+  "durationMs": 31942,
+  "observedReplayMs": 22169,
+  "blockedStreams": 11,
+  "results": [
+    {
+      "operation": "health",
+      "successfulRequests": 80,
+      "medianMs": 51.3,
+      "p95Ms": 385.5,
+      "maxMs": 1439
+    },
+    {
+      "operation": "dashboard",
+      "successfulRequests": 80,
+      "medianMs": 47.8,
+      "p95Ms": 516.8,
+      "maxMs": 2582.5
+    },
+    {
+      "operation": "metrics",
+      "successfulRequests": 80,
+      "medianMs": 41.8,
+      "p95Ms": 474.8,
+      "maxMs": 2579.2
+    },
+    {
+      "operation": "business-read",
+      "successfulRequests": 80,
+      "medianMs": 59.8,
+      "p95Ms": 502,
+      "maxMs": 2602.9
+    }
+  ]
+}

@@ -10,6 +10,7 @@ This repository is a single-user, loopback research environment. Run it with syn
 - Every repair begins in a detached Git worktree. The host checks the exact file allowlist, protected domains, unchanged imports and public declarations, a restricted TypeScript syntax tree, the regression, the compiler output and the test suite. The runtime checks source integrity when binding a release to a Git revision. Application source cannot change policy, tests, repository configuration or deployment commands through the patch protocol.
 - The sample can deploy a limited set of business expressions. Authentication, authorization, secrets, deployment settings and database schemas are outside the permitted scope. A proposal confidence value cannot authorize deployment.
 - The stage listens on a temporary loopback port. A local Git ref records the active release. Failed post-promotion health checks restore the previous ref. Competing workers cannot replace a newer active revision.
+- The release guard follows dependencies of protected business rules and blocks repairs that add the captured string result as a literal. The service can report incidents or validate candidates with deployment disabled. Browser replay requires a declared read-only operation, a matching incident and candidate, and the exact active release.
 
 ## Operational limits
 

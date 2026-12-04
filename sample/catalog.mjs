@@ -1,7 +1,7 @@
 // Trusted demo driver. The repair provider receives one observed contract and
 // a ranked source slice. Benchmark labels and existing tests stay in the host.
 const record = (id, name, description, operation, path, input, expected, options = {}) => ({
-  id, name, description, operation, path, input, expected, expectedPaths: [path], ...options,
+  id, name, description, operation, path, input, expected, readOnly: true, expectedPaths: [path], ...options,
 });
 
 export const scenarios = [

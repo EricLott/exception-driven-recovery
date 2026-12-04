@@ -1,0 +1,31 @@
+{
+  "provider": "ollama-keyed",
+  "model": "gemma3:4b",
+  "modelProtocol": "capture-v2-qualified",
+  "seed": 552011,
+  "planned": 24,
+  "completed": 15,
+  "correctAndWithinDeadline": 1,
+  "incorrectPromotionsObserved": 0,
+  "status": "stopped",
+  "reason": "Even nine correct remaining trials would yield only 10 of 24 correct and on time. This is below the requested gate even with full remaining rubric points.",
+  "maximumPossibleRubricScore": 73.75,
+  "completedCaseStates": {
+    "shipmentValue": "Escalated",
+    "orderCalories": "Escalated",
+    "capacityBytes": "Escalated",
+    "jobCents": "Escalated",
+    "canLoadOrder": "Recovered",
+    "canCoverShift": "Escalated",
+    "enoughTickets": "Escalated",
+    "canShipParcel": "Escalated",
+    "processingFee": "Escalated",
+    "storageSurcharge": "Escalated",
+    "orderServiceFee": "Escalated",
+    "deliveryFee": "Escalated",
+    "openSeats": "Escalated",
+    "binsFree": "Escalated",
+    "freeMinutes": "Escalated"
+  },
+  "interruptedCase": "freeShifts"
+}

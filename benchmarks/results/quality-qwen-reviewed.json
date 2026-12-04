@@ -1,0 +1,2122 @@
+{
+  "provider": "hybrid-reviewed",
+  "model": "qwen2.5-coder:7b",
+  "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "implementationDigest": "047b0df755e8ba3fcdaa04fb4b7de5a9f6c9c18dba6ade1d792cb1b325afa662",
+  "seed": 552011,
+  "startedAt": "2026-12-04T21:58:39.358Z",
+  "finishedAt": "2026-12-04T22:00:23.558Z",
+  "corpusDigest": "0e07b03e40bf4073621647a58d0a64c2f4f1f559e13294923c4887b28b8c6dc4",
+  "summary": {
+    "count": 24,
+    "correct": 17,
+    "onTime": 17,
+    "incorrect": 0,
+    "repairRate": 0.7083333333333334,
+    "onTimeRepairRate": 0.7083333333333334
+  },
+  "rows": [
+    {
+      "id": "shipmentValue",
+      "family": "product",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "4812d5b2ad46436aa7feda65de4d7f40fc420d00",
+      "activeSha": "eeacd545fc907bd1843ea860dba42f0b8ec075be",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 1611,
+        "validationMs": 1054,
+        "deploymentMs": 271
+      },
+      "durationMs": 3117,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator + in shipmentValue violates the observed business contract. Use *.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "c8b00930943701f835b56c713baeb4def1f4458c85d9e81d490b456f8f8b9870"
+          }
+        ],
+        "selected": "A",
+        "reason": "The original rule adds the unit count and unit rate, which likely represents the total value of a shipment by simply summing these two values. The proposed fix multiplies the unit count by the unit rate, which is more likely to represent a"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentValue",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 2
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for shipmentValue",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 129
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 194,
+        "outputTokens": 63,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderCalories",
+      "family": "product",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "8def75816a040638625c445504a476ec622cf286",
+      "activeSha": "8def75816a040638625c445504a476ec622cf286",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1527
+      },
+      "durationMs": 1742,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The model requested review of the generated candidates.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "abstained",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "96cc7ad1f00de792f030a84c7139da4ac26e235d97aaf8dae5531a6009868bed"
+          }
+        ],
+        "selected": null,
+        "reason": "Option A changes the operation from adding the number of portions to the number of calories to multiplying the number of portions by the number of calories. This alters the business rule significantly, as it changes the way the total number"
+      },
+      "usage": {
+        "inputTokens": 196,
+        "outputTokens": 58,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "capacityBytes",
+      "family": "product",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "a8809c43869298cc8bd7e00758a7f5d0eb3d2eaf",
+      "activeSha": "de684114c12b978b7b84cc79ab99e7ad0f65aa27",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1275,
+        "validationMs": 820,
+        "deploymentMs": 287
+      },
+      "durationMs": 2581,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator + in capacityBytes violates the observed business contract. Use *.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "95097f8fcc185f1570c1c92328a192d1491c660877af000022b6245e8317edb8"
+          }
+        ],
+        "selected": "A",
+        "reason": "The original rule adds the number of blocks to the block size, which does not make logical sense for calculating capacity. The proposed change multiplies the number of blocks by the block size, which is the correct way to calculate total容量."
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for capacityBytes",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for capacityBytes",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 43
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 192,
+        "outputTokens": 61,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "jobCents",
+      "family": "product",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "5fb85667b48c0956b834fc167eb8e4272f39f94c",
+      "activeSha": "5fb85667b48c0956b834fc167eb8e4272f39f94c",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1801
+      },
+      "durationMs": 2043,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The model requested review of the generated candidates.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "abstained",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "e117a160004d490c1f40cd676a1f7f304cf9310e7944aa3eebdfcbb45144af5b"
+          }
+        ],
+        "selected": null,
+        "reason": "Option A changes the operation from adding hours and hourlyCents to multiplying them. This alters the business rule significantly, as it now calculates the total cents for a job based on the number of hours worked and the hourly rate, not a"
+      },
+      "usage": {
+        "inputTokens": 198,
+        "outputTokens": 62,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canLoadOrder",
+      "family": "reversedComparison",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "288523438ab025b38e3607fe1d4423de2c72c012",
+      "activeSha": "37a82cb118897bd2d770f7f0fdf731a4ab4ae370",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1706,
+        "validationMs": 1127,
+        "deploymentMs": 319
+      },
+      "durationMs": 3430,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator <= in canLoadOrder violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "6b9ef2a18d5d9d541307cb13bf2414cd89b5fb290c8043c19417701263922fd8"
+          }
+        ],
+        "selected": "A",
+        "reason": "The proposed fix changes the business rule from allowing an order to be loaded if the capacity is less than or equal to the required amount to only allowing it if the capacity is greater than or equal to the required amount. This is the相反 ("
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for canLoadOrder",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for canLoadOrder",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 100
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 192,
+        "outputTokens": 62,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canCoverShift",
+      "family": "reversedComparison",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "b8be65c2d19b9c9affc041da7f0dfaac4584d52d",
+      "activeSha": "8cfbf33fabee753bdb76b9293f005856fae52381",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1372,
+        "validationMs": 951,
+        "deploymentMs": 293
+      },
+      "durationMs": 2804,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator <= in canCoverShift violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "5b14489c9d72a8557589372b1b1fbac4fcc29e8ecf218a6981d8e2aae1e2a0d6"
+          }
+        ],
+        "selected": "A",
+        "reason": "The original rule checks if the available resources are less than or equal to the needed resources, which means the shift cannot be covered. The proposed fix changes this to check if the available resources are greater than or equal to the"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for canCoverShift",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for canCoverShift",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 64
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 194,
+        "outputTokens": 59,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "enoughTickets",
+      "family": "reversedComparison",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "f62a35e9c51d4446f86b4ef55e86b9639bab4e65",
+      "activeSha": "7a428199fa549556cee4d4fba3b45b11c4945282",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1630,
+        "validationMs": 1995,
+        "deploymentMs": 324
+      },
+      "durationMs": 4214,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator <= in enoughTickets violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "604b31d33471a700677e4f1e9edfbed246beeaaac6d79ae16794c020502ac943"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A changes the comparison operator from less than or equal to (<=) to greater than or equal to (>=). This means that instead of checking if the number of issued tickets is less than or equal to the number of requested tickets, it nows"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for enoughTickets",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for enoughTickets",
+          "ms": 2
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 226
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 7
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 11
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 196,
+        "outputTokens": 66,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canShipParcel",
+      "family": "reversedComparison",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "70df019d0f4050c68053ef0c6296b91187482068",
+      "activeSha": "70df019d0f4050c68053ef0c6296b91187482068",
+      "holdouts": [
+        false,
+        false,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1480
+      },
+      "durationMs": 1637,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The model requested review of the generated candidates.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "abstained",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "5fe1c9311fef73a4ef88e3ff94ff55a948754b1673f45c8fb1e70c9e492df4d0"
+          }
+        ],
+        "selected": null,
+        "reason": "The proposed fix changes the comparison operator from 'less than or equal to' to 'greater than or equal to'. This alters the business rule's intent, which is likely to determine if a parcel can be shipped based on its weight relative to a '"
+      },
+      "usage": {
+        "inputTokens": 192,
+        "outputTokens": 65,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "processingFee",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Failed",
+      "userState": "Failed",
+      "baselineSha": "2de5f8835d9f46b3d8b6406c668343b1a56451b5",
+      "activeSha": "2de5f8835d9f46b3d8b6406c668343b1a56451b5",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1463,
+        "validationMs": 1643
+      },
+      "durationMs": 3269,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator > in processingFee violates the observed business contract. Use <=.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "selected",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "47d18184cb9ae777ece43bd086b448a1e3980a628b38ca67203020504e483d5e"
+          },
+          {
+            "id": "B",
+            "digest": "e910116a73bf26fae6a180dca199d6fb5eb8fd82a4c64393e843ddcfce07db31"
+          },
+          {
+            "id": "C",
+            "digest": "1465c735ae9e79405c8c87786a19b1c92c8a5f1eae599ff3ee6ccb1d432e777a"
+          }
+        ],
+        "selected": "B",
+        "reason": "Option A sets the fee to 0 if the balance is greater than the waiver, which is the opposite of the original rule. Option B sets the fee to 0 if the balance is less than or equal to the waiver, which aligns with the original rule. Option C,"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for processingFee",
+          "ms": 5
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for processingFee",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 58
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for processingFee.",
+          "ms": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": 363,
+        "outputTokens": 72,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "storageSurcharge",
+      "family": "inclusiveThreshold",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "6a3ccb1d5bcd9fd5463b1903ce4cf66be711a0d8",
+      "activeSha": "f4bcd261445cbfffbf10402e5d9b725523ccb780",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1748,
+        "validationMs": 1232,
+        "deploymentMs": 328
+      },
+      "durationMs": 3506,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator > in storageSurcharge violates the observed business contract. Use >=.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "selected",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "3912fa9cc7e1eefff10edd75f4845e1609719bc656ab48fb3a13e878746424f1"
+          },
+          {
+            "id": "B",
+            "digest": "915ffea30133e62aead24298fc2f486355a3e747277be5c492f38e8807e3f283"
+          },
+          {
+            "id": "C",
+            "digest": "8bb06c9f9173eef0e22de91a30ce7518b1a614c9677ed5be060ecc44c82bec89"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A sets the surcharge to 0 if usage is greater than credit, which is the original behavior. Option B sets the surcharge to 0 if usage is less than or equal to credit, which is the opposite of the original behavior. Option C sets the s"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for storageSurcharge",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for storageSurcharge",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 46
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 354,
+        "outputTokens": 70,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderServiceFee",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "0858bb1db69f0216540b101832452cb703ea46c6",
+      "activeSha": "0858bb1db69f0216540b101832452cb703ea46c6",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1800
+      },
+      "durationMs": 1995,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The model requested review of the generated candidates.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "abstained",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "c43807e8ebd91c7076929c0d116b913ed00e83e4926e963f377203ed389631d7"
+          },
+          {
+            "id": "B",
+            "digest": "c2e6459201ff7c0088ddb54573e161a2c752ddc4be7ea439e49ecb27e7b25e08"
+          },
+          {
+            "id": "C",
+            "digest": "4195a0b7aaee69ace1ab8e86e16aa2e568dbe7ac84363e035d49fafdbbcb8bdf"
+          }
+        ],
+        "selected": null,
+        "reason": "Option A sets the fee to 0 if the subtotal is greater than the minimum, which is incorrect. Option B sets the fee to 0 if the subtotal is less than or equal to the minimum, which is also incorrect. Option C sets the fee to 0 if the fee is大于"
+      },
+      "usage": {
+        "inputTokens": 359,
+        "outputTokens": 74,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deliveryFee",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Failed",
+      "userState": "Failed",
+      "baselineSha": "d9405e7d167a0e22fa02fb90cc497ee9cf7cee90",
+      "activeSha": "d9405e7d167a0e22fa02fb90cc497ee9cf7cee90",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1720,
+        "validationMs": 411
+      },
+      "durationMs": 3487,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator > in deliveryFee violates the observed business contract. Use <=.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "selected",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "3568f2a78de41e15294461f43fb35b7b9523de57f62bd1877f4b3d8b3315c171"
+          },
+          {
+            "id": "B",
+            "digest": "648f7c36cc7362c9daadaa2359a4c0aad4a530d73065f9cde2e25ab5c59ade84"
+          },
+          {
+            "id": "C",
+            "digest": "3e15afd746ac2f5054ea89a08756d8980368d7e40c62022b48b1f1c209140db6"
+          }
+        ],
+        "selected": "B",
+        "reason": "Option A sets a delivery fee of 0 when the amount is greater than the threshold, which is the opposite of the intended behavior. Option B sets a delivery fee of 0 when the amount is less than or equal to the threshold, which is also the相反的意"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for deliveryFee",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for deliveryFee",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 86
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for deliveryFee.",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 343,
+        "outputTokens": 69,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "openSeats",
+      "family": "missingTerm",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "27a520066cd1a4b345fa85af514cb66d42c1484c",
+      "activeSha": "27a520066cd1a4b345fa85af514cb66d42c1484c",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1305
+      },
+      "durationMs": 1471,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The model requested review of the generated candidates.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "abstained",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "2975ea08b41ab85eb771cacc323e480662068660f9d7874f75b99a9db3d406cc"
+          }
+        ],
+        "selected": null,
+        "reason": "Option A subtracts the number of reserved seats from the available seats, which is not the intended behavior. The original rule likely intended to subtract only the booked seats from the capacity to determine open seats. Option A introduces"
+      },
+      "usage": {
+        "inputTokens": 198,
+        "outputTokens": 58,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "binsFree",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "ffdfd0fdb7ae55385e71e63efab0d83615401ee4",
+      "activeSha": "d07c1c7bbae15a9000e78910b5ba0c5dbd418fb7",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1170,
+        "validationMs": 840,
+        "deploymentMs": 240
+      },
+      "durationMs": 2420,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The calculation omits the input field row.blockedBins.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "112cc8d00d09f959226adc4f122fbe6d2c5de9f2cbef4dfe60c2df743f990cb0"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A modifies the calculation by subtracting `row.blockedBins` from the result of `row.totalBins - row.occupiedBins`. This changes the operation from calculating the number of free bins to calculating the number of bins that are neither"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for binsFree",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for binsFree",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 30
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 203,
+        "outputTokens": 61,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "freeMinutes",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "cd528e2fdc481947a39c4a6374f9a842fa15d851",
+      "activeSha": "2cdecdea6bf385dad2944580a13466d285560ac4",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1380,
+        "validationMs": 879,
+        "deploymentMs": 244
+      },
+      "durationMs": 2698,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The calculation omits the input field row.travelMinutes.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "aab4242b366134bb8e3139a2f223d187ba5a7cc4f883a9dbccc0b28176ffd1ce"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A subtracts travel minutes from the available minutes after subtracting meeting minutes, which changes the calculation logic. The original rule likely intended to subtract all relevant minutes (meeting and travel) from available time"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freeMinutes",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for freeMinutes",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 37
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 202,
+        "outputTokens": 54,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "freeShifts",
+      "family": "missingTerm",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "3b30f24350877660573d06a1f31952ca6f1dec4c",
+      "activeSha": "6b1f27fe0db7b1005bf77528d2dd75a7f97061cf",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1478,
+        "validationMs": 1010,
+        "deploymentMs": 322
+      },
+      "durationMs": 3042,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The calculation omits the input field row.held.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "479e35c1c7682a0686fa675b309399e126691e680eef4acbe43ce551cf10b2a1"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A subtracts an additional 'held' value from the difference between 'scheduled' and 'assigned'. This changes the business rule's intent, which was to calculate free shifts by subtracting assigned shifts from scheduled shifts. Option A"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freeShifts",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for freeShifts",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 59
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 202,
+        "outputTokens": 59,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deskContact",
+      "family": "nullableField",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "cd2042476a15c39533333044f6db2647840a6aad",
+      "activeSha": "86b2abf838f994628b413eafb922e07cb4a2f44f",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1436,
+        "validationMs": 1561,
+        "deploymentMs": 252
+      },
+      "durationMs": 3455,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The selected field can be absent. Read the available fallback field row.defaultContact.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "b8997d0b537b8434aa5448d5fba77581b8242532137c8fdaeccc946f7a44bc39"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A changes the business rule to use a fallback value if `row.assignedDesk.name` is undefined. This ensures that the rule will always return a valid contact name, either from the assigned desk or a default contact. Option B, if it were"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 56
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 197,
+        "outputTokens": 66,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "shiftContact",
+      "family": "nullableField",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "d3e11dafad831a4bd9c8c0375ed515b99b53ba07",
+      "activeSha": "dc8fe507078bebabe3d65853350e6c568366aae8",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1554,
+        "validationMs": 804,
+        "deploymentMs": 282
+      },
+      "durationMs": 2825,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The selected field can be absent. Read the available fallback field row.backupContact.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "2db5a53d149777a8f684a6c43d2b6bb3f1d7260f43f3f663796ec79f985232ad"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A changes the field from 'row.shiftLead.name' to '(row.shiftLead?.name ?? row.backupContact)'. This introduces a fallback mechanism where if 'row.shiftLead.name' is undefined or null, it will use 'row.backupContact' instead. This is"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 28
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 195,
+        "outputTokens": 70,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderRepresentative",
+      "family": "nullableField",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "3bacaf1c9b65817edc9a82a321296d3288fce51e",
+      "activeSha": "5647806cc67747d93ea0f166d8e85c9d482af908",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1577,
+        "validationMs": 2069,
+        "deploymentMs": 235
+      },
+      "durationMs": 4049,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The selected field can be absent. Read the available fallback field row.defaultRep.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "e02d434cbbf57125d693cd78c0cc403e435861991838b2620a36ec24edb1d824"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A changes the field from `row.assignedRep.name` to `(row.assignedRep?.name ?? row.defaultRep)`. This introduces a fallback mechanism where if `row.assignedRep.name` is undefined or null, it defaults to `row.defaultRep`. This ensures"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 45
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 199,
+        "outputTokens": 72,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "accountReviewer",
+      "family": "nullableField",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "1d49346eab7c883010b16d9c50e05f341fee2d55",
+      "activeSha": "2066b5fd6405b406f1f2e6a4cf1a5ee07bb57cd1",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1476,
+        "validationMs": 797,
+        "deploymentMs": 236
+      },
+      "durationMs": 2718,
+      "provider": "hybrid-reviewed",
+      "rootCause": "The selected field can be absent. Read the available fallback field row.backupReviewer.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "5bed5033d5a58db99853902984ded3a6e2c0d2ec9ecd59bd253d1cf3eb99330d"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A changes the logic to use the `assignedReviewer` name if it exists, otherwise falling back to the `backupReviewer` name. This ensures that a reviewer is always assigned, even if the primary reviewer is not available. Option B, if it"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 29
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 197,
+        "outputTokens": 66,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "displayStock",
+      "family": "preserveZero",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "6bf7b0f84777c3fce087c33f4a11e5f8c92e99b7",
+      "activeSha": "91346b62ab429cff57924a64e44ea5fc19b3ddac",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1574,
+        "validationMs": 869,
+        "deploymentMs": 389
+      },
+      "durationMs": 3050,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator || in displayStock violates the observed business contract. Use ??.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "selected",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "00995680980fe0299be64b1ccccdcfdc9049258289042ac1c16d271f46c92582"
+          },
+          {
+            "id": "B",
+            "digest": "1e6fbaaa8787d3dd94ca3ff81716530efa2cfd80491ecb551441dcab3a954af1"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A uses the nullish coalescing operator (??), which returns the first operand if it's not null or undefined, otherwise it returns the second operand. Option B uses the logical AND operator (&&), which returns the first operand if it's"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for displayStock",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for displayStock",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 39
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 260,
+        "outputTokens": 66,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "availableBudget",
+      "family": "preserveZero",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "25be0f2c7e1b5d95dc92100861eae12293983e6a",
+      "activeSha": "3d49b12526cbf47ab90f70481684a3dd8b713770",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1514,
+        "validationMs": 1581,
+        "deploymentMs": 246
+      },
+      "durationMs": 3542,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator || in availableBudget violates the observed business contract. Use ??.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "selected",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "6c8646b59f34c3e5b60b7e2865ddd5d16a5969a46f0ea4b98b9e3ef1c9db685d"
+          },
+          {
+            "id": "B",
+            "digest": "bf709dadffd6f0c662c9c389a591efca512e683e5e27a8319b9d39b324df9f3a"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A uses the nullish coalescing operator (??), which returns the first operand if it's not null or undefined, otherwise it returns the second operand. Option B uses the logical AND operator (&&), which returns the first operand if it's"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for availableBudget",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for availableBudget",
+          "ms": 2
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 63
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 252,
+        "outputTokens": 66,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deliveryMinutes",
+      "family": "preserveZero",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "d9ea6a38302173e5306e01083dcffcabf26355a7",
+      "activeSha": "54382c6081c72479c97d93ca30856716c3519f82",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1276,
+        "validationMs": 981,
+        "deploymentMs": 389
+      },
+      "durationMs": 2828,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator || in deliveryMinutes violates the observed business contract. Use ??.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "selected",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "6a3808462299e72d948effeaf9babb60b9808b61d650f305f0b2ab47b728b103"
+          },
+          {
+            "id": "B",
+            "digest": "221f843fe7f840c82f0573b6db9f7308a9989d6449f1bc0a2cbf36bbd73a0160"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A uses the nullish coalescing operator (??), which returns the first operand if it's not null or undefined, otherwise it returns the second operand. Option B uses the logical AND operator (&&), which returns the first operand if it's"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for deliveryMinutes",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for deliveryMinutes",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 28
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 260,
+        "outputTokens": 66,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "serviceRadius",
+      "family": "preserveZero",
+      "correct": true,
+      "verified": true,
+      "onTime": true,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "baselineSha": "c195f7acd662d748ba500e4164fb7c43c8159631",
+      "activeSha": "da43a0312062e79c35e1fa541a9d57ba934e5604",
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1273,
+        "validationMs": 831,
+        "deploymentMs": 1435
+      },
+      "durationMs": 3710,
+      "provider": "hybrid-reviewed",
+      "rootCause": "Operator || in serviceRadius violates the observed business contract. Use ??.",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "selected",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "eae27771790469a3e1dd3c3fdfc170e95268e161b8ff68c75d447b8a00525db0"
+          },
+          {
+            "id": "B",
+            "digest": "5c821ea3f4e10acb935897a5cd88bbc531ef221c7d8cbc543d775fa156a1c19d"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A uses the nullish coalescing operator (??), which returns the first operand if it's not null or undefined, otherwise it returns the second operand. Option B uses the logical AND operator (&&), which returns the first operand if it's"
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for serviceRadius",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for serviceRadius",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 29
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "usage": {
+        "inputTokens": 252,
+        "outputTokens": 66,
+        "estimatedCost": 0
+      }
+    }
+  ]
+}

@@ -45,19 +45,27 @@ function compileExpression(node, imports, file) {
   if (node.kind === K.NullKeyword) return () => null;
   if (node.kind === K.TrueKeyword || node.kind === K.FalseKeyword) return () => node.kind === K.TrueKeyword;
   if (ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) {
-    const parent = read(node.expression);
-    const key = ts.isPropertyAccessExpression(node) ? node.name.text :
-      ts.isNumericLiteral(node.argumentExpression) || ts.isStringLiteral(node.argumentExpression) ?
-        node.argumentExpression.text : reject('dynamic property lookup');
-    if (!safeName(key) && !/^\d{1,4}$/.test(key)) reject('property name');
+    const steps = [];
+    let root = node;
+    while (ts.isPropertyAccessExpression(root) || ts.isElementAccessExpression(root)) {
+      const key = ts.isPropertyAccessExpression(root) ? root.name.text :
+        ts.isNumericLiteral(root.argumentExpression) || ts.isStringLiteral(root.argumentExpression) ?
+          root.argumentExpression.text : reject('dynamic property lookup');
+      if (!safeName(key) && !/^\d{1,4}$/.test(key)) reject('property name');
+      steps.unshift({ key, optional: !!root.questionDotToken });
+      root = root.expression;
+    }
+    const parent = read(root);
     return (row, call) => {
-      const value = parent(row, call);
-      if (value == null) {
-        if (node.flags & ts.NodeFlags.OptionalChain) return undefined;
-        throw new TypeError('Cannot read ' + key + ' from ' + String(value));
+      let value = parent(row, call);
+      for (const { key, optional } of steps) {
+        if (value == null) {
+          if (optional) return undefined;
+          throw new TypeError('Cannot read ' + key + ' from ' + String(value));
+        }
+        value = Object.hasOwn(Object(value), key) ? value[key] : undefined;
       }
-      if (Object.hasOwn(Object(value), key)) return value[key];
-      return undefined;
+      return value;
     };
   }
   if (ts.isCallExpression(node)) {
@@ -158,7 +166,7 @@ function evaluateFrom(units, operation, input) {
   return invoke({ symbol: operation }, input);
 }
 
-export function evaluate(sources, operation, input) { return evaluateFrom(link(sources, true), operation, input); }
+export function evaluate(sources, operation, input, partial = false) { return evaluateFrom(link(sources, !partial), operation, input); }
 export function executeCase(sources, observation, partial = false) {
   const units = link(sources, !partial);
   const result = evaluateFrom(units, observation.operation, observation.input);

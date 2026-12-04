@@ -1,9 +1,8 @@
 import ts from 'typescript';
-import vm from 'node:vm';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { isDeepStrictEqual } from 'node:util';
 import { validateSources, executeCase } from '../repair/language.mjs';
+import { openCompiled } from './container-worker.mjs';
 
 const builds = new Map();
 const slash = (p) => p.replaceAll('\\', '/');
@@ -59,45 +58,14 @@ export function compile(sources) {
 
 /** Only the audited expression grammar may reach this loader. No Node loader is exposed. */
 export function loadBuild(build, sources) {
-  const context = vm.createContext(Object.create(null), { codeGeneration: { strings: false, wasm: false } });
-  const cache = new Map();
-  const operations = new Map();
-  function load(name) {
-    if (cache.has(name)) return cache.get(name);
-    if (!Object.hasOwn(build.modules, name)) throw new Error('Module outside the deployment.');
-    const exports = Object.create(null);
-    cache.set(name, exports);
-    const requireLocal = (specifier) => {
-      if (!specifier.startsWith('.')) throw new Error('Only relative business modules are permitted.');
-      const next = path.posix.normalize(path.posix.join(path.posix.dirname(name), specifier)).replace(/\.(?:js|ts)$/, '') + '.js';
-      return load(next);
-    };
-    new vm.Script('(function(exports,require){' + build.modules[name] + '\n})', { filename: name })
-      .runInContext(context, { timeout: 200 })(exports, requireLocal);
-    return exports;
-  }
-  for (const name of Object.keys(build.modules)) {
-    for (const [key, fn] of Object.entries(load(name))) {
-      if (operations.has(key)) throw new Error('Duplicate business operation: ' + key);
-      operations.set(key, fn);
-    }
-  }
-  const invoke = new vm.Script('__invoke(__input)', { filename: 'business-contract' });
+  const invoke = openCompiled(build.modules);
   return (test) => {
-    if (!operations.has(test.operation)) throw new Error('Unknown business operation.');
-    context.__invoke = operations.get(test.operation);
-    context.__input = structuredClone(test.input);
     try {
-      const value = structuredClone(invoke.runInContext(context, { timeout: 250 }));
-      if (!isDeepStrictEqual(value, test.expected)) throw new Error('The operation violated its business contract.');
-      return value;
+      return invoke(test);
     } catch (error) {
       // Supply source-relative frames only if the interpreter independently reproduces the failure.
       try { executeCase(sources, test); } catch (sourceError) { throw sourceError; }
       throw new Error(String(error.message).slice(0, 200));
-    } finally {
-      delete context.__invoke;
-      delete context.__input;
     }
   };
 }

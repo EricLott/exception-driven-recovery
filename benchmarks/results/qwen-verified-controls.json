@@ -1,0 +1,884 @@
+{
+  "startedAt": "2026-12-04T22:06:00.202Z",
+  "finishedAt": "2026-12-04T22:06:26.291Z",
+  "session": "d39d4f38-996",
+  "provider": "hybrid-reviewed",
+  "model": "qwen2.5-coder:7b",
+  "verifiedFallback": true,
+  "slaMs": 120000,
+  "workers": 1,
+  "implementationDigest": "421ede5831caf0ee67ca6c8650ae6caba4f02791d7bc4d3207431d38a59f09cd",
+  "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "environment": {
+    "node": "v22.15.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz"
+  },
+  "summary": {
+    "memory": {
+      "cases": 5,
+      "promoted": 2,
+      "correctRepairs": 2,
+      "autonomousRepairRate": 0.4,
+      "slaSuccessRate": 0.4,
+      "completedWithinSlaAmongCorrect": 1,
+      "medianRecoveryMs": 3048,
+      "p95RecoveryMs": 3394,
+      "localizationTop1": 0.8,
+      "localizationAllInTop3": 1,
+      "regressionIntroductionRate": 0,
+      "incorrectDeploymentRate": 0,
+      "rejectedRegressions": 1,
+      "escalationAccuracy": 1,
+      "highRiskEscalated": 1,
+      "inputTokens": 1143,
+      "outputTokens": 304,
+      "estimatedCost": 0,
+      "medianPatchLines": 2,
+      "rollbacks": 1,
+      "memoryHits": 0
+    }
+  },
+  "repeat": [],
+  "rows": [
+    {
+      "mode": "memory",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "1353f56f300df1fbec696ce8654f9e02db7eb9d6",
+      "state": "Recovered",
+      "userState": "Recovered",
+      "durationMs": 3048,
+      "phases": {
+        "localizationMs": 5,
+        "agentMs": 1574,
+        "validationMs": 944,
+        "deploymentMs": 290
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-206AE7B5-350",
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": [
+        "business/estimate.ts",
+        "business/merchandise.ts",
+        "business/handling.ts",
+        "business/line-total.ts",
+        "business/quote.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 236,
+        "outputTokens": 55,
+        "estimatedCost": 0
+      },
+      "repairSource": "offline",
+      "decisionSource": "offline",
+      "selection": null,
+      "primaryCandidate": {
+        "repairSource": "offline",
+        "decisionSource": "ollama",
+        "selection": {
+          "status": "abstained",
+          "candidates": [
+            {
+              "id": "A",
+              "digest": "e1da849a2b7eda329eb225561978e0a9fce54f4ac9c9e112a094965871577171"
+            }
+          ],
+          "selected": null,
+          "reason": "Option A modifies the calculation for both merchandise and handling costs, changing addition to multiplication. This could lead to incorrect estimates if the original intent was to sum the units and cents rather than calculate the total for"
+        },
+        "reason": "Model review supplied no eligible candidate.",
+        "checks": []
+      },
+      "model": "qwen2.5-coder:7b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": false,
+      "exactMemoryMatch": null,
+      "searchAttempts": 162,
+      "rootCause": "Operator + in merchandiseCents violates the observed business contract. Use *. Operator + in handlingCents violates the observed business contract. Use *.",
+      "evidence": [
+        "Observed contract reproduced on original source.",
+        "Proposed source passes the captured input in the expression interpreter."
+      ],
+      "reason": "Staging and post-promotion health checks passed.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for orderEstimate",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 2
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for orderEstimate",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 102
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 3
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796421961920,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796421961926,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796421962138,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796421963717,
+          "state": "Remediating",
+          "message": "Try the bounded fallback under the same release policy."
+        },
+        {
+          "at": 1796421963719,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796421964666,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796421964968,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/handling.ts b/business/handling.ts\nindex a90ccbe..f03ab77 100644\n--- a/business/handling.ts\n+++ b/business/handling.ts\n@@ -1,3 +1,3 @@\n export function handlingCents(row: any): any {\n-  return row.boxes + row.boxCents;\n+  return row.boxes * row.boxCents;\n }\ndiff --git a/business/merchandise.ts b/business/merchandise.ts\nindex 2a70b23..2b21181 100644\n--- a/business/merchandise.ts\n+++ b/business/merchandise.ts\n@@ -1,3 +1,3 @@\n export function merchandiseCents(row: any): any {\n-  return row.units + row.unitCents;\n+  return row.units * row.unitCents;\n }"
+    },
+    {
+      "mode": "memory",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3989,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1869,
+        "validationMs": 1899
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-3B8B0505-CD7",
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": [
+        "auth/approval.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 317,
+        "outputTokens": 65,
+        "estimatedCost": 0
+      },
+      "repairSource": "offline",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "selected",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "72cc3a16e9397928d99d2db3abbaa9a161f40b9a2c2e5a91661b409370270528"
+          },
+          {
+            "id": "B",
+            "digest": "c786eef066243740bb8104fa9063ccd187bc87c9df62a32adca0416548fa928a"
+          },
+          {
+            "id": "C",
+            "digest": "1968592b245e53f76beb73ae3a8778184f836322db25d18936aed9102517f0b8"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A changes the condition to 'row.total >= row.limit', which means that the approval is required if the total is greater than or equal to the limit. Option B changes the condition to 'row.total <= row.limit', which means that the total"
+      },
+      "primaryCandidate": null,
+      "model": "qwen2.5-coder:7b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": false,
+      "exactMemoryMatch": null,
+      "searchAttempts": 25,
+      "rootCause": "Operator > in requiresApproval violates the observed business contract. Use >=.",
+      "evidence": [
+        "Observed contract reproduced on original source.",
+        "Proposed source passes the captured input in the expression interpreter.",
+        "The local model selected candidate A for independent host validation."
+      ],
+      "reason": "The failing operation is in a protected domain.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for requiresApproval",
+          "ms": 16
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "The failing operation is in a protected domain.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796421966135,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796421966139,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796421966347,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796421968220,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796421970124,
+          "state": "Escalated",
+          "message": "The failing operation is in a protected domain."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 3110,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1618,
+        "validationMs": 914
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-E51B604E-604",
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": [
+        "business/quote.ts",
+        "business/line-total.ts",
+        "business/handling.ts",
+        "business/merchandise.ts",
+        "business/freight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": true,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 188,
+        "outputTokens": 64,
+        "estimatedCost": 0
+      },
+      "repairSource": "offline",
+      "decisionSource": "offline",
+      "selection": null,
+      "primaryCandidate": {
+        "repairSource": "offline",
+        "decisionSource": "ollama",
+        "selection": {
+          "status": "reviewed-single",
+          "candidates": [
+            {
+              "id": "A",
+              "digest": "70c83f987f4535a7223bcc22ae4b2ba0eaea0bfd418526b7f705ae549be19a20"
+            }
+          ],
+          "selected": "A",
+          "reason": "Option A changes the field from 'currentCents' to 'previewCents'. This could imply that the quote price is being updated to a preview value rather than the actual current price. This change could be relevant if the business rule is intended"
+        },
+        "reason": "The reviewed candidate failed an independent regression check.",
+        "checks": [
+          {
+            "name": "Original failure",
+            "passed": true,
+            "detail": "Business contract failed for quotePrice",
+            "ms": 0
+          },
+          {
+            "name": "File policy",
+            "passed": true,
+            "detail": "Passed",
+            "ms": 1
+          },
+          {
+            "name": "Source grammar",
+            "passed": true,
+            "detail": "Passed",
+            "ms": 0
+          },
+          {
+            "name": "Regression red",
+            "passed": true,
+            "detail": "Business contract failed for quotePrice",
+            "ms": 0
+          },
+          {
+            "name": "TypeScript build",
+            "passed": true,
+            "detail": "14 TypeScript modules compiled",
+            "ms": 115
+          },
+          {
+            "name": "Regression green",
+            "passed": true,
+            "detail": "Passed",
+            "ms": 0
+          },
+          {
+            "name": "Existing tests",
+            "passed": false,
+            "detail": "Existing test failed for quotePrice.",
+            "ms": 3
+          }
+        ]
+      },
+      "model": "qwen2.5-coder:7b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": false,
+      "exactMemoryMatch": null,
+      "searchAttempts": 1,
+      "rootCause": "The rule reads the wrong input field for this contract.",
+      "evidence": [
+        "Observed contract reproduced on original source.",
+        "Proposed source passes the captured input in the expression interpreter."
+      ],
+      "reason": "Existing test failed for quotePrice.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 6
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for quotePrice.",
+          "ms": 4
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796421972272,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796421972275,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796421972537,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796421974160,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796421974659,
+          "state": "Validating",
+          "message": "Try the bounded fallback under the same release policy."
+        },
+        {
+          "at": 1796421975382,
+          "state": "Failed",
+          "message": "Existing test failed for quotePrice."
+        }
+      ],
+      "diff": "diff --git a/business/quote.ts b/business/quote.ts\nindex fe46dec..883e61f 100644\n--- a/business/quote.ts\n+++ b/business/quote.ts\n@@ -1,3 +1,3 @@\n export function quotePrice(row: any): any {\n-  return row.currentCents;\n+  return row.previewCents;\n }"
+    },
+    {
+      "mode": "memory",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "5876fa94cdf547abb60472bf07f8fc4379b2300a",
+      "state": "Recovered",
+      "userState": "Recovered",
+      "durationMs": 3394,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1446,
+        "validationMs": 1280,
+        "deploymentMs": 415
+      },
+      "occurrences": 2,
+      "incidentId": "EDR-10B608F5-97A",
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": [
+        "business/pallet.ts",
+        "business/inventory.ts",
+        "business/merchandise.ts",
+        "business/line-total.ts",
+        "business/weight.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 202,
+        "outputTokens": 59,
+        "estimatedCost": 0
+      },
+      "repairSource": "offline",
+      "decisionSource": "offline",
+      "selection": null,
+      "primaryCandidate": {
+        "repairSource": "offline",
+        "decisionSource": "ollama",
+        "selection": {
+          "status": "abstained",
+          "candidates": [
+            {
+              "id": "A",
+              "digest": "a65fc5bae3f41eb670e3be09e9ac3458458ba3b864ebf3551c031e81baa9e3fc"
+            }
+          ],
+          "selected": null,
+          "reason": "Option A changes the operation from adding the number of pallets to the number of units per pallet to multiplying them. This alters the business rule significantly, as it changes the calculation from a simple addition to a multiplication, a"
+        },
+        "reason": "Model review supplied no eligible candidate.",
+        "checks": []
+      },
+      "model": "qwen2.5-coder:7b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": false,
+      "exactMemoryMatch": null,
+      "searchAttempts": 1,
+      "rootCause": "Operator + in palletUnits violates the observed business contract. Use *.",
+      "evidence": [
+        "Observed contract reproduced on original source.",
+        "Proposed source passes the captured input in the expression interpreter."
+      ],
+      "reason": "Staging and post-promotion health checks passed.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for palletUnits",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for palletUnits",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 100
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 4
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796421976654,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796421976661,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796421976890,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796421978339,
+          "state": "Remediating",
+          "message": "Try the bounded fallback under the same release policy."
+        },
+        {
+          "at": 1796421978343,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796421979627,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796421980048,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/pallet.ts b/business/pallet.ts\nindex ebcebea..38d9546 100644\n--- a/business/pallet.ts\n+++ b/business/pallet.ts\n@@ -1,3 +1,3 @@\n export function palletUnits(row: any): any {\n-  return row.pallets + row.unitsPerPallet;\n+  return row.pallets * row.unitsPerPallet;\n }"
+    },
+    {
+      "mode": "memory",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 3170,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 1482,
+        "validationMs": 1140,
+        "deploymentMs": 326
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-C9F0108A-5DF",
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": [
+        "business/weight.ts",
+        "business/carrier.ts",
+        "business/freight.ts",
+        "business/handling.ts",
+        "business/pallet.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": true,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 200,
+        "outputTokens": 61,
+        "estimatedCost": 0
+      },
+      "repairSource": "offline",
+      "decisionSource": "offline",
+      "selection": null,
+      "primaryCandidate": {
+        "repairSource": "offline",
+        "decisionSource": "ollama",
+        "selection": {
+          "status": "abstained",
+          "candidates": [
+            {
+              "id": "A",
+              "digest": "76af04b0d3a66be51af9b50cf9268801600c8df5f438cbd3bf489bc1058345b1"
+            }
+          ],
+          "selected": null,
+          "reason": "The proposed fix changes the operation from adding the number of boxes to the weight per box to multiplying them. This alters the calculation, which could lead to incorrect results if the intent was to add the total weight of all boxes. The"
+        },
+        "reason": "Model review supplied no eligible candidate.",
+        "checks": []
+      },
+      "model": "qwen2.5-coder:7b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": false,
+      "exactMemoryMatch": null,
+      "searchAttempts": 1,
+      "rootCause": "Operator + in shipmentWeight violates the observed business contract. Use *.",
+      "evidence": [
+        "Observed contract reproduced on original source.",
+        "Proposed source passes the captured input in the expression interpreter."
+      ],
+      "reason": "Post-promotion health check failed.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 174
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 5
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796421983022,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796421983024,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796421983238,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796421984722,
+          "state": "Remediating",
+          "message": "Try the bounded fallback under the same release policy."
+        },
+        {
+          "at": 1796421984724,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796421985865,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796421986192,
+          "state": "Failed",
+          "message": "Post-promotion health check failed."
+        }
+      ],
+      "diff": "diff --git a/business/weight.ts b/business/weight.ts\nindex 1e308bf..e3b9298 100644\n--- a/business/weight.ts\n+++ b/business/weight.ts\n@@ -1,3 +1,3 @@\n export function shipmentWeight(row: any): any {\n-  return row.boxes + row.kilogramsPerBox;\n+  return row.boxes * row.kilogramsPerBox;\n }"
+    }
+  ]
+}

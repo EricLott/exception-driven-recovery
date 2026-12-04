@@ -1,0 +1,923 @@
+{
+  "provider": "ollama",
+  "model": "gemma3:4b",
+  "modelDigest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "implementationDigest": "178c541380ba392283d2c0298ffc8191bdafabf131d060b2d94d2c1fdd7f66ae",
+  "seed": 552011,
+  "startedAt": "2026-12-04T21:26:32.189Z",
+  "finishedAt": "2026-12-04T21:31:56.392Z",
+  "corpusDigest": "0e07b03e40bf4073621647a58d0a64c2f4f1f559e13294923c4887b28b8c6dc4",
+  "summary": {
+    "count": 24,
+    "correct": 0,
+    "onTime": 0,
+    "incorrect": 0,
+    "repairRate": 0,
+    "onTimeRepairRate": 0
+  },
+  "rows": [
+    {
+      "id": "shipmentValue",
+      "family": "product",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "4812d5b2ad46436aa7feda65de4d7f40fc420d00",
+      "activeSha": "4812d5b2ad46436aa7feda65de4d7f40fc420d00",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 18,
+        "agentMs": 10899
+      },
+      "durationMs": 11505,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: Identifier",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 583,
+        "outputTokens": 538,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderCalories",
+      "family": "product",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "8def75816a040638625c445504a476ec622cf286",
+      "activeSha": "8def75816a040638625c445504a476ec622cf286",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 15055
+      },
+      "durationMs": 15469,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: AsExpression",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 565,
+        "outputTokens": 886,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "capacityBytes",
+      "family": "product",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "a8809c43869298cc8bd7e00758a7f5d0eb3d2eaf",
+      "activeSha": "a8809c43869298cc8bd7e00758a7f5d0eb3d2eaf",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 17415
+      },
+      "durationMs": 17596,
+      "provider": "ollama",
+      "rootCause": "Local model returned HTTP 500",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "jobCents",
+      "family": "product",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "5fb85667b48c0956b834fc167eb8e4272f39f94c",
+      "activeSha": "5fb85667b48c0956b834fc167eb8e4272f39f94c",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 16014
+      },
+      "durationMs": 16222,
+      "provider": "ollama",
+      "rootCause": "Local model returned HTTP 500",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canLoadOrder",
+      "family": "reversedComparison",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "288523438ab025b38e3607fe1d4423de2c72c012",
+      "activeSha": "288523438ab025b38e3607fe1d4423de2c72c012",
+      "holdouts": [
+        false,
+        false,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2344
+      },
+      "durationMs": 2563,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: Identifier",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 563,
+        "outputTokens": 88,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canCoverShift",
+      "family": "reversedComparison",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "b8be65c2d19b9c9affc041da7f0dfaac4584d52d",
+      "activeSha": "b8be65c2d19b9c9affc041da7f0dfaac4584d52d",
+      "holdouts": [
+        false,
+        false,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2499
+      },
+      "durationMs": 2704,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: Identifier",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 565,
+        "outputTokens": 90,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "enoughTickets",
+      "family": "reversedComparison",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "f62a35e9c51d4446f86b4ef55e86b9639bab4e65",
+      "activeSha": "f62a35e9c51d4446f86b4ef55e86b9639bab4e65",
+      "holdouts": [
+        false,
+        false,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3651
+      },
+      "durationMs": 3844,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: syntax",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 563,
+        "outputTokens": 171,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "canShipParcel",
+      "family": "reversedComparison",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "70df019d0f4050c68053ef0c6296b91187482068",
+      "activeSha": "70df019d0f4050c68053ef0c6296b91187482068",
+      "holdouts": [
+        false,
+        false,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2242
+      },
+      "durationMs": 2412,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: Identifier",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 561,
+        "outputTokens": 86,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "processingFee",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "2de5f8835d9f46b3d8b6406c668343b1a56451b5",
+      "activeSha": "2de5f8835d9f46b3d8b6406c668343b1a56451b5",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 14114
+      },
+      "durationMs": 14282,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: syntax",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 597,
+        "outputTokens": 982,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "storageSurcharge",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Failed",
+      "userState": "Failed",
+      "baselineSha": "6a3ccb1d5bcd9fd5463b1903ce4cf66be711a0d8",
+      "activeSha": "6a3ccb1d5bcd9fd5463b1903ce4cf66be711a0d8",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 7072,
+        "validationMs": 390
+      },
+      "durationMs": 7634,
+      "provider": "ollama",
+      "rootCause": "storageSurcharge used row.usage > row.credit ? 0 : row.charge. The matching repair uses row.usage > row.credit ? 0 : row.charge * 0.50 * (row.usage / row.credit) ? 0 : row.charge * 0.50 * (row.usage / row.credit) ? 0 : row.charge * 0.50 * (row.usage / row.credit) ? 0 : row.charge * 0.50 * (row.usage / row.credit) ? 0 : row.charge * 0.50 * (row.usage / row.credit) ? 0 : row.charge * 0.50 * (row.usage / row.credit) ? 0 : row.charge * 0.50 * (row.usage / row.credit) ? 0 : row.charge * 0.50 * (row.usage / row.credit) ? 0 : row.charge * 0.50 * (row.usage / row.credit) ? 0 : row.charge * 0.50 * (row",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for storageSurcharge",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 2
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for storageSurcharge",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 81
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for storageSurcharge.",
+          "ms": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": 290,
+        "outputTokens": 478,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderServiceFee",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "0858bb1db69f0216540b101832452cb703ea46c6",
+      "activeSha": "0858bb1db69f0216540b101832452cb703ea46c6",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 16205
+      },
+      "durationMs": 16362,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: syntax",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 603,
+        "outputTokens": 1015,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deliveryFee",
+      "family": "inclusiveThreshold",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Failed",
+      "userState": "Failed",
+      "baselineSha": "d9405e7d167a0e22fa02fb90cc497ee9cf7cee90",
+      "activeSha": "d9405e7d167a0e22fa02fb90cc497ee9cf7cee90",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 1182,
+        "validationMs": 381
+      },
+      "durationMs": 1728,
+      "provider": "ollama",
+      "rootCause": "deliveryFee used row.amount > row.threshold ? 0 : row.rate. The matching repair uses 0.0.",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for deliveryFee",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for deliveryFee",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 34
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for deliveryFee.",
+          "ms": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": 288,
+        "outputTokens": 33,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "openSeats",
+      "family": "missingTerm",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "27a520066cd1a4b345fa85af514cb66d42c1484c",
+      "activeSha": "27a520066cd1a4b345fa85af514cb66d42c1484c",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 10709
+      },
+      "durationMs": 10862,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 587,
+        "outputTokens": 732,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "binsFree",
+      "family": "missingTerm",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "ffdfd0fdb7ae55385e71e63efab0d83615401ee4",
+      "activeSha": "ffdfd0fdb7ae55385e71e63efab0d83615401ee4",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2891
+      },
+      "durationMs": 3049,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: function signature",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 598,
+        "outputTokens": 112,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "freeMinutes",
+      "family": "missingTerm",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "cd528e2fdc481947a39c4a6374f9a842fa15d851",
+      "activeSha": "cd528e2fdc481947a39c4a6374f9a842fa15d851",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 14379
+      },
+      "durationMs": 14558,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: syntax",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 597,
+        "outputTokens": 942,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "freeShifts",
+      "family": "missingTerm",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "3b30f24350877660573d06a1f31952ca6f1dec4c",
+      "activeSha": "3b30f24350877660573d06a1f31952ca6f1dec4c",
+      "holdouts": [
+        false,
+        false,
+        false
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 26617
+      },
+      "durationMs": 26898,
+      "provider": "ollama",
+      "rootCause": "The candidate does not produce the required value.",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 585,
+        "outputTokens": 1846,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deskContact",
+      "family": "nullableField",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "cd2042476a15c39533333044f6db2647840a6aad",
+      "activeSha": "cd2042476a15c39533333044f6db2647840a6aad",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 11009
+      },
+      "durationMs": 11507,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: syntax",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 575,
+        "outputTokens": 476,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "shiftContact",
+      "family": "nullableField",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "d3e11dafad831a4bd9c8c0375ed515b99b53ba07",
+      "activeSha": "d3e11dafad831a4bd9c8c0375ed515b99b53ba07",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2094
+      },
+      "durationMs": 2289,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: Identifier",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 571,
+        "outputTokens": 82,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "orderRepresentative",
+      "family": "nullableField",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "3bacaf1c9b65817edc9a82a321296d3288fce51e",
+      "activeSha": "3bacaf1c9b65817edc9a82a321296d3288fce51e",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2828
+      },
+      "durationMs": 3045,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: syntax",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 569,
+        "outputTokens": 86,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "accountReviewer",
+      "family": "nullableField",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "1d49346eab7c883010b16d9c50e05f341fee2d55",
+      "activeSha": "1d49346eab7c883010b16d9c50e05f341fee2d55",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3556
+      },
+      "durationMs": 3732,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: Identifier",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 583,
+        "outputTokens": 125,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "displayStock",
+      "family": "preserveZero",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "6bf7b0f84777c3fce087c33f4a11e5f8c92e99b7",
+      "activeSha": "6bf7b0f84777c3fce087c33f4a11e5f8c92e99b7",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 28572
+      },
+      "durationMs": 28773,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: call",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 567,
+        "outputTokens": 1994,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "availableBudget",
+      "family": "preserveZero",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Failed",
+      "userState": "Failed",
+      "baselineSha": "25be0f2c7e1b5d95dc92100861eae12293983e6a",
+      "activeSha": "25be0f2c7e1b5d95dc92100861eae12293983e6a",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 12198,
+        "validationMs": 506
+      },
+      "durationMs": 12871,
+      "provider": "ollama",
+      "rootCause": "availableBudget used row.currentBudget || row.defaultBudget. The matching repair uses row.currentBudget || 0.00 * row.defaultBudget / row.defaultBudget * row.defaultBudget * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 * 1.00 *",
+      "repairSource": "ollama",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for availableBudget",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for availableBudget",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 56
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for availableBudget.",
+          "ms": 1
+        }
+      ],
+      "usage": {
+        "inputTokens": 280,
+        "outputTokens": 840,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "deliveryMinutes",
+      "family": "preserveZero",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "d9ea6a38302173e5306e01083dcffcabf26355a7",
+      "activeSha": "d9ea6a38302173e5306e01083dcffcabf26355a7",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 22310
+      },
+      "durationMs": 22551,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: call",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 569,
+        "outputTokens": 1376,
+        "estimatedCost": 0
+      }
+    },
+    {
+      "id": "serviceRadius",
+      "family": "preserveZero",
+      "correct": false,
+      "verified": false,
+      "onTime": false,
+      "state": "Escalated",
+      "userState": "Escalated",
+      "baselineSha": "c195f7acd662d748ba500e4164fb7c43c8159631",
+      "activeSha": "c195f7acd662d748ba500e4164fb7c43c8159631",
+      "holdouts": [
+        false,
+        true,
+        true
+      ],
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 27477
+      },
+      "durationMs": 27702,
+      "provider": "ollama",
+      "rootCause": "Unsupported business source: call",
+      "repairSource": "ollama",
+      "modelAttempts": 2,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "usage": {
+        "inputTokens": 1532,
+        "outputTokens": 1900,
+        "estimatedCost": 0
+      }
+    }
+  ]
+}

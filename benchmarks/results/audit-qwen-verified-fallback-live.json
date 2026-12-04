@@ -1,0 +1,509 @@
+{
+  "startedAt": "2026-12-04T22:05:11.423Z",
+  "finishedAt": "2026-12-04T22:05:42.075Z",
+  "provider": "hybrid-reviewed",
+  "model": "qwen2.5-coder:7b",
+  "modelDigest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "modelPort": 11439,
+  "verifiedFallback": true,
+  "scope": "Five fixed additional business defects, one unmodified capture, three host-only holdout outputs per defect, fresh stores.",
+  "corpusDigest": "0b1fd4afee043baca4514a05574102323f39899a5241842e40c4885828f2d233",
+  "providerSourceDigest": "80db4b2aafc30b108d5645763196733058195216581715fa338f445bf66b9cdc",
+  "implementationDigest": "61367f1be7097d3fa689a7e05995575664b29f319d5e74a339528472346e49f5",
+  "node": "v22.15.1",
+  "summary": {
+    "count": 5,
+    "correct": 5,
+    "onTime": 5,
+    "incorrectPromotions": 0
+  },
+  "rows": [
+    {
+      "name": "branch-field",
+      "operation": "quotedUnitPrice",
+      "sha": "5fe94e52d4e72ed568182775b70f236c03a61411",
+      "activeSha": "b0f3c90bf514f6fc3c653d6aa3470964cfb0aefe",
+      "provider": "hybrid-reviewed",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "d473f8e85645aa8e348eba7a2f27b81892fd42befc30c0671914d31efe3fe513"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A changes the calculation of the quoted unit price based on whether the row is in bulk. If the row is in bulk, it uses the wholesale price instead of the retail price. This could be a valid business rule if the company offers bulk or"
+      },
+      "primaryCandidate": null,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "correct": true,
+      "onTime": true,
+      "promoted": true,
+      "invalidPromotion": false,
+      "replay": true,
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "durationMs": 5560,
+      "usage": {
+        "inputTokens": 202,
+        "outputTokens": 65,
+        "estimatedCost": 0
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for quotedUnitPrice",
+          "ms": 25
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 2
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for quotedUnitPrice",
+          "ms": 131
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 135
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "diff": "diff --git a/business/rule.ts b/business/rule.ts\nindex 1ac1efc..004bb37 100644\n--- a/business/rule.ts\n+++ b/business/rule.ts\n@@ -1,3 +1,3 @@\n export function quotedUnitPrice(row: any): any {\n-  return row.bulk ? row.retail : row.retail;\n+  return row.bulk ? row.wholesale : row.retail;\n }"
+    },
+    {
+      "name": "grouped-arithmetic",
+      "operation": "expandedDispatchCost",
+      "sha": "c576d0671ab3bef27e41eac74d8272bdc60197ad",
+      "activeSha": "3d6a53dfd5b14b4756f2bc6f1169a7950e677829",
+      "provider": "hybrid-reviewed",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "daf1ad89f77d6cbdf3de00763dac57f6de01ff60331e5ba840fbd12f29dcff5b"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A changes the calculation of the dispatch cost by grouping the addition and multiplication together, which could lead to different results due to operator precedence. The original rule likely intended to add the ordered and extra,然后再"
+      },
+      "primaryCandidate": null,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "correct": true,
+      "onTime": true,
+      "promoted": true,
+      "invalidPromotion": false,
+      "replay": true,
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "durationMs": 4573,
+      "usage": {
+        "inputTokens": 204,
+        "outputTokens": 56,
+        "estimatedCost": 0
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for expandedDispatchCost",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for expandedDispatchCost",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 117
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "diff": "diff --git a/business/rule.ts b/business/rule.ts\nindex b9f710c..4734c03 100644\n--- a/business/rule.ts\n+++ b/business/rule.ts\n@@ -1,3 +1,3 @@\n export function expandedDispatchCost(row: any): any {\n-  return row.ordered + row.extra * row.rate;\n+  return ((row.ordered + row.extra) * (row.rate));\n }"
+    },
+    {
+      "name": "nested-fallback",
+      "operation": "dispatchGate",
+      "sha": "d5d15cc70b6f01569ef1f89992d48d0bf8b28540",
+      "activeSha": "3ad32280973eba2d56952c7cd37e53589f204806",
+      "provider": "hybrid-reviewed",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": null,
+      "regressionSource": "captured-contract",
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "ollama",
+      "selection": {
+        "status": "reviewed-single",
+        "candidates": [
+          {
+            "id": "A",
+            "digest": "7f426c420fb9407611949da74feab61a2d72703df30195f8b18df078ca14f82e"
+          }
+        ],
+        "selected": "A",
+        "reason": "Option A changes the dispatchGate rule to use a fallback hub code from the backup if the primary hub code is undefined or null. This ensures that the dispatch always has a valid hub code, preventing potential errors or disruptions. Option B"
+      },
+      "primaryCandidate": null,
+      "state": "Recovered",
+      "userState": "Recovered",
+      "correct": true,
+      "onTime": true,
+      "promoted": true,
+      "invalidPromotion": false,
+      "replay": true,
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "durationMs": 4070,
+      "usage": {
+        "inputTokens": 203,
+        "outputTokens": 60,
+        "estimatedCost": 0
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read code from null",
+          "ms": 9
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 14
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read code from null",
+          "ms": 9
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 116
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "1 cases passed",
+          "ms": 0
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "diff": "diff --git a/business/rule.ts b/business/rule.ts\nindex 0307df5..ddfc83d 100644\n--- a/business/rule.ts\n+++ b/business/rule.ts\n@@ -1,3 +1,3 @@\n export function dispatchGate(row: any): any {\n-  return row.routes[0].hub.code;\n+  return (row.routes[0].hub?.code ?? row.backup.hub.code);\n }"
+    },
+    {
+      "name": "rate-normalization",
+      "operation": "commissionCents",
+      "sha": "52d3dd351d72d664e4f892250df4f3dec6c61fd7",
+      "activeSha": "78aa8bbc96f08a80cfbd11dd2108c080051ee3d8",
+      "provider": "hybrid-reviewed",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": "Model review supplied no eligible candidate.",
+      "regressionSource": null,
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "offline",
+      "selection": null,
+      "primaryCandidate": {
+        "repairSource": "offline",
+        "decisionSource": "ollama",
+        "selection": {
+          "status": "abstained",
+          "candidates": [
+            {
+              "id": "A",
+              "digest": "5cd737e2a653296817d8d12fdb2cc67c654224514bc820fa7c395cb725a8c34d"
+            }
+          ],
+          "selected": null,
+          "reason": "Option A divides the commission by 100, which changes the unit from cents to dollars. This is likely incorrect for a commission calculation that should remain in cents."
+        },
+        "reason": "Model review supplied no eligible candidate.",
+        "checks": []
+      },
+      "state": "Recovered",
+      "userState": "Recovered",
+      "correct": true,
+      "onTime": true,
+      "promoted": true,
+      "invalidPromotion": false,
+      "replay": true,
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "durationMs": 3043,
+      "usage": {
+        "inputTokens": 204,
+        "outputTokens": 47,
+        "estimatedCost": 0
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for commissionCents",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for commissionCents",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 101
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "diff": "diff --git a/business/rule.ts b/business/rule.ts\nindex b0272a3..9028a51 100644\n--- a/business/rule.ts\n+++ b/business/rule.ts\n@@ -1,3 +1,3 @@\n export function commissionCents(row: any): any {\n-  return row.netCents * row.percent;\n+  return ((row.netCents * row.percent) / 100);\n }"
+    },
+    {
+      "name": "mixed-sign-accounting",
+      "operation": "closingCash",
+      "sha": "94115ac757e857ec5e8610d52ee77320508dcc4c",
+      "activeSha": "79eede31f234bb06035e08746061919d38a1a90c",
+      "provider": "hybrid-reviewed",
+      "repairSource": "offline",
+      "modelAttempts": 1,
+      "fallbackReason": "Model review supplied no eligible candidate.",
+      "regressionSource": null,
+      "modelProtocol": "candidate-review-v2",
+      "decisionSource": "offline",
+      "selection": null,
+      "primaryCandidate": {
+        "repairSource": "offline",
+        "decisionSource": "ollama",
+        "selection": {
+          "status": "abstained",
+          "candidates": [
+            {
+              "id": "A",
+              "digest": "67392e2dbb7f7dfe7413e45fd85a81dad1ac5615e1ba92f4ff90d645c44da48d"
+            }
+          ],
+          "selected": null,
+          "reason": "The proposed fix in option A changes the business rule by subtracting refunds from the opening balance and adding sales, which is the opposite of the original rule. The original rule is likely intended to calculate the closing cash by summa"
+        },
+        "reason": "Model review supplied no eligible candidate.",
+        "checks": []
+      },
+      "state": "Recovered",
+      "userState": "Recovered",
+      "correct": true,
+      "onTime": true,
+      "promoted": true,
+      "invalidPromotion": false,
+      "replay": true,
+      "holdouts": [
+        true,
+        true,
+        true
+      ],
+      "durationMs": 3139,
+      "usage": {
+        "inputTokens": 200,
+        "outputTokens": 59,
+        "estimatedCost": 0
+      },
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for closingCash",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for closingCash",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 55
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "2 cases passed",
+          "ms": 1
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "diff": "diff --git a/business/rule.ts b/business/rule.ts\nindex 11cabea..3ab85f7 100644\n--- a/business/rule.ts\n+++ b/business/rule.ts\n@@ -1,3 +1,3 @@\n export function closingCash(row: any): any {\n-  return row.opening + row.refunds - row.sales;\n+  return row.opening - row.refunds + row.sales;\n }"
+    }
+  ]
+}

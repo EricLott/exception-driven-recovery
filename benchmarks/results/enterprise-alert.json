@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-12-04T21:50:21.004Z",
+  "monitorRestarted": true,
+  "notifications": [
+    {
+      "key": "7d4e2a42-4dc6-4927-b4de-46c72c7e5f6c",
+      "event": {
+        "id": "7d4e2a42-4dc6-4927-b4de-46c72c7e5f6c",
+        "type": "edr.readiness",
+        "state": "firing",
+        "reason": "queue_saturated",
+        "at": 1796421012611
+      },
+      "status": 503,
+      "receivedAt": 1796421012632
+    },
+    {
+      "key": "7d4e2a42-4dc6-4927-b4de-46c72c7e5f6c",
+      "event": {
+        "id": "7d4e2a42-4dc6-4927-b4de-46c72c7e5f6c",
+        "type": "edr.readiness",
+        "state": "firing",
+        "reason": "queue_saturated",
+        "at": 1796421012611
+      },
+      "status": 204,
+      "receivedAt": 1796421012820
+    },
+    {
+      "key": "d8bb233b-bc9a-484f-b9bb-f03d9d31d930",
+      "event": {
+        "id": "d8bb233b-bc9a-484f-b9bb-f03d9d31d930",
+        "type": "edr.readiness",
+        "state": "resolved",
+        "reason": "ready",
+        "at": 1796421020897
+      },
+      "status": 204,
+      "receivedAt": 1796421020940
+    }
+  ]
+}

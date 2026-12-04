@@ -40,6 +40,9 @@ code { font-size:12px; overflow-wrap:anywhere }
 .page-head p { margin-top:7px }
 .page-head button,.operation-actions button { min-height:40px; white-space:nowrap }
 .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:20px }
+.worker-status { display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; margin:0 0 16px; font-size:12px; color:var(--colorNeutralForeground2) }
+.worker-status strong { color:var(--colorNeutralForeground1) }
+.worker-status a { color:var(--colorBrandForeground1) }
 .metric,.panel,.recovery-card { background:var(--colorNeutralBackground1); border:1px solid var(--colorNeutralStroke2); border-radius:var(--borderRadiusXLarge,8px) }
 .metric { padding:17px 16px 15px; min-width:0 }
 .metric-title { display:flex; align-items:flex-start; justify-content:space-between; gap:4px; color:var(--colorNeutralForeground2); font-weight:600; font-size:12px }

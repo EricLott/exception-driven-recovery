@@ -45,7 +45,7 @@ function inputFields(value) {
 export function createLocalizer({ embedding = lexicalEmbedding } = {}) {
   const versions = new Map();
   return {
-    async diagnose({ sources, sha, incident, mode = 'dependency', memory = [] }) {
+    async diagnose({ sources, sha, incident, mode = 'dependency', memory = [], contractIntent }) {
       if (!['stack', 'semantic', 'dependency', 'memory'].includes(mode)) throw new Error('Unknown diagnostic mode');
       const { operation, input, expected } = incident;
       const stack = String(incident.stack || '').slice(0, 1800).replaceAll('\\', '/');
@@ -92,6 +92,7 @@ export function createLocalizer({ embedding = lexicalEmbedding } = {}) {
         item.edits.every(edit => ranked.some(file => file.path === edit.path && file.source === edit.before)))
         .slice(0, 3).map(({ incidentId, sha, rootCause, edits }) => ({ incidentId, sha, rootCause, edits })) : [];
       return { sha, mode, incident: { operation, input, expected, stack }, ranked, memory: history,
+        ...(typeof contractIntent === 'string' && contractIntent.trim() ? { contractIntent: contractIntent.trim().slice(0, 400) } : {}),
         embedding: mode === 'stack' ? null : embedding.name };
     },
   };

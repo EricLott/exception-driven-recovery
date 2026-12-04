@@ -5,12 +5,20 @@ export interface Scenario {
   name: string
   description?: string
   input?: unknown
+  readOnly?: boolean
 }
 export interface Dashboard {
   incidents: Incident[]
   scenarios: Scenario[]
   activeSha: string
   slaMs: number
+  workers?: { accepting: boolean; queued: number; running: number; limit: number; capacity: boolean; releaseReady: boolean }
+  releaseMode?: 'local' | 'report-only' | 'validate-only'
+  totalIncidents: number
+  metrics: {states: Record<string,number>; recovered: number; recoveryDurationMsSum: number; withinSlaRecovered: number}
+}
+export class ServiceError extends Error {
+  constructor(public status: number, public reference: string | null) { super('Local request failed') }
 }
 export async function request<T>(path: string, body?: unknown): Promise<T> {
   const response = await fetch(path, {
@@ -20,7 +28,7 @@ export async function request<T>(path: string, body?: unknown): Promise<T> {
     cache: 'no-store',
     signal: AbortSignal.timeout(10000),
   })
-  if (!response.ok) throw new Error('Local service unavailable')
+  if (!response.ok) throw new ServiceError(response.status,response.headers.get('X-Request-Id'))
   return response.json() as Promise<T>
 }
 

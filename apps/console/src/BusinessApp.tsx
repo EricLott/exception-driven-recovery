@@ -25,10 +25,12 @@ export function RecoveryCard({ session, close }: { session: Session; close(): vo
   },[session.terminal])
   const seconds = Math.max(0, Math.ceil((session.deadline-now)/1000))
   const title = session.terminal === 'disabled' ? 'Application stopped' : session.terminal === 'expired' ? 'Recovery time expired' :
-    session.terminal === 'unavailable' ? 'Recovery service unavailable' : session.terminal ? 'This operation needs review' : 'Recovering your operation'
+    session.terminal === 'unavailable' ? 'Recovery service unavailable' : session.terminal === 'release' ? 'Corrected release unverified' :
+    session.terminal ? 'This operation needs review' : 'Recovering your operation'
   const description = session.terminal === 'disabled' ? 'EDR was off. The operation ended when the exception occurred.' :
     session.terminal === 'expired' ? 'The application has stopped waiting. You can follow the repair in the incident queue.' :
-    session.terminal === 'unavailable' ? 'The application could not reach the incident service.' :
+    session.terminal === 'unavailable' ? 'The incident service could not accept this report.' :
+    session.terminal === 'release' ? 'Automatic reload stopped. Check the deployment evidence for this incident.' :
     session.terminal ? 'The repair stopped before the application could reload.' :
     'Keep this tab open. It will reload and repeat the read-only operation after a verified repair.'
   return <section className={'recovery-card ' + (session.terminal ? 'terminal' : '')} aria-label="Session recovery">
@@ -60,7 +62,8 @@ export function BusinessApp({ data, enabled, setEnabled, session, close, selecte
       <aside className="panel recovery-mode"><div className="panel-head"><div><h2>Recovery settings</h2></div><ShieldCheckmark20Regular/></div><div className="operation-body">
         <Switch label="Enable EDR" checked={enabled} disabled={!!session || busy} onChange={(_,d)=>setEnabled(d.checked)}/>
         <p>{enabled ? 'An unhandled exception opens an incident and starts an autonomous repair.' : 'An unhandled exception stops this operation immediately.'}</p>
-        <dl className="setting-values"><div><dt>Recovery SLA</dt><dd>{formatDuration(data.slaMs)}</dd></div><div><dt>Deployment</dt><dd>Local staging</dd></div></dl>
+        <dl className="setting-values"><div><dt>Recovery SLA</dt><dd>{formatDuration(data.slaMs)}</dd></div><div><dt>Release mode</dt>
+          <dd>{data.releaseMode === 'report-only' ? 'Report only' : data.releaseMode === 'validate-only' ? 'Validate only' : 'Local staging'}</dd></div></dl>
       </div></aside>
     </div>
     {session && <RecoveryCard session={session} close={close}/>}
@@ -71,7 +74,7 @@ export function BusinessApp({ data, enabled, setEnabled, session, close, selecte
   </>
 }
 
-export function throwApplicationFault(response: Extract<RunResult,{ok:false}>, scenarioId: string) {
-  throw new ApplicationFault(response.error, { scenarioId, sha: response.sha })
+export function throwApplicationFault(response: Extract<RunResult,{ok:false}>, scenarioId: string, readOnly: boolean) {
+  throw new ApplicationFault(response.error, { scenarioId, sha: response.sha, readOnly })
 }
 export type { RunResult }

@@ -19,8 +19,13 @@ export function canTransition(from, to) {
 
 export async function createRecovery(options) {
   const { directory, slaMs = 120000, mode = 'memory', provider = 'offline', scenarios = defaults,
-    issues = new LocalIssues(), localizer = createLocalizer(), agent = proposeRepair } = options;
-  if (!Number.isSafeInteger(slaMs) || slaMs < 1) throw new Error('Invalid recovery SLA');
+    issues = new LocalIssues(), localizer = createLocalizer(), agent = proposeRepair,
+    maxConcurrent = 2, maxQueued = 64, releaseMode = 'local', verifiedFallback = false } = options;
+  if (!Number.isSafeInteger(slaMs) || slaMs < 1 || slaMs > 2147483647) throw new Error('Invalid recovery SLA');
+  if (!Number.isSafeInteger(maxConcurrent) || maxConcurrent < 1 ||
+      !Number.isSafeInteger(maxQueued) || maxQueued < 0) throw new Error('Invalid recovery worker limits');
+  if (!['local', 'report-only', 'validate-only'].includes(releaseMode)) throw new Error('Invalid recovery release mode');
+  if (verifiedFallback && provider !== 'hybrid-reviewed') throw new Error('Verified fallback requires model-reviewed repair');
   const store = new RecoveryStore(directory);
   let runtime;
   try { runtime = options.runtime ?? await createRuntime({ directory: path.join(directory, 'deployment'), scenarios }); }
@@ -29,7 +34,10 @@ export async function createRecovery(options) {
   events.setMaxListeners(0);
   const live = new Map();
   const jobs = new Map();
-  const observations = new Map();
+  const pending = [];
+  let running = 0;
+  let accepting = true;
+  let closing;
   const byId = new Map(scenarios.map(s => [s.id, s]));
   const sourceNames = [...new Set([...permittedFiles, ...scenarios.map(s => s.path)])];
   function save(i) { store.save(i); events.emit('update', { id: i.id, state: i.state, userState: i.userState }); }
@@ -39,13 +47,40 @@ export async function createRecovery(options) {
     i.timeline.push({ at: Date.now(), state: 'SLA Expired', message: 'Session deadline reached. Local repair continues.' });
     save(i);
   }
-  // The SQLite owner lock excludes other live hosts before crash reconciliation.
-  for (const i of store.all().filter(i => !terminal.has(i.state))) {
+  // A Detected incident has not started any external work. Resume it. Later
+  // phases may have performed irreversible work and need reconciliation.
+  const resumable = [];
+  for (const i of store.unfinished()) {
     expire(i);
+    if (i.state === 'Detected') {
+      resumable.push(i);
+      continue;
+    }
+    const scenario = byId.get(i.scenarioId);
+    const candidateSha = i.result?.candidateSha;
+    let releaseVerified = false;
+    if (i.state === 'Deploying' && scenario && candidateSha && candidateSha !== i.sha) {
+      try {
+        if (runtime.confirmDeployment) {
+          // The application host may prepare a shadow version. Only the
+          // authoritative target can confirm that its actual traffic moved.
+          releaseVerified = await runtime.confirmDeployment({ candidateSha, previousSha: i.sha, scenario }) === true;
+        } else if (candidateSha === runtime.activeSha()) {
+          await runtime.invoke(scenario);
+          releaseVerified = true;
+        }
+      } catch { /* Keep an unconfirmed release with the operator. */ }
+    }
     i.finishedAt = Date.now();
-    i.state = 'Escalated';
-    if (i.userState === 'Recovering') i.userState = 'Escalated';
-    i.timeline.push({ at: i.finishedAt, state: i.state, message: 'Host restarted during repair. Inspect the active release.' });
+    expire(i);
+    i.state = releaseVerified ? 'Recovered' : 'Escalated';
+    if (i.userState === 'Recovering') i.userState = i.state;
+    if (releaseVerified) i.result.deployment = {
+      ok: true, activeSha: candidateSha, previousSha: i.sha, rolledBack: false, reconciled: true
+    };
+    i.timeline.push({ at: i.finishedAt, state: i.state, message: releaseVerified ?
+      'Verified the approved release and original contract after restart.' :
+      'Host restarted during repair. Inspect the active release.' });
     save(i);
   }
   async function invoke(scenarioId) {
@@ -55,14 +90,12 @@ export async function createRecovery(options) {
     try { return { ok: true, value: await runtime.invoke(scenario), sha }; }
     catch (err) {
       const error = sanitizeError(err, sourceNames);
-      observations.set(sha + '/' + scenarioId, error);
-      if (observations.size > 1000) observations.delete(observations.keys().next().value);
+      store.recordObservation(sha, scenarioId, error);
       return { ok: false, error, sha };
     }
   }
   async function run(i, scenario) {
     let attempt;
-    const timer = setTimeout(() => expire(i), Math.max(0, i.deadline - Date.now()));
     const issueTasks = [];
     let issueQueue = Promise.resolve();
     function issueTask(fn) {
@@ -86,37 +119,76 @@ export async function createRecovery(options) {
     }
     async function timed(field, fn) {
       const start = performance.now();
-      try { return await fn(); } finally { i.phases[field] = Math.round(performance.now() - start); }
+      try { return await fn(); } finally { i.phases[field] = (i.phases[field] ?? 0) + Math.round(performance.now() - start); }
     }
     try {
       issueTask(async () => { i.issue = await issues.create(i); });
       change('Diagnosing', 'Locate the fault in the deployed source version.');
+      if (releaseMode === 'report-only') {
+        change('Escalated', 'Incident reported for manual review. Repair execution is disabled.');
+        return;
+      }
       if (!scenario) { change('Escalated', 'No trusted reproduction is registered for this exception.'); return; }
       attempt = await runtime.begin(i.sha);
       const sources = await loadSources(attempt.path);
       const { operation, input, expected } = scenario;
       const memory = mode === 'memory' ? store.recall(operation) : [];
       const context = await timed('localizationMs', () => localizer.diagnose({ sha: i.sha, sources, mode, memory,
+        contractIntent: scenario.contractIntent,
         incident: { operation, input, expected, name: i.error.name, message: i.error.message, stack: i.error.stack } }));
       i.result.ranked = context.ranked.map(({ path, symbol, score, kind, startLine, endLine }) => ({ path, symbol, score, kind, startLine, endLine }));
       i.result.memoriesRetrieved = memory.length;
       change('Remediating', 'Generate a source correction and a regression case.');
-      const proposal = await timed('agentMs', async () => {
+      const primary = await timed('agentMs', async () => {
         if (scenario.control === 'slow') await delay(options.slowMs ?? slaMs + 200);
-        return agent(context, { provider });
+        return agent(context, { provider, model: options.model, modelPort: options.modelPort });
       });
+      let proposal = primary;
+      let validation;
+      async function fallback(reason) {
+        const replacement = await timed('agentMs', () => agent(context, { provider: 'offline' }));
+        i.result.primaryCandidate = { repairSource: primary.repairSource ?? null, decisionSource: primary.decisionSource ?? null,
+          selection: primary.selection ?? null, reason, checks: validation?.checks ?? [] };
+        i.timeline.push({ at: Date.now(), state: i.state, message: 'Try the bounded fallback under the same release policy.' });
+        save(i);
+        return { ...replacement, provider: primary.provider, usage: primary.usage,
+          model: primary.model, modelProtocol: primary.modelProtocol, modelAttempts: primary.modelAttempts,
+          fallbackReason: reason, decisionSource: 'offline' };
+      }
+      if (verifiedFallback && !proposal.edits?.length) proposal = await fallback('Model review supplied no eligible candidate.');
+      if (proposal.edits?.length) {
+        change('Validating', 'Reproduce the incident, apply the patch, test and build.');
+        validation = await timed('validationMs', () => runtime.validate(attempt, scenario, proposal, context));
+        if (verifiedFallback && proposal === primary && validation.decision === 'Failed' &&
+          validation.checks?.some(check => ['Regression green', 'Existing tests'].includes(check.name) && !check.passed)) {
+          const alternate = await fallback('The reviewed candidate failed an independent regression check.');
+          if (alternate.edits?.length) {
+            await runtime.release(attempt);
+            attempt = await runtime.begin(i.sha);
+            proposal = alternate;
+            validation = await timed('validationMs', () => runtime.validate(attempt, scenario, proposal, context));
+          }
+        }
+      }
       Object.assign(i.result, { provider: proposal.provider, rootCause: proposal.rootCause, agentConfidence: proposal.confidence,
         usage: proposal.usage, agentEvidence: proposal.evidence, agentRisk: proposal.risk,
         model: proposal.model ?? null, memoriesProvided: proposal.memoriesProvided ?? context.memory?.length ?? 0,
         memoryUsed: proposal.memoryHit ?? null, memoryMatchIncidentId: proposal.memoryMatchIncidentId ?? null,
-        searchAttempts: proposal.attempts ?? null });
+        searchAttempts: proposal.attempts ?? null, repairSource: proposal.repairSource ?? null,
+        modelAttempts: proposal.modelAttempts ?? null, replayAttempts: proposal.replayAttempts ?? null,
+        fallbackReason: proposal.fallbackReason ?? null, regressionSource: proposal.regressionSource ?? null,
+        modelProtocol: proposal.modelProtocol ?? null, decisionSource: proposal.decisionSource ?? null,
+        selection: proposal.selection ?? null });
       if (!proposal.edits?.length) { change('Escalated', 'No admissible source correction was proposed.'); return; }
-      change('Validating', 'Reproduce the incident, apply the patch, test and build.');
-      const validation = await timed('validationMs', () => runtime.validate(attempt, scenario, proposal, context));
       Object.assign(i.result, { confidence: validation.confidence, risk: validation.risk, checks: validation.checks,
         diff: validation.diff, patchSize: validation.patchSize, reason: validation.reason, regression: proposal.regression });
       if (!validation.ok || validation.decision !== 'Deploy') {
         change(validation.decision === 'Escalated' ? 'Escalated' : 'Failed', validation.reason || 'Validation rejected the correction.'); return;
+      }
+      i.result.candidateSha = validation.candidateSha ?? null;
+      if (releaseMode === 'validate-only') {
+        change('Escalated', 'Candidate validated. The service owner controls deployment.');
+        return;
       }
       change('Deploying', 'Start staging, check health and promote the validated version.');
       const deployment = await timed('deploymentMs', () => runtime.deploy(attempt, scenario, validation, { failHealth: scenario.control === 'rollback' }));
@@ -130,22 +202,50 @@ export async function createRecovery(options) {
         // Only allow bounded service diagnostics into the audit. Agent output is never executed here.
         const code = ['ENOENT', 'EACCES', 'EPERM', 'ETIMEDOUT'].includes(error?.code) ? ' (' + error.code + ')' : '';
         change('Failed', 'Local recovery worker could not finish' + code + '.');
-        if (options.onError) options.onError(error);
+        options.onError?.(error, { incidentId: i.id });
       }
     } finally {
-      clearTimeout(timer);
       try { if (attempt) await runtime.release(attempt); }
       catch (error) {
         i.cleanupError = 'The local worktree could not be released. Inspect the runtime directory.';
         save(i);
-        options.onError?.(error);
+        options.onError?.(error, { incidentId: i.id });
       }
-      finally { await Promise.all(issueTasks); live.delete(i.id); jobs.delete(i.id); }
+      finally { await Promise.all(issueTasks); }
     }
   }
+  function pump() {
+    while (running < maxConcurrent && pending.length) {
+      const work = pending.shift();
+      running++;
+      Promise.resolve().then(() => run(work.incident, work.scenario))
+        .catch(work.reject).finally(() => {
+          clearTimeout(work.timer);
+          live.delete(work.incident.id);
+          jobs.delete(work.incident.id);
+          running--;
+          work.resolve();
+          pump();
+        });
+    }
+  }
+  function enqueue(incident, scenario) {
+    const timer = setTimeout(() => expire(incident), Math.max(0, incident.deadline - Date.now()));
+    const next = Promise.withResolvers();
+    // Public callers may read the incident without waiting on the worker.
+    void next.promise.catch(() => {});
+    jobs.set(incident.id, next.promise);
+    pending.push({ incident, scenario, timer, resolve: next.resolve, reject: next.reject });
+    pump();
+  }
+  for (const incident of resumable) {
+    live.set(incident.id, incident);
+    enqueue(incident, byId.get(incident.scenarioId));
+  }
   function report({ scenarioId, sha, error, context }) {
+    if (!accepting) throw Object.assign(new Error('The recovery service is draining.'), { code: 'EDR_DRAINING' });
     const scenario = byId.get(scenarioId);
-    const seen = observations.get(sha + '/' + scenarioId);
+    const seen = scenario ? store.observation(sha, scenarioId, Date.now() - Math.max(slaMs, 15 * 60000)) : null;
     if (scenario && !seen) throw new Error('No observed failure for that source version');
     if (!scenario && sha !== runtime.activeSha()) throw new Error('Unknown deployed version');
     const safe = seen ?? sanitizeError(error, sourceNames);
@@ -157,6 +257,8 @@ export async function createRecovery(options) {
       save(i);
       return i;
     }
+    if (running >= maxConcurrent && pending.length >= maxQueued)
+      throw Object.assign(new Error('The recovery queue is full.'), { code: 'EDR_QUEUE_FULL' });
     const now = Date.now();
     const i = { id: 'EDR-' + randomUUID().slice(0, 12).toUpperCase(), scenarioId: scenario?.id ?? 'browser',
       fingerprint: key, sha, state: 'Detected', userState: 'Recovering', createdAt: now, deadline: now + slaMs,
@@ -168,10 +270,19 @@ export async function createRecovery(options) {
         operation: scenario?.operation ?? null }, phases: {}, result: {}, timeline: [{ at: now, state: 'Detected', message: 'Application exception captured.' }] };
     live.set(i.id, i);
     save(i);
-    jobs.set(i.id, Promise.resolve().then(() => run(i, scenario)));
+    enqueue(i, scenario);
     return i;
   }
-  return { runtime, store, events, invoke, report, slaMs, scenarios,
+  return { runtime, store, events, invoke, report, slaMs, scenarios, releaseMode,
+    status() { return { accepting, queued: pending.length, running, limit: maxConcurrent }; },
     async wait(id) { await jobs.get(id); return store.get(id); },
-    async close() { await Promise.allSettled([...jobs.values()]); try { await runtime.close?.(); } finally { store.close(); } } };
+    close() {
+      if (!closing) {
+        accepting = false;
+        closing = Promise.allSettled([...jobs.values()]).then(async () => {
+          try { await runtime.close?.(); } finally { store.close(); }
+        });
+      }
+      return closing;
+    } };
 }

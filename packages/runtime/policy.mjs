@@ -1,9 +1,46 @@
 import { isDeepStrictEqual } from 'node:util';
 import ts from 'typescript';
+import { parseUnit } from '../repair/language.mjs';
 
 export function protectedFile(name) {
-  const words = name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+  const words = name.replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
   return /(?:^|[^a-z])(?:auth[a-z]*|permission[s]?|rbac|secret[s]?|credential[s]?|token[s]?|deploy[a-z]*|polic[a-z]*|schema[s]?|migration[s]?|database|db|sql|password[s]?|session[s]?|oauth|iam|acl)(?:[^a-z]|$)/.test(words);
+}
+
+function sensitiveUnit(unit) {
+  function sensitive(node) {
+    if (ts.isPropertyAccessExpression(node) && protectedFile(node.name.text)) return true;
+    if (ts.isElementAccessExpression(node) && ts.isStringLiteral(node.argumentExpression) &&
+        protectedFile(node.argumentExpression.text)) return true;
+    return ts.forEachChild(node, sensitive);
+  }
+  return protectedFile(unit.path) || protectedFile(unit.symbol) || Boolean(sensitive(unit.expr));
+}
+
+function answerLiterals(unit, answer) {
+  let count = 0;
+  function visit(node) {
+    // A fixed property key is a source address. All other string literals in
+    // this expression language carry executable data, including nested arms.
+    if (ts.isStringLiteral(node) && node.text === answer &&
+        !(ts.isElementAccessExpression(node.parent) && node.parent.argumentExpression === node)) count++;
+    ts.forEachChild(node, visit);
+  }
+  visit(unit.expr);
+  return count;
+}
+
+// A business-named helper can also determine the behavior of a protected rule.
+function protectedSources(sources) {
+  const units = new Map(Object.entries(sources).map(([name, source]) => [name, parseUnit(name, source)]));
+  const blocked = new Set();
+  function protect(unit) {
+    if (!unit || blocked.has(unit.path)) return;
+    blocked.add(unit.path);
+    for (const item of unit.imports.values()) protect(units.get(item.path));
+  }
+  for (const unit of units.values()) if (sensitiveUnit(unit)) protect(unit);
+  return blocked;
 }
 
 function shape(path, source) {
@@ -24,15 +61,21 @@ export function screenProposal(proposal, scenario, sources, permitted) {
       proposal.regression?.operation !== scenario.operation)
     throw new Error('The regression must preserve the reported input and trusted business contract.');
   const seen = new Set();
+  const restricted = protectedSources(sources);
   for (const { path, content } of proposal.edits) {
     if (typeof path !== 'string' || !/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.ts$/.test(path) ||
-        protectedFile(path) || !permitted.has(path) || !Object.hasOwn(sources, path))
+        restricted.has(path) || !permitted.has(path) || !Object.hasOwn(sources, path))
       throw new Error('The proposed source is outside the permitted file list.');
     if (seen.has(path) || typeof content !== 'string' || Buffer.byteLength(content) > 8192 || content === sources[path])
       throw new Error('Invalid or empty source edit.');
     if (content.includes('///') || content.includes('@ts-') ||
         !isDeepStrictEqual(shape(path, sources[path]), shape(path, content)))
       throw new Error('Compiler directives, new imports and API changes require review.');
+    const candidate = parseUnit(path, content);
+    if (sensitiveUnit(candidate)) throw new Error('The edit touches protected business data.');
+    if (typeof scenario.expected === 'string' &&
+        answerLiterals(candidate, scenario.expected) > answerLiterals(parseUnit(path, sources[path]), scenario.expected))
+      throw new Error('The repair embeds the captured string result as a new literal. Independent review is required.');
     seen.add(path);
   }
 }

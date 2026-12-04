@@ -11,14 +11,18 @@ import { summarize } from './metrics.mjs';
 
 const {values:args} = parseArgs({options:{
   provider:{type:'string',default:'offline'}, 'sla-ms':{type:'string',default:'120000'},
-  workers:{type:'string',default:'2'}, output:{type:'string'}, mode:{type:'string'}, scenario:{type:'string'}
+  workers:{type:'string',default:'2'}, output:{type:'string'}, mode:{type:'string'}, scenario:{type:'string',multiple:true},
+  model:{type:'string',default:'gemma3:4b'}, 'model-port':{type:'string',default:'11434'},
+  'verified-fallback':{type:'boolean',default:false}
 }});
 const modes=['traditional','stack','semantic','dependency','memory'];
 const selected=args.mode ? modes.filter(m => m === args.mode) : modes;
-const cases = args.scenario ? scenarios.filter(s => s.id === args.scenario) : scenarios;
-const slaMs = Number(args['sla-ms']), workers = Number(args.workers);
+const requested = new Set(args.scenario ?? []);
+const cases = requested.size ? scenarios.filter(s => requested.has(s.id)) : scenarios;
+const slaMs = Number(args['sla-ms']), workers = Number(args.workers), modelPort = Number(args['model-port']);
 if (!selected.length || !cases.length || !Number.isInteger(workers) || workers<1 || workers>8 ||
-  !Number.isSafeInteger(slaMs) || slaMs<1) throw new Error('Invalid benchmark settings');
+  !Number.isSafeInteger(slaMs) || slaMs<1 || (requested.size && cases.length !== requested.size) ||
+  !Number.isInteger(modelPort) || modelPort<1 || modelPort>65535) throw new Error('Invalid benchmark settings');
 const root = fileURLToPath(new URL('../',import.meta.url));
 const session = randomUUID().slice(0, 12);
 const directory = path.join(root,'.edr-bench',session);
@@ -36,15 +40,16 @@ for (const parent of implementation) {
 for (const file of ['sample/catalog.mjs','package-lock.json']) stamp.update(await readFile(path.join(root,file)));
 const implementationDigest=stamp.digest('hex');
 let modelDigest=null;
-if(args.provider==='ollama'){
-  const tags=await fetch('http://127.0.0.1:11434/api/tags',{redirect:'error',signal:AbortSignal.timeout(5000)}).then(r=>r.json());
-  modelDigest=tags.models.find(m=>m.name==='gemma3:4b')?.digest ?? null;
+if(args.provider!=='offline'){
+  const tags=await fetch('http://127.0.0.1:'+modelPort+'/api/tags',{redirect:'error',signal:AbortSignal.timeout(5000)}).then(r=>r.json());
+  modelDigest=tags.models.find(m=>m.name===args.model)?.digest ?? null;
 }
 const warmCases = new Set(['null-reference','calculation','boundary']);
 const memories = new Map(), rows = [];
 async function trial(mode,scenario,warm=false) {
   const dir = path.join(directory, String(modes.indexOf(mode)) + '-' + scenarios.indexOf(scenario) + (warm ? '-repeat' : ''));
-  const service = await createRecovery({directory:dir,mode,provider:args.provider,slaMs,onError:e=>console.error(e.message)});
+  const service = await createRecovery({directory:dir,mode,provider:args.provider,model:args.model,
+    modelPort,verifiedFallback:args['verified-fallback'],slaMs,onError:e=>console.error(e.message)});
   try {
     const previous = memories.get(scenario.id);
     if(warm && mode==='memory' && previous) service.store.remember(previous.incidentId,scenario.operation,previous);
@@ -85,6 +90,8 @@ async function trial(mode,scenario,warm=false) {
       rejectedRegression:!!result.checks?.some(c=>c.name==='Existing tests' && !c.passed),
       confidence:result.confidence ?? null,risk:result.risk ?? null,patchLines:result.patchSize?.lines ?? 0,
       usage:result.usage ?? (mode==='traditional'?{inputTokens:0,outputTokens:0,estimatedCost:0}:null),
+      repairSource:result.repairSource ?? null,decisionSource:result.decisionSource ?? null,
+      selection:result.selection ?? null,primaryCandidate:result.primaryCandidate ?? null,
       model:result.model,memoriesRetrieved:result.memoriesRetrieved ?? 0,memoriesProvided:result.memoriesProvided ?? 0,
       memoryUsed:result.memoryUsed ?? null,exactMemoryMatch:result.memoryMatchIncidentId ?? null,searchAttempts:result.searchAttempts,
       rootCause:result.rootCause,evidence:result.agentEvidence ?? null,reason:result.deployment?.reason ?? result.reason ?? incident?.timeline.at(-1)?.message ?? null,
@@ -107,7 +114,8 @@ await pool(selected.filter(m=>['memory','dependency'].includes(m)).flatMap(m=>ca
 rows.sort((a,b)=>modes.indexOf(a.mode)-modes.indexOf(b.mode) || a.cohort.localeCompare(b.cohort) ||
   scenarios.findIndex(s=>s.id===a.scenario)-scenarios.findIndex(s=>s.id===b.scenario));
 const summary=Object.fromEntries(selected.map(m=>[m,summarize(rows.filter(r=>r.mode===m && r.cohort==='cold'))]));
-const report={startedAt,finishedAt:new Date().toISOString(),session,provider:args.provider,slaMs,workers,implementationDigest,modelDigest,
+const report={startedAt,finishedAt:new Date().toISOString(),session,provider:args.provider,
+  model:args.provider==='offline'?null:args.model,verifiedFallback:args['verified-fallback'],slaMs,workers,implementationDigest,modelDigest,
   environment:{node:process.version,platform:process.platform,arch:process.arch,cpu:os.cpus()[0]?.model},
   summary,repeat:rows.filter(r=>r.cohort==='repeat').map(({mode,scenario,durationMs,phases,memoriesRetrieved,memoryUsed,state})=>
     ({mode,scenario,durationMs,agentMs:phases.agentMs,memoriesRetrieved,memoryUsed,state})),rows};
