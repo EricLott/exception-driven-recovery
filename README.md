@@ -4,41 +4,11 @@
 
 This local demo app teaches exception-driven recovery (EDR) with 12 sample failures and a recovery console.
 
-A shipment arrives without a carrier code. The app crashes while reading the missing field. With EDR, the same failure can start a repair while the browser shows a countdown. If the repair passes validation and the release is healthy, the browser reloads and retries the read-only request.
+[Open the interactive tour](https://ericlott.github.io/exception-driven-recovery/) · [Run the lab](#2-trigger-the-same-exception-twice) · [Read the measured results](#what-the-experiment-found) · [Plan a GitHub pilot](docs/github-getting-started.md)
 
-[Take the two-minute tour](#1-predict-the-outcome) · [Run the lab](#2-trigger-the-same-exception-twice) · [Read the measured results](#what-the-experiment-found)
+## 1. Try the interactive tour
 
-## 1. Predict the outcome
-
-Choose a case below. Read the prediction, then open the answer. You can try each case in the local lab.
-
-<details>
-<summary><strong>The patch fixes the reported quote but changes the price on an existing quote. Should it ship?</strong></summary>
-
-**Reject the patch.** The generated regression test passes. An existing test fails, so the active release stays in place. Try **Promotional quote** and open the incident’s **Evidence** tab to find both results.
-
-</details>
-
-<details>
-<summary><strong>Two customers hit the same exception at the same time. How many repairs start?</strong></summary>
-
-**One.** When both reports have the same exception fingerprint and deployed commit, they join one incident. Both browser sessions can reload after that repair. Try **Duplicate receiving failures** and check the occurrence count.
-
-</details>
-
-<details>
-<summary><strong>The countdown reaches zero while the repair is still running. What happens next?</strong></summary>
-
-**The user sees a terminal error with an incident reference. The repair continues.** A late repair can help future requests. The expired session keeps its terminal message. Try **Delayed reconciliation** and watch the browser and incident timeline with the default 120-second deadline.
-
-</details>
-
-<details>
-<summary><strong>The build passes every test, but the promoted release returns HTTP 503. Which version serves the next request?</strong></summary>
-
-**The previous healthy release.** The deployment engine rolls back. Try **Staging health failure** and compare the active commit before and after the attempt.
-
-</details>
+Choose a failure and run it with EDR on or off. Follow what the browser shows while a simulated repair succeeds, fails validation, runs past the deadline, or rolls back. The tour uses illustrative timing. You can also open `docs/index.html` from a local clone. [Launch the tour](https://ericlott.github.io/exception-driven-recovery/)
 
 ## 2. Trigger the same exception twice
 
@@ -74,32 +44,7 @@ The browser has a deadline. The repair follows the repository's existing tests, 
 
 [Local state diagrams](ARCHITECTURE.md) · [GitHub reference architecture](docs/github-reference-architecture.md)
 
-<details>
-<summary><strong>Why does the regression test need to fail first?</strong></summary>
-
-A test that already passes on the deployed version gives no evidence that it captures the exception. The lab reproduces the failure, checks that the new test fails on the original code and passes on the patch, then runs the existing tests. The host also checks the permitted files, source grammar, build, and evidence score before promotion. [Validation and policy](ARCHITECTURE.md#repair-and-deployment)
-
-</details>
-
-<details>
-<summary>Find all 12 scenarios</summary>
-
-| Operation | What to inspect |
-| --- | --- |
-| Missing account owner | Fallback for a null owner |
-| Carrier code unavailable | Fallback for a missing property |
-| Invoice extension | Business contract catches incorrect arithmetic |
-| Incomplete inventory response | Cached value replaces missing API data |
-| Warehouse location format | Keyed manifest and legacy array format |
-| Freight threshold | Equality at a boundary |
-| Consolidated order estimate | Two faulty imported functions |
-| Approval threshold | Protected code requires review |
-| Delayed reconciliation | The session expires before the worker finishes |
-| Promotional quote | An existing test rejects a candidate |
-| Duplicate receiving failures | One repair for two reports |
-| Staging health failure | An injected HTTP 503 triggers rollback |
-
-</details>
+Try **Duplicate receiving failures** in the local app to see two reports share one repair. [All 12 demo operations](sample/catalog.mjs) · [Validation and policy](ARCHITECTURE.md#repair-and-deployment)
 
 ## What the experiment found
 

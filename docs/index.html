@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore exception-driven recovery with a browser-based walkthrough.">
+  <title>Exception-driven recovery | Interactive guide</title>
+  <link rel="stylesheet" href="tour.css">
+  <script src="tour.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="#top" class="brand">Exception-driven recovery</a>
+    <a href="https://github.com/EricLott/exception-driven-recovery">GitHub repository</a>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">What happens after<br>a request fails?</h1>
+      <p>Choose a failure and run it with recovery on or off. Follow the browser and the repair worker side by side.</p>
+    </section>
+    <section class="lab" aria-labelledby="lab-heading">
+      <div class="controls">
+        <div class="lab-heading">
+          <h2 id="lab-heading">Recovery walkthrough</h2>
+          <p>Simulation with illustrative timings. No code changes or deployments run here.</p>
+        </div>
+        <div class="inputs">
+          <label>Scenario
+            <select id="scenario">
+              <option value="owner">Missing account owner</option>
+              <option value="quote">Quote patch breaks an existing test</option>
+              <option value="slow">Repair exceeds the deadline</option>
+              <option value="rollback">Release fails its health check</option>
+            </select>
+          </label>
+          <label class="toggle"><input type="checkbox" id="enabled" checked> Enable EDR</label>
+          <button id="run" type="button">Run scenario</button>
+        </div>
+        <noscript><p>Enable JavaScript to run the walkthrough. You can also read the <a href="https://github.com/EricLott/exception-driven-recovery#3-follow-the-repair">recovery flow</a>.</p></noscript>
+      </div>
+      <div class="lanes">
+        <section class="lane" aria-labelledby="browser-heading">
+          <h3 id="browser-heading">What the browser shows</h3>
+          <div class="outcome" data-tone="neutral" id="outcome" role="status" aria-atomic="true">
+            <h4 id="browser-title">Ready to run</h4>
+            <p id="browser-message">Select a scenario to see what the user experiences.</p>
+          </div>
+        </section>
+        <section class="lane" aria-labelledby="worker-heading">
+          <h3 id="worker-heading">What the repair worker does</h3>
+          <ol class="timeline" id="timeline" aria-label="Repair timeline"></ol>
+          <p id="timeline-note">The repair steps appear here during the simulation.</p>
+        </section>
+      </div>
+    </section>
+    <section class="references" aria-label="Run and learn more">
+      <article>
+        <h2>Run the real demo</h2>
+        <p>Clone the repository and run <code>npm start</code> with Node.js 22.15+ and Git. The local app runs tests, stages the build, and shows the actual incident timeline.</p>
+        <a href="https://github.com/EricLott/exception-driven-recovery#2-trigger-the-same-exception-twice">Local setup</a>
+      </article>
+      <article>
+        <h2>See the evidence</h2>
+        <p>The offline agent repaired 9 of 12 sample failures. Eight repairs finished before the 120-second deadline.</p>
+        <a href="https://github.com/EricLott/exception-driven-recovery/blob/main/BENCHMARKS.md">Measured results</a>
+      </article>
+      <article>
+        <h2>Explore a GitHub pilot</h2>
+        <p>Start with one synthetic issue. Copilot can propose a fix. The service owner keeps authority over the existing release process.</p>
+        <a href="https://github.com/EricLott/exception-driven-recovery/blob/main/docs/github-getting-started.md">GitHub getting-started guide</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
