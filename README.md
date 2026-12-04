@@ -1,60 +1,132 @@
 # Exception-Driven Recovery
 
-Run `npm start` from this directory with **Node 22.15 or later and Git** on your path. On first launch, the script installs the locked dependencies, builds the React console and initializes a local Git repository and SQLite database. Open [the recovery console](http://127.0.0.1:4173).
+**Can a broken request recover while the user is still waiting?**
 
-## Try one operation
+A shipment arrives without a carrier code. The app crashes while reading the missing field. With exception-driven recovery (EDR), the same failure can start a repair while the browser shows a countdown. If the repair passes validation and the release is healthy, the browser reloads and retries the read-only request.
 
-1. Select **Open application → Missing account owner**. Turn **Enable EDR** off and select **Run operation**. The application stops on the null owner.
-2. Select **Return to operation**, turn **Enable EDR** on and run the same operation. The recovery screen shows the incident and the remaining time. After promotion the page reloads, repeats the read-only request and displays **West desk**.
-3. Open **Incident overview**. Select the incident to inspect timing, confidence, risk, source changes and the audit trail.
+[Take the two-minute tour](#1-predict-the-outcome) · [Run the lab](#2-trigger-the-same-exception-twice) · [Read the measured results](#what-the-experiment-found)
 
-Successful changes persist in the local application. Repeating a repaired operation returns the corrected result immediately. To start a fresh lab, stop that server, set `EDR_DATA` to a new directory and run `npm start`. Each lab keeps its own incident history and deployed versions.
+## 1. Predict the outcome
 
-![The dashboard after the missing account owner repair, with the actual incident timeline](docs/incident-overview.png)
+Choose a case below. Read the prediction, then open the answer. You can try each case in the local lab.
 
-The browser also records a terminal incident reference when the deadline expires. [View an affected browser session during recovery](docs/session-recovery.png)
+<details>
+<summary><strong>The patch fixes the reported quote but changes the price on an existing quote. Should it ship?</strong></summary>
 
-## What runs
+**Reject the patch.** The generated regression test passes. An existing test fails, so the active release stays in place. Try **Promotional quote** and open the incident’s **Evidence** tab to find both results.
 
-The sample operations handle accounts, dispatch, warehouse inventory, freight and invoices. A failed operation can start a local worker. The worker checks out the deployed source, locates the fault, proposes an edit, generates a regression assertion, compiles and tests the candidate, and promotes a healthy release. A recovery deadline applies independently to each incident's user experience.
+</details>
 
-| Select this operation | Exercise |
+<details>
+<summary><strong>Two customers hit the same exception at the same time. How many repairs start?</strong></summary>
+
+**One.** When both reports have the same exception fingerprint and deployed commit, they join one incident. Both browser sessions can reload after that repair. Try **Duplicate receiving failures** and check the occurrence count.
+
+</details>
+
+<details>
+<summary><strong>The countdown reaches zero while the repair is still running. What happens next?</strong></summary>
+
+**The user sees a terminal error with an incident reference. The repair continues.** A late repair can help future requests. The expired session keeps its terminal message. Try **Delayed reconciliation** and watch the browser and incident timeline with the default 120-second deadline.
+
+</details>
+
+<details>
+<summary><strong>The build passes every test, but the promoted release returns HTTP 503. Which version serves the next request?</strong></summary>
+
+**The previous healthy release.** The deployment engine rolls back. Try **Staging health failure** and compare the active commit before and after the attempt.
+
+</details>
+
+## 2. Trigger the same exception twice
+
+Install **Node.js 22.15 or later** and **Git**. The first launch installs locked dependencies and builds the console.
+
+```sh
+git clone https://github.com/ericlott/exception-driven-recovery.git
+cd exception-driven-recovery
+npm start
+```
+
+1. Open the local console. Select **Open application**, then **Missing account owner**. [Open the console on port 4173](http://127.0.0.1:4173)
+2. Turn **Enable EDR** off and select **Run operation**. The request stops at the exception.
+3. Select **Return to operation**, turn EDR on and run the same request. The recovery view displays the incident reference and time remaining. After validation and promotion, the browser reloads and shows **West desk**.
+4. Open **Incident overview**. Use **Source changes** to see the edit and **Evidence** to see the validation checks.
+
+<details>
+<summary>See the recovery screen and incident timeline</summary>
+
+![The recovery screen with the incident reference, current state, and countdown](docs/session-recovery.png)
+
+![The incident overview after a real repair, with the sequence from detection through promotion](docs/incident-overview.png)
+
+</details>
+
+Repairs persist. To repeat the first failure after it is fixed, stop the server, set `EDR_DATA` to a new directory and run `npm start` again. [Configuration example](config/local.example.env)
+
+## 3. Follow the repair
+
+```mermaid
+flowchart LR
+  A[Request throws] --> B[Open incident and start countdown]
+  B --> C[Locate fault at deployed commit]
+  C --> D[Propose patch and regression test in a Git worktree]
+  D --> E{Policy and tests pass?}
+  E -->|No| F[Reject or escalate]
+  E -->|Yes| G[Stage and check release]
+  G -->|Healthy| K[Activate corrected release]
+  K -->|Session is still waiting| H[Reload and retry]
+  G -->|Health check fails| I[Restore previous release]
+  B -.->|Deadline expires| J[Show incident reference while repair continues]
+```
+
+<details>
+<summary><strong>Why does the regression test need to fail first?</strong></summary>
+
+A test that already passes on the deployed version gives no evidence that it captures the exception. The lab reproduces the failure, checks that the new test fails on the original code and passes on the patch, then runs the existing tests. The host also checks the permitted files, source grammar, build, and evidence score before promotion. [Validation and policy](ARCHITECTURE.md#repair-and-deployment)
+
+</details>
+
+<details>
+<summary>Find all 12 scenarios</summary>
+
+| Operation | What to inspect |
 | --- | --- |
-| Missing account owner | Null reference and fallback |
-| Carrier code unavailable | Undefined property |
-| Invoice extension | Incorrect arithmetic caught by a business contract |
-| Incomplete inventory response | Missing API response data |
+| Missing account owner | Fallback for a null owner |
+| Carrier code unavailable | Fallback for a missing property |
+| Invoice extension | Business contract catches incorrect arithmetic |
+| Incomplete inventory response | Cached value replaces missing API data |
 | Warehouse location format | Keyed manifest and legacy array format |
 | Freight threshold | Equality at a boundary |
 | Consolidated order estimate | Two faulty imported functions |
-| Approval threshold | Protected approval-policy source |
-| Delayed reconciliation | A real wait past the configured SLA |
-| Promotional quote | Candidate passes the incident case and breaks an existing case |
-| Duplicate receiving failures | Repeated reports share one repair |
-| Staging health failure | Injected HTTP 503 after promotion and automatic rollback |
+| Approval threshold | Protected code requires review |
+| Delayed reconciliation | The session expires before the worker finishes |
+| Promotional quote | An existing test rejects a candidate |
+| Duplicate receiving failures | One repair for two reports |
+| Staging health failure | An injected HTTP 503 triggers rollback |
 
-The default agent searches a bounded set of TypeScript edits locally. The optional Ollama provider uses a local language model. Both use the same worktrees, validation, policy and deployment engine. The optional issue provider creates and updates a GitHub issue for an outage. The default provider keeps issue history in SQLite.
+</details>
 
-## Run the checks
+## What the experiment found
+
+| Configuration | Correct repairs | Within 120 seconds |
+| --- | ---: | ---: |
+| Traditional exception handling | 0/12 | 0/12 |
+| Full EDR with offline repair | 9/12 | 8/12 |
+| Full EDR with Gemma 3 4B, full-file proposals | 1/12 | 1/12 |
+| Full EDR with Gemma 3 4B, expression proposals | 0/12 | 0/12 |
+
+The offline agent searches a small set of TypeScript business-rule edits. Its median correct recovery took **2.74 seconds**. On a separate berth-capacity defect, it passed **10/10 hidden cases** after repair. The local model escalated that case. These results measure a small, controlled set of business rules with a trusted expected result for each reported input. [Benchmark methods, all five configurations, and raw results](BENCHMARKS.md)
+
+## Run the checks or extend the lab
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Unit and runtime integration tests |
-| `npm run build` | Type-check and build the React console |
-| `npm run test:browser` | Launch a separate lab and test real browser sessions |
-| `npm run benchmark` | Run the offline comparison in five configurations |
-| `node scripts/showcase.mjs` | Populate a running lab with four real recovery outcomes |
-| `node benchmarks/run.mjs --provider ollama` | Run the same comparison with a locally installed Gemma 3 4B model |
-| `node benchmarks/transfer.mjs` | Test both providers on a seeded operation outside the demo catalog |
+| `npm test` | Unit tests and runtime integration tests |
+| `npm run build` | Type-check and build the console |
+| `npm run test:browser` | Test the session flow in a separate local lab |
+| `npm run benchmark` | Compare five offline repair configurations |
+| `node benchmarks/run.mjs --provider ollama` | Repeat the comparison with local Gemma 3 4B |
+| `node benchmarks/transfer.mjs` | Run the separate seeded transfer experiment |
 
-The browser suite uses Microsoft Edge when available on Windows. On other systems install the Playwright Chromium binary with `npx playwright install chromium`. A loopback-capable environment is required for browser tests and staging health checks.
-
-Each benchmark prints its result file under a new `.edr-bench/` directory. Use `node benchmarks/run.mjs --output path/to/results.json` to select another file.
-
-## Configuration and extensions
-
-Use environment variables to change the port, data directory, recovery deadline, issue provider or repair provider. The server binds to IPv4 loopback. A local Ollama server at port 11434 must already have the model installed to use the language-model option. The framework has no cloud deployment adapter. [Configuration example](config/local.example.env)
-
-Framework packages expose an SDK, issue adapters, diagnostic and embedding providers, repair providers, a policy and validation runtime, and an orchestrator. The demo composition lives under `apps/` and the application under `sample/`. The checkout is suitable for reuse and extension under the MIT license. [Architecture and extension contracts](ARCHITECTURE.md) · [Repair provider guide](packages/repair/README.md) · [Security boundaries](SECURITY.md)
-
-The evaluation reports independently checked deployments, session outcomes and failures. Read the benchmark results before interpreting the dashboard's recovery rate as evidence about new defects. [Measured results](BENCHMARKS.md)
+The server listens on loopback. The default issue provider stores incidents locally. The optional local model proposes edits. The host controls validation, staging, and deployment. [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Provider guide](packages/repair/README.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
