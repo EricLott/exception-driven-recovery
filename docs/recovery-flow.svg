@@ -1,62 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="648" viewBox="0 0 720 648" role="img" aria-labelledby="title description">
-  <title id="title">Exception-driven recovery flow</title>
-  <desc id="description">The repair worker and browser deadline run independently. A healthy release reloads a waiting browser. Failed validation blocks promotion. Failed health restores the previous release.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="611" viewBox="0 0 680 611" role="img" aria-labelledby="title description">
+  <title id="title">Two paths after an application exception</title>
+  <desc id="description">A failed request starts an incident and a browser countdown. On the browser path, a healthy release before the deadline lets the app reload and retry a read-only request. At the deadline it shows an incident reference. On the repair path, Copilot or the local agent proposes a fix, the existing release process checks and deploys it, and failed health checks can trigger rollback.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0 0L8 4L0 8z" fill="#526680"/>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#536882"/>
     </marker>
   </defs>
-  <rect x="1" y="1" width="718" height="646" rx="20" fill="#f4f7fb" stroke="#c9d5e4"/>
-  <g fill="none" stroke="#526680" stroke-width="2" marker-end="url(#arrow)">
-    <path d="M216 71v25"/>
-    <path d="M216 151v30"/>
-    <path d="M216 249v31"/>
-    <path d="M216 335v39"/>
-    <path d="M216 429v38"/>
-    <path d="M216 522v43"/>
-    <path d="M388 123h82" stroke-dasharray="5 4"/>
-    <path d="M388 308h82"/>
-    <path d="M388 402h82"/>
+  <rect x="1" y="1" width="678" height="609" rx="20" fill="#f5f8fc" stroke="#c7d6e7"/>
+  <rect x="164" y="20" width="352" height="68" rx="10" fill="#183858"/>
+  <g fill="#fff" text-anchor="middle" font-family="Arial, sans-serif">
+    <text x="340" y="49" font-size="22" font-weight="700">A request fails</text>
+    <text x="340" y="72" font-size="17">EDR opens or updates an incident.</text>
   </g>
-  <g stroke-width="1.5">
-    <g fill="#fff" stroke="#9bb3d2">
-      <rect x="44" y="24" width="344" height="47" rx="9"/>
-      <rect x="44" y="97" width="344" height="54" rx="9"/>
-      <rect x="44" y="182" width="344" height="67" rx="9"/>
-      <rect x="44" y="281" width="344" height="54" rx="9"/>
-      <rect x="44" y="375" width="344" height="54" rx="9"/>
-      <rect x="44" y="468" width="344" height="54" rx="9"/>
-    </g>
-    <rect x="44" y="566" width="344" height="58" rx="9" fill="#e3f4ed" stroke="#56a58a"/>
-    <g fill="#fff3de" stroke="#c69b55">
-      <rect x="472" y="97" width="224" height="76" rx="9"/>
-      <rect x="472" y="281" width="224" height="54" rx="9"/>
-      <rect x="472" y="375" width="224" height="54" rx="9"/>
-    </g>
+  <g fill="none" stroke="#536882" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M340 88v17H171v16"/>
+    <path d="M340 88v17h169v16"/>
+    <path d="M171 218v20"/>
+    <path d="M509 218v20"/>
+    <path d="M509 333v20"/>
+    <path d="M509 448v20"/>
   </g>
-  <g fill="#172c46" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">
-    <g font-weight="bold">
-      <text x="216" y="54">Request throws an exception</text>
-      <text x="216" y="131">Open incident and start countdown</text>
-      <text x="216" y="210">Locate fault at deployed commit</text>
-      <text x="216" y="315">Policy and tests pass?</text>
-      <text x="216" y="409">Staging and health checks pass?</text>
-      <text x="216" y="502">Activate corrected release</text>
-      <text x="216" y="591">Browser reloads and retries</text>
-      <text x="584" y="120">Deadline expires</text>
-      <text x="584" y="315">Reject or escalate</text>
-      <text x="584" y="397">Restore previous</text>
-      <text x="584" y="419">release</text>
+  <g stroke-width="1.4">
+    <rect x="20" y="122" width="302" height="96" rx="10" fill="#e6f1ff" stroke="#92b4dd"/>
+    <rect x="358" y="122" width="302" height="96" rx="10" fill="#e6f1ff" stroke="#92b4dd"/>
+    <rect x="20" y="239" width="302" height="209" rx="10" fill="#fff" stroke="#9eb2cb"/>
+    <rect x="358" y="239" width="302" height="94" rx="10" fill="#fff" stroke="#9eb2cb"/>
+    <rect x="358" y="354" width="302" height="94" rx="10" fill="#fff" stroke="#9eb2cb"/>
+    <rect x="358" y="469" width="302" height="122" rx="10" fill="#fff" stroke="#9eb2cb"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#142d49">
+    <g font-size="21" font-weight="700">
+      <text x="38" y="153">Browser</text>
+      <text x="376" y="153">Repair</text>
+      <text x="376" y="269">Test and approve</text>
+      <text x="376" y="384">Stage and check health</text>
+      <text x="376" y="499">Release outcome</text>
     </g>
-    <g font-size="16">
-      <text x="216" y="235">Propose patch and regression test</text>
-      <text x="216" y="613">If the session is still waiting</text>
-      <text x="584" y="143">Browser shows incident reference</text>
-      <text x="584" y="162">Repair continues</text>
-      <text x="238" y="358">Yes</text>
-      <text x="238" y="452">Yes</text>
-      <text x="429" y="299">No</text>
-      <text x="429" y="393">No</text>
+    <g font-size="17">
+      <text x="38" y="179">Shows the incident reference</text>
+      <text x="38" y="201">and starts its countdown.</text>
+      <text x="376" y="179">Copilot or the local agent triages</text>
+      <text x="376" y="201">the incident and proposes a fix.</text>
+      <text x="376" y="295">Run the repo's existing checks.</text>
+      <text x="376" y="318">Stop or escalate if a gate fails.</text>
+      <text x="376" y="410">Use the existing release process</text>
+      <text x="376" y="433">and verify the candidate release.</text>
+      <text x="376" y="526">Promote if healthy.</text>
+      <text x="376" y="549">If health fails, roll back or</text>
+      <text x="376" y="572">escalate to the release owner.</text>
     </g>
+    <g font-size="18" font-weight="700">
+      <text x="38" y="268" fill="#176650">Healthy release before deadline</text>
+      <text x="38" y="361" fill="#805413">Deadline expires</text>
+    </g>
+    <g font-size="17">
+      <text x="38" y="295">Reload and retry an approved</text>
+      <text x="38" y="318">read-only operation.</text>
+      <text x="38" y="388">Show a final error and the</text>
+      <text x="38" y="411">incident reference.</text>
+      <text x="38" y="433">Repair can continue.</text>
+    </g>
+    <path d="M38 335h266" stroke="#d4dfed"/>
   </g>
 </svg>

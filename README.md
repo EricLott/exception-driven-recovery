@@ -68,9 +68,11 @@ Repairs persist. To repeat the first failure after it is fixed, stop the server,
 
 ## 3. Follow the repair
 
-![Recovery flow. An exception starts an incident and a countdown. The worker locates the fault and proposes a patch and regression test. Failed policy or tests block the patch. A failed health check restores the previous release. A healthy release lets a waiting browser reload and retry. If the countdown expires, the browser shows an incident reference while repair continues.](docs/recovery-flow.svg)
+The browser has a deadline. The repair follows the repository's existing tests, approvals, and release process. In the local lab, the offline agent proposes the fix. In the GitHub reference design, Copilot takes that role.
 
-[View the architecture and state diagrams](ARCHITECTURE.md)
+![Two paths after an exception. The browser waits for a healthy release, then can reload and retry. If its deadline expires, it shows an incident reference and the repair can continue. The repair path goes from triage and proposal through tests and approval to staging and a release decision.](docs/recovery-flow.svg)
+
+[Local state diagrams](ARCHITECTURE.md) · [GitHub reference architecture](docs/github-reference-architecture.md)
 
 <details>
 <summary><strong>Why does the regression test need to fail first?</strong></summary>
