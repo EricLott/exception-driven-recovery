@@ -123,8 +123,16 @@ The offline agent searches a small set of TypeScript business-rule edits. Its me
 | `node benchmarks/run.mjs --provider ollama` | Repeat the comparison with local Gemma 3 4B |
 | `node benchmarks/transfer.mjs` | Run the separate seeded transfer experiment |
 
+For browser tests, use Microsoft Edge if the Windows test configuration detects it. Otherwise, run `npx playwright install chromium` before `npm run test:browser`. Both the Gemma benchmark and the transfer experiment require Ollama running on `127.0.0.1:11434` with `gemma3:4b` installed. [Provider setup](packages/repair/README.md)
+
 The server listens on loopback. The default issue provider stores incidents locally. The optional local model proposes edits. The host controls validation, staging, and deployment. [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Provider guide](packages/repair/README.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ## Try EDR with an existing GitHub repository
 
 Start with a synthetic issue and let Copilot triage it. Keep the repository's own tests, approvals, and release steps. The guide covers manual releases, GitHub Actions, and external pipelines. This repo provides the local demo and a sample adoption profile. [Human getting-started guide](docs/github-getting-started.md) · [GitHub reference architecture](docs/github-reference-architecture.md)
+
+### Production readiness
+
+The architecture has clear boundaries for separating incident intake, repair workers, validation, and release control. The implementation runs on one local host, uses SQLite, and limits automatic repair to a small set of TypeScript business expressions. The benchmark covers a small set of synthetic failures. It provides evidence about those repairs and user recovery times. Enterprise throughput, failover, and safety on unfamiliar production incidents remain unmeasured.
+
+Start an enterprise pilot in observation mode. Let the service owner review triage and repair proposals before using the existing release process. Before expanding deployment authority, verify durable queues and worker coordination, tenant and credential isolation, approval and audit controls, and rollback under load. Measure incorrect promotions and recovery within the user deadline on incidents outside the demo catalog. [Enterprise integration and failure cases](docs/github-reference-architecture.md)
