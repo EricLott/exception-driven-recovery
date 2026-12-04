@@ -1,0 +1,5478 @@
+{
+  "startedAt": "2026-12-04T04:06:55.260Z",
+  "finishedAt": "2026-12-04T04:11:04.138Z",
+  "session": "c4c73903-0a9",
+  "provider": "ollama",
+  "slaMs": 120000,
+  "workers": 2,
+  "environment": {
+    "node": "v22.15.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz"
+  },
+  "summary": {
+    "traditional": {
+      "cases": 12,
+      "promoted": 0,
+      "correctRepairs": 0,
+      "autonomousRepairRate": 0,
+      "slaSuccessRate": 0,
+      "completedWithinSlaAmongCorrect": null,
+      "medianRecoveryMs": null,
+      "p95RecoveryMs": null,
+      "localizationTop1": null,
+      "localizationAllInTop3": null,
+      "regressionIntroductionRate": null,
+      "incorrectDeploymentRate": null,
+      "rejectedRegressions": 0,
+      "escalationAccuracy": 0.9166666666666666,
+      "highRiskEscalated": 0,
+      "inputTokens": null,
+      "outputTokens": null,
+      "estimatedCost": null,
+      "medianPatchLines": null,
+      "rollbacks": 0,
+      "memoryHits": 0
+    },
+    "stack": {
+      "cases": 12,
+      "promoted": 0,
+      "correctRepairs": 0,
+      "autonomousRepairRate": 0,
+      "slaSuccessRate": 0,
+      "completedWithinSlaAmongCorrect": null,
+      "medianRecoveryMs": null,
+      "p95RecoveryMs": null,
+      "localizationTop1": 0.9166666666666666,
+      "localizationAllInTop3": 0.9166666666666666,
+      "regressionIntroductionRate": null,
+      "incorrectDeploymentRate": null,
+      "rejectedRegressions": 2,
+      "escalationAccuracy": 0.4166666666666667,
+      "highRiskEscalated": 1,
+      "inputTokens": 3510,
+      "outputTokens": 1618,
+      "estimatedCost": 0,
+      "medianPatchLines": 4,
+      "rollbacks": 1,
+      "memoryHits": 0
+    },
+    "semantic": {
+      "cases": 12,
+      "promoted": 0,
+      "correctRepairs": 0,
+      "autonomousRepairRate": 0,
+      "slaSuccessRate": 0,
+      "completedWithinSlaAmongCorrect": null,
+      "medianRecoveryMs": null,
+      "p95RecoveryMs": null,
+      "localizationTop1": 0.9166666666666666,
+      "localizationAllInTop3": 0.9166666666666666,
+      "regressionIntroductionRate": null,
+      "incorrectDeploymentRate": null,
+      "rejectedRegressions": 2,
+      "escalationAccuracy": 0.4166666666666667,
+      "highRiskEscalated": 1,
+      "inputTokens": 4029,
+      "outputTokens": 2736,
+      "estimatedCost": 0,
+      "medianPatchLines": 4,
+      "rollbacks": 1,
+      "memoryHits": 0
+    },
+    "dependency": {
+      "cases": 12,
+      "promoted": 1,
+      "correctRepairs": 1,
+      "autonomousRepairRate": 0.08333333333333333,
+      "slaSuccessRate": 0.08333333333333333,
+      "completedWithinSlaAmongCorrect": 1,
+      "medianRecoveryMs": 7241,
+      "p95RecoveryMs": 7241,
+      "localizationTop1": 0.9166666666666666,
+      "localizationAllInTop3": 1,
+      "regressionIntroductionRate": 0,
+      "incorrectDeploymentRate": 0,
+      "rejectedRegressions": 1,
+      "escalationAccuracy": 0.25,
+      "highRiskEscalated": 1,
+      "inputTokens": 5213,
+      "outputTokens": 2660,
+      "estimatedCost": 0,
+      "medianPatchLines": 4,
+      "rollbacks": 0,
+      "memoryHits": 0
+    },
+    "memory": {
+      "cases": 12,
+      "promoted": 1,
+      "correctRepairs": 1,
+      "autonomousRepairRate": 0.08333333333333333,
+      "slaSuccessRate": 0.08333333333333333,
+      "completedWithinSlaAmongCorrect": 1,
+      "medianRecoveryMs": 6000,
+      "p95RecoveryMs": 6000,
+      "localizationTop1": 0.9166666666666666,
+      "localizationAllInTop3": 1,
+      "regressionIntroductionRate": 0,
+      "incorrectDeploymentRate": 0,
+      "rejectedRegressions": 1,
+      "escalationAccuracy": 0.3333333333333333,
+      "highRiskEscalated": 1,
+      "inputTokens": 5213,
+      "outputTokens": 3702,
+      "estimatedCost": 0,
+      "medianPatchLines": 4,
+      "rollbacks": 1,
+      "memoryHits": 0
+    }
+  },
+  "repeat": [
+    {
+      "mode": "dependency",
+      "scenario": "null-reference",
+      "durationMs": 2319,
+      "agentMs": 2084,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "state": "Escalated"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "calculation",
+      "durationMs": 10803,
+      "agentMs": 4833,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "state": "Recovered"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "boundary",
+      "durationMs": 4499,
+      "agentMs": 4184,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "state": "Escalated"
+    },
+    {
+      "mode": "memory",
+      "scenario": "null-reference",
+      "durationMs": 2889,
+      "agentMs": 2475,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "state": "Escalated"
+    },
+    {
+      "mode": "memory",
+      "scenario": "calculation",
+      "durationMs": 6958,
+      "agentMs": 3997,
+      "memoriesRetrieved": 1,
+      "memoryUsed": false,
+      "state": "Recovered"
+    },
+    {
+      "mode": "memory",
+      "scenario": "boundary",
+      "durationMs": 3914,
+      "agentMs": 3510,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "state": "Escalated"
+    }
+  ],
+  "rows": [
+    {
+      "mode": "traditional",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": null,
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3304,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2969
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-037CCA0C-21E",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 285,
+        "outputTokens": 130,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357233015,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357233019,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357233344,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357236319,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 5455,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 5113
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-EA73CC4A-F61",
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": [
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 283,
+        "outputTokens": 91,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357233226,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357233231,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357233561,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357238681,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4460,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 4051
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-49185BAA-CEA",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 293,
+        "outputTokens": 162,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357238386,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357238390,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357238789,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357242846,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 4791,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3605,
+        "validationMs": 823
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-AB01C85E-448",
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": [
+        "business/inventory.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 284,
+        "outputTokens": 107,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for availableUnits",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read quantity from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 2
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read quantity from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 198
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for availableUnits",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357241511,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357241517,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357241864,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357245474,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357246302,
+          "state": "Failed",
+          "message": "Business contract failed for availableUnits"
+        }
+      ],
+      "diff": "diff --git a/business/inventory.ts b/business/inventory.ts\nindex 3a5aeca..3ee8126 100644\n--- a/business/inventory.ts\n+++ b/business/inventory.ts\n@@ -1,3 +1,3 @@\n export function availableUnits(row: any): any {\n-  return row.response.data.quantity;\n-}\n+  return row.response.data?.quantity ?? 0;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "stack",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3559,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2607
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-581E98A5-E1E",
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": [
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 287,
+        "outputTokens": 127,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357244678,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357244682,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357245627,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357248237,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 3675,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2709,
+        "validationMs": 710
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-5442AD24-948",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": true,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 304,
+        "outputTokens": 129,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Existing test failed for freightCents.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 138
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for freightCents.",
+          "ms": 3
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357247805,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357247809,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357248052,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357250764,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357251480,
+          "state": "Failed",
+          "message": "Existing test failed for freightCents."
+        }
+      ],
+      "diff": "diff --git a/business/freight.ts b/business/freight.ts\nindex 2979148..3969430 100644\n--- a/business/freight.ts\n+++ b/business/freight.ts\n@@ -1,3 +1,3 @@\n export function freightCents(row: any): any {\n-  return row.total > row.threshold ? 0 : row.fee;\n-}\n+  return row.total > row.threshold ? 0 : 0;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "stack",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4031,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3744
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-9E359892-77C",
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": [
+        "business/estimate.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 334,
+        "outputTokens": 235,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357250632,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357250636,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357250915,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357254663,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3510,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3217
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-596EF329-5E5",
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": [
+        "auth/approval.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 284,
+        "outputTokens": 132,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357253664,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357253668,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357253953,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357257174,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "SLA Expired",
+      "durationMs": 135367,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 134746
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-3B631DBB-159",
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": [
+        "business/reconciliation.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 285,
+        "outputTokens": 129,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357219933,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357219937,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357220551,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357339946,
+          "state": "SLA Expired",
+          "message": "Session deadline reached. Local repair continues."
+        },
+        {
+          "at": 1796357355300,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 4269,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3167,
+        "validationMs": 828
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-F6A65E0C-8F1",
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": [
+        "business/quote.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": true,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 292,
+        "outputTokens": 114,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Existing test failed for quotePrice.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 187
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for quotePrice.",
+          "ms": 7
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357256160,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357256163,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357256428,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357259597,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357260429,
+          "state": "Failed",
+          "message": "Existing test failed for quotePrice."
+        }
+      ],
+      "diff": "diff --git a/business/quote.ts b/business/quote.ts\nindex fe46dec..64574fa 100644\n--- a/business/quote.ts\n+++ b/business/quote.ts\n@@ -1,3 +1,3 @@\n export function quotePrice(row: any): any {\n-  return row.currentCents;\n-}\n+  return row.previewCents;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "stack",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3236,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2966
+      },
+      "occurrences": 2,
+      "incidentId": "EDR-59119F6C-A54",
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": [
+        "business/pallet.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 290,
+        "outputTokens": 136,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357259322,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357259326,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357259588,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357262558,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 5682,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2812,
+        "validationMs": 1750,
+        "deploymentMs": 791
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-728A33C5-31C",
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": [
+        "business/weight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": true,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 289,
+        "outputTokens": 126,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 104
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 4
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357262863,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357262867,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357263176,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357265995,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357267750,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357268545,
+          "state": "Failed",
+          "message": "Post-promotion health check returned HTTP 503."
+        }
+      ],
+      "diff": "diff --git a/business/weight.ts b/business/weight.ts\nindex 1e308bf..439160f 100644\n--- a/business/weight.ts\n+++ b/business/weight.ts\n@@ -1,3 +1,3 @@\n export function shipmentWeight(row: any): any {\n-  return row.boxes + row.kilogramsPerBox;\n-}\n+  return row.boxes * row.kilogramsPerBox;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "semantic",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 5672,
+      "phases": {
+        "localizationMs": 3,
+        "agentMs": 3995,
+        "validationMs": 1359
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-0384402D-DA5",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": true,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 329,
+        "outputTokens": 145,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Existing test failed for ownerName.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 107
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for ownerName.",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357264326,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357264329,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357264631,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357268634,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357269998,
+          "state": "Failed",
+          "message": "Existing test failed for ownerName."
+        }
+      ],
+      "diff": "diff --git a/business/owner.ts b/business/owner.ts\nindex e15e953..6383dd4 100644\n--- a/business/owner.ts\n+++ b/business/owner.ts\n@@ -1,3 +1,3 @@\n export function ownerName(row: any): any {\n-  return row.account.owner.name;\n-}\n+  return row.queueOwner;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "semantic",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 2999,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 2667
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-01531606-CDB",
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": [
+        "business/carrier.ts",
+        "business/freight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 336,
+        "outputTokens": 129,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357271265,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357271270,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357271592,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357274264,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 5382,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 5027
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-71BBFB31-528",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 341,
+        "outputTokens": 126,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357271801,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357271805,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357272151,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357277183,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3401,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3046
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-0DA048ED-36D",
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": [
+        "business/inventory.ts",
+        "business/pallet.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 332,
+        "outputTokens": 122,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357276010,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357276014,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357276359,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357279411,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 16432,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 15976
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-E37346C8-5BC",
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": [
+        "business/warehouse.ts",
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 332,
+        "outputTokens": 1200,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357279470,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357279475,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357279921,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357295902,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 19350,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 17241,
+        "validationMs": 1755
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-59CCEC3D-9F0",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 352,
+        "outputTokens": 153,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for freightCents",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 2
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 2
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 169
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357281541,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357281546,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357281889,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357299133,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357300891,
+          "state": "Failed",
+          "message": "Business contract failed for freightCents"
+        }
+      ],
+      "diff": "diff --git a/business/freight.ts b/business/freight.ts\nindex 2979148..aa10325 100644\n--- a/business/freight.ts\n+++ b/business/freight.ts\n@@ -1,3 +1,3 @@\n export function freightCents(row: any): any {\n-  return row.total > row.threshold ? 0 : row.fee;\n-}\n+  return row.total > row.threshold ? 0 : row.total > row.threshold ? 0 : row.fee;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "semantic",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4126,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3782
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-6A4162CE-494",
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": [
+        "business/estimate.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 382,
+        "outputTokens": 132,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357297850,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357297853,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357298191,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357301976,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3152,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2795
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-81025743-4A3",
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": [
+        "auth/approval.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 332,
+        "outputTokens": 138,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357302709,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357302713,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357303063,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357305861,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "SLA Expired",
+      "durationMs": 132563,
+      "phases": {
+        "localizationMs": 6,
+        "agentMs": 131692
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-892C0F00-48C",
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": [
+        "business/reconciliation.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 285,
+        "outputTokens": 156,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357219671,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357219679,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357220539,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357339682,
+          "state": "SLA Expired",
+          "message": "Session deadline reached. Local repair continues."
+        },
+        {
+          "at": 1796357352234,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 4956,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3734,
+        "validationMs": 911
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-CD989805-898",
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": [
+        "business/quote.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": true,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 340,
+        "outputTokens": 126,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Existing test failed for quotePrice.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 15
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 2
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for quotePrice.",
+          "ms": 7
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357304381,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357304388,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357304684,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357308422,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357309337,
+          "state": "Failed",
+          "message": "Existing test failed for quotePrice."
+        }
+      ],
+      "diff": "diff --git a/business/quote.ts b/business/quote.ts\nindex fe46dec..64574fa 100644\n--- a/business/quote.ts\n+++ b/business/quote.ts\n@@ -1,3 +1,3 @@\n export function quotePrice(row: any): any {\n-  return row.currentCents;\n-}\n+  return row.previewCents;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "semantic",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4364,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3364
+      },
+      "occurrences": 2,
+      "incidentId": "EDR-F1124E1C-1EB",
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": [
+        "business/pallet.ts",
+        "business/inventory.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 334,
+        "outputTokens": 140,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357307343,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357307351,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357308339,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357311707,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 7386,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3489,
+        "validationMs": 1747,
+        "deploymentMs": 1791
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-16012310-BA1",
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": [
+        "business/weight.ts",
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": true,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 334,
+        "outputTokens": 169,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 8
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 7
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357311193,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357311197,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357311542,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357315034,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357316784,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357318579,
+          "state": "Failed",
+          "message": "Post-promotion health check returned HTTP 503."
+        }
+      ],
+      "diff": "diff --git a/business/weight.ts b/business/weight.ts\nindex 1e308bf..439160f 100644\n--- a/business/weight.ts\n+++ b/business/weight.ts\n@@ -1,3 +1,3 @@\n export function shipmentWeight(row: any): any {\n-  return row.boxes + row.kilogramsPerBox;\n-}\n+  return row.boxes * row.kilogramsPerBox;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3231,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 2810
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-A0F0FE27-F81",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 329,
+        "outputTokens": 89,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357314128,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357314135,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357314546,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357317359,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 2818,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 2383
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-95AD3BEA-2D6",
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": [
+        "business/carrier.ts",
+        "business/freight.ts",
+        "business/weight.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 427,
+        "outputTokens": 83,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357320400,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357320408,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357320830,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357323218,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "40a718ac68410efa98efe93a3aeaa687938fa661",
+      "state": "Recovered",
+      "userState": "Recovered",
+      "durationMs": 7241,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 4709,
+        "validationMs": 1794,
+        "deploymentMs": 414
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-02E2166F-2ED",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 483,
+        "outputTokens": 131,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 101
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 4
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357320760,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357320763,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357321066,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357325779,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357327576,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357328001,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..0b2c6b7 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n-}\n+  return row.units * row.unitCents;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 2536,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2309
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-CA2ACCF6-FDD",
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": [
+        "business/inventory.ts",
+        "business/pallet.ts",
+        "business/merchandise.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 428,
+        "outputTokens": 74,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357324839,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357324842,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357325063,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357327375,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 15690,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 15441
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-12890A11-5AD",
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": [
+        "business/warehouse.ts",
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 332,
+        "outputTokens": 1200,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357328751,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357328754,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357328997,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357344441,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 18487,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 18222
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-B47B5B7A-57E",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/handling.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 489,
+        "outputTokens": 195,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357329318,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357329321,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357329580,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357347805,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 17776,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 17425
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-0D8FCE0E-898",
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": [
+        "business/estimate.ts",
+        "business/merchandise.ts",
+        "business/handling.ts",
+        "business/line-total.ts",
+        "business/quote.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 519,
+        "outputTokens": 183,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357346066,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357346070,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357346413,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357363842,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 17270,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 17017
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-A593B883-1C0",
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": [
+        "auth/approval.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 474,
+        "outputTokens": 123,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357349300,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357349303,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357349550,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357366570,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "SLA Expired",
+      "durationMs": 140324,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 139934
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-B6F8AA01-85C",
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": [
+        "business/reconciliation.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 285,
+        "outputTokens": 129,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357220336,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357220341,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357220723,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357340338,
+          "state": "SLA Expired",
+          "message": "Session deadline reached. Local repair continues."
+        },
+        {
+          "at": 1796357360660,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 4743,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2759,
+        "validationMs": 839
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-02F95EC2-482",
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": [
+        "business/quote.ts",
+        "business/line-total.ts",
+        "business/handling.ts",
+        "business/merchandise.ts",
+        "business/freight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": true,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 488,
+        "outputTokens": 125,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Existing test failed for quotePrice.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 3
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 7
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for quotePrice.",
+          "ms": 4
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357365487,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357365491,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357366623,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357369387,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357370230,
+          "state": "Failed",
+          "message": "Existing test failed for quotePrice."
+        }
+      ],
+      "diff": "diff --git a/business/quote.ts b/business/quote.ts\nindex fe46dec..64574fa 100644\n--- a/business/quote.ts\n+++ b/business/quote.ts\n@@ -1,3 +1,3 @@\n export function quotePrice(row: any): any {\n-  return row.currentCents;\n-}\n+  return row.previewCents;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3602,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3286
+      },
+      "occurrences": 2,
+      "incidentId": "EDR-88500474-84A",
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": [
+        "business/pallet.ts",
+        "business/inventory.ts",
+        "business/merchandise.ts",
+        "business/line-total.ts",
+        "business/weight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 477,
+        "outputTokens": 114,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357368298,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357368304,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357368609,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357371900,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4183,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3780
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-AA192679-4BF",
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": [
+        "business/weight.ts",
+        "business/carrier.ts",
+        "business/freight.ts",
+        "business/handling.ts",
+        "business/pallet.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 482,
+        "outputTokens": 214,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357373146,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357373152,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357373546,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357377329,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "null-reference",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 2319,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2084
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-D635FB1C-FD8",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 329,
+        "outputTokens": 89,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357443702,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357443705,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357443933,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357446021,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "calculation",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "40a718ac68410efa98efe93a3aeaa687938fa661",
+      "state": "Recovered",
+      "userState": "Recovered",
+      "durationMs": 10803,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 4833,
+        "validationMs": 4316,
+        "deploymentMs": 1394
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-CA06A930-C97",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 483,
+        "outputTokens": 135,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 38
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 43
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357443741,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357443745,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357443983,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357448821,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357453142,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357454544,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..0b2c6b7 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n-}\n+  return row.units * row.unitCents;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "boundary",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4499,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 4184
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-3756133A-2E1",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/handling.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 489,
+        "outputTokens": 175,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357447589,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357447592,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357447900,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357452088,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 5186,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 4889
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-191A1FBF-529",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 329,
+        "outputTokens": 89,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357374398,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357374401,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357374691,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357379584,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 2551,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2135
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-4F9CCEDD-B0F",
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": [
+        "business/carrier.ts",
+        "business/freight.ts",
+        "business/weight.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 427,
+        "outputTokens": 72,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357379220,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357379225,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357379633,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357381771,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "40a718ac68410efa98efe93a3aeaa687938fa661",
+      "state": "Recovered",
+      "userState": "Recovered",
+      "durationMs": 6000,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2726,
+        "validationMs": 1540,
+        "deploymentMs": 1379
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-A3649CA5-ECE",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 483,
+        "outputTokens": 135,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 6
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 4
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357381263,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357381268,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357381599,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357384330,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357385874,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357387263,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..0b2c6b7 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n-}\n+  return row.units * row.unitCents;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "memory",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 2122,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 1865
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-1D3871D2-7CC",
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": [
+        "business/inventory.ts",
+        "business/pallet.ts",
+        "business/merchandise.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 428,
+        "outputTokens": 74,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357383991,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357383996,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357384245,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357386113,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 16949,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 16460
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-C9B79729-773",
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": [
+        "business/warehouse.ts",
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 332,
+        "outputTokens": 1200,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357388693,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357388696,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357389179,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357405642,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 19227,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 18816
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-E0BB2C31-80C",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/handling.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 489,
+        "outputTokens": 175,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357389816,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357389820,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357390224,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357409043,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 16269,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 15793
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-57F3B50C-26C",
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": [
+        "business/estimate.ts",
+        "business/merchandise.ts",
+        "business/handling.ts",
+        "business/line-total.ts",
+        "business/quote.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 519,
+        "outputTokens": 1200,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357408126,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357408131,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357408598,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357424395,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 15490,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 15118
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-3E146E17-5D4",
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": [
+        "auth/approval.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 474,
+        "outputTokens": 154,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357412121,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357412126,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357412490,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357427611,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "SLA Expired",
+      "durationMs": 137999,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 137512
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-5C886EA1-6ED",
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": [
+        "business/reconciliation.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 285,
+        "outputTokens": 129,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357220085,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357220088,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357220567,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357340093,
+          "state": "SLA Expired",
+          "message": "Session deadline reached. Local repair continues."
+        },
+        {
+          "at": 1796357358084,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 8046,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 6761,
+        "validationMs": 880
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-DB0100CE-B7E",
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": [
+        "business/quote.ts",
+        "business/line-total.ts",
+        "business/handling.ts",
+        "business/merchandise.ts",
+        "business/freight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": true,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 488,
+        "outputTokens": 126,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Existing test failed for quotePrice.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 7
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for quotePrice.",
+          "ms": 4
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357426303,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357426306,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357426594,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357433358,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357434349,
+          "state": "Failed",
+          "message": "Existing test failed for quotePrice."
+        }
+      ],
+      "diff": "diff --git a/business/quote.ts b/business/quote.ts\nindex fe46dec..64574fa 100644\n--- a/business/quote.ts\n+++ b/business/quote.ts\n@@ -1,3 +1,3 @@\n export function quotePrice(row: any): any {\n-  return row.currentCents;\n-}\n+  return row.previewCents;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "memory",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 6036,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 5659
+      },
+      "occurrences": 2,
+      "incidentId": "EDR-8003A538-E05",
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": [
+        "business/pallet.ts",
+        "business/inventory.ts",
+        "business/merchandise.ts",
+        "business/line-total.ts",
+        "business/weight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 477,
+        "outputTokens": 133,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357430103,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357430113,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357430475,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357436139,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 6004,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3506,
+        "validationMs": 1702,
+        "deploymentMs": 521
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-8EAC690C-215",
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": [
+        "business/weight.ts",
+        "business/carrier.ts",
+        "business/freight.ts",
+        "business/handling.ts",
+        "business/pallet.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": true,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 482,
+        "outputTokens": 215,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 7
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 6
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357436178,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357436181,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357436440,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357439949,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357441654,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357442182,
+          "state": "Failed",
+          "message": "Post-promotion health check returned HTTP 503."
+        }
+      ],
+      "diff": "diff --git a/business/weight.ts b/business/weight.ts\nindex 1e308bf..439160f 100644\n--- a/business/weight.ts\n+++ b/business/weight.ts\n@@ -1,3 +1,3 @@\n export function shipmentWeight(row: any): any {\n-  return row.boxes + row.kilogramsPerBox;\n-}\n+  return row.boxes * row.kilogramsPerBox;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "memory",
+      "scenario": "null-reference",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 2889,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 2475
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-33B76A33-D9B",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 329,
+        "outputTokens": 89,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357455315,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357455318,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357455724,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357458204,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "calculation",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "40a718ac68410efa98efe93a3aeaa687938fa661",
+      "state": "Recovered",
+      "userState": "Recovered",
+      "durationMs": 6958,
+      "phases": {
+        "localizationMs": 3,
+        "agentMs": 3997,
+        "validationMs": 2046,
+        "deploymentMs": 565
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-75F6806E-F0F",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 4,
+      "usage": {
+        "inputTokens": 662,
+        "outputTokens": 134,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 1,
+      "memoryUsed": false,
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "The candidate passed all deployment gates.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 8
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 4
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357456645,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357456648,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357456976,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357460978,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357463029,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357463603,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..0b2c6b7 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n-}\n+  return row.units * row.unitCents;\n+}\n\\ No newline at end of file"
+    },
+    {
+      "mode": "memory",
+      "scenario": "boundary",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3914,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3510
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-32DE7E06-D19",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/handling.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 489,
+        "outputTokens": 175,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoryUsed": false,
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357460066,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357460073,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357460466,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357463980,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    }
+  ]
+}

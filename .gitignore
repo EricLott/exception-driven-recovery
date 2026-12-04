@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.edr/
+.edr-*/
+.codex/
+test-results/
+playwright-report/
+output/playwright/
+*.tsbuildinfo

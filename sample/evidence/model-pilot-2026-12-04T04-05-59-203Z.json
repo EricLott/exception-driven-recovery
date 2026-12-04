@@ -1,0 +1,61 @@
+{
+  "started": "2026-12-04T04:05:59.203Z",
+  "provider": "ollama",
+  "model": "gemma3:4b",
+  "scenarioId": "calculation",
+  "slaMs": 120000,
+  "incident": "EDR-84E09029-189",
+  "state": "Escalated",
+  "userState": "Escalated",
+  "originalSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+  "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+  "originalObserved": true,
+  "replayPassed": false,
+  "durationMs": 5187,
+  "phases": {
+    "localizationMs": 5,
+    "agentMs": 4875
+  },
+  "result": {
+    "ranked": [
+      {
+        "path": "business/line-total.ts",
+        "symbol": "lineTotal",
+        "score": 1.3230584044278746
+      },
+      {
+        "path": "business/merchandise.ts",
+        "symbol": "merchandiseCents",
+        "score": 0.21517483828143733
+      },
+      {
+        "path": "business/quote.ts",
+        "symbol": "quotePrice",
+        "score": 0.1867705580085198
+      },
+      {
+        "path": "business/freight.ts",
+        "symbol": "freightCents",
+        "score": 0.15224683268495315
+      },
+      {
+        "path": "business/handling.ts",
+        "symbol": "handlingCents",
+        "score": 0.14327256313075254
+      }
+    ],
+    "memoriesRetrieved": 0,
+    "provider": "ollama",
+    "rootCause": "Invalid candidate path",
+    "agentConfidence": 0,
+    "usage": {
+      "inputTokens": 483,
+      "outputTokens": 184,
+      "estimatedCost": 0
+    },
+    "agentEvidence": [],
+    "agentRisk": "unknown",
+    "memoryUsed": false,
+    "searchAttempts": null
+  }
+}

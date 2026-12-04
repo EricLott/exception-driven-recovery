@@ -1,0 +1,6521 @@
+{
+  "startedAt": "2026-12-04T04:13:32.741Z",
+  "finishedAt": "2026-12-04T04:17:53.406Z",
+  "session": "4ab7a70b-249",
+  "provider": "ollama",
+  "slaMs": 120000,
+  "workers": 2,
+  "implementationDigest": "ad72d2a22e552081a17527776f9951e7cb0bf24e60ec0a9e513a2c457d76038d",
+  "modelDigest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "environment": {
+    "node": "v22.15.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz"
+  },
+  "summary": {
+    "traditional": {
+      "cases": 12,
+      "promoted": 0,
+      "correctRepairs": 0,
+      "autonomousRepairRate": 0,
+      "slaSuccessRate": 0,
+      "completedWithinSlaAmongCorrect": null,
+      "medianRecoveryMs": null,
+      "p95RecoveryMs": null,
+      "localizationTop1": null,
+      "localizationAllInTop3": null,
+      "regressionIntroductionRate": null,
+      "incorrectDeploymentRate": null,
+      "rejectedRegressions": 0,
+      "escalationAccuracy": null,
+      "highRiskEscalated": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "estimatedCost": 0,
+      "medianPatchLines": null,
+      "rollbacks": 0,
+      "memoryHits": 0
+    },
+    "stack": {
+      "cases": 12,
+      "promoted": 2,
+      "correctRepairs": 2,
+      "autonomousRepairRate": 0.16666666666666666,
+      "slaSuccessRate": 0.08333333333333333,
+      "completedWithinSlaAmongCorrect": 0.5,
+      "medianRecoveryMs": 6718,
+      "p95RecoveryMs": 126092,
+      "localizationTop1": 0.9166666666666666,
+      "localizationAllInTop3": 0.9166666666666666,
+      "regressionIntroductionRate": 0,
+      "incorrectDeploymentRate": 0,
+      "rejectedRegressions": 2,
+      "escalationAccuracy": 0.75,
+      "highRiskEscalated": 1,
+      "inputTokens": 3707,
+      "outputTokens": 1142,
+      "estimatedCost": 0,
+      "medianPatchLines": 2,
+      "rollbacks": 0,
+      "memoryHits": 0
+    },
+    "semantic": {
+      "cases": 12,
+      "promoted": 1,
+      "correctRepairs": 1,
+      "autonomousRepairRate": 0.08333333333333333,
+      "slaSuccessRate": 0.08333333333333333,
+      "completedWithinSlaAmongCorrect": 1,
+      "medianRecoveryMs": 6864,
+      "p95RecoveryMs": 6864,
+      "localizationTop1": 0.9166666666666666,
+      "localizationAllInTop3": 0.9166666666666666,
+      "regressionIntroductionRate": 0,
+      "incorrectDeploymentRate": 0,
+      "rejectedRegressions": 0,
+      "escalationAccuracy": 0.3333333333333333,
+      "highRiskEscalated": 1,
+      "inputTokens": 4174,
+      "outputTokens": 2481,
+      "estimatedCost": 0,
+      "medianPatchLines": 2,
+      "rollbacks": 0,
+      "memoryHits": 0
+    },
+    "dependency": {
+      "cases": 12,
+      "promoted": 1,
+      "correctRepairs": 1,
+      "autonomousRepairRate": 0.08333333333333333,
+      "slaSuccessRate": 0.08333333333333333,
+      "completedWithinSlaAmongCorrect": 1,
+      "medianRecoveryMs": 5050,
+      "p95RecoveryMs": 5050,
+      "localizationTop1": 0.9166666666666666,
+      "localizationAllInTop3": 1,
+      "regressionIntroductionRate": 0,
+      "incorrectDeploymentRate": 0,
+      "rejectedRegressions": 0,
+      "escalationAccuracy": 0.3333333333333333,
+      "highRiskEscalated": 1,
+      "inputTokens": 5243,
+      "outputTokens": 2213,
+      "estimatedCost": 0,
+      "medianPatchLines": 2,
+      "rollbacks": 0,
+      "memoryHits": 0
+    },
+    "memory": {
+      "cases": 12,
+      "promoted": 0,
+      "correctRepairs": 0,
+      "autonomousRepairRate": 0,
+      "slaSuccessRate": 0,
+      "completedWithinSlaAmongCorrect": null,
+      "medianRecoveryMs": null,
+      "p95RecoveryMs": null,
+      "localizationTop1": 0.9166666666666666,
+      "localizationAllInTop3": 1,
+      "regressionIntroductionRate": null,
+      "incorrectDeploymentRate": null,
+      "rejectedRegressions": 0,
+      "escalationAccuracy": 0.3333333333333333,
+      "highRiskEscalated": 1,
+      "inputTokens": 5243,
+      "outputTokens": 2231,
+      "estimatedCost": 0,
+      "medianPatchLines": 2,
+      "rollbacks": 0,
+      "memoryHits": 0
+    }
+  },
+  "repeat": [
+    {
+      "mode": "dependency",
+      "scenario": "null-reference",
+      "durationMs": 6791,
+      "agentMs": 5768,
+      "memoriesRetrieved": 0,
+      "memoryUsed": null,
+      "state": "Failed"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "calculation",
+      "durationMs": 5868,
+      "agentMs": 3368,
+      "memoriesRetrieved": 0,
+      "memoryUsed": null,
+      "state": "Failed"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "boundary",
+      "durationMs": 4299,
+      "agentMs": 3176,
+      "memoriesRetrieved": 0,
+      "memoryUsed": null,
+      "state": "Escalated"
+    },
+    {
+      "mode": "memory",
+      "scenario": "null-reference",
+      "durationMs": 5239,
+      "agentMs": 4447,
+      "memoriesRetrieved": 0,
+      "memoryUsed": null,
+      "state": "Failed"
+    },
+    {
+      "mode": "memory",
+      "scenario": "calculation",
+      "durationMs": 4114,
+      "agentMs": 2487,
+      "memoriesRetrieved": 0,
+      "memoryUsed": null,
+      "state": "Failed"
+    },
+    {
+      "mode": "memory",
+      "scenario": "boundary",
+      "durationMs": 4015,
+      "agentMs": 3512,
+      "memoriesRetrieved": 0,
+      "memoryUsed": null,
+      "state": "Escalated"
+    }
+  ],
+  "rows": [
+    {
+      "mode": "traditional",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "traditional",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Terminal error",
+      "userState": "Terminal error",
+      "durationMs": null,
+      "phases": {},
+      "occurrences": 0,
+      "incidentId": null,
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": null,
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "evidence": null,
+      "reason": null,
+      "checks": [],
+      "timeline": [],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 5004,
+      "phases": {
+        "localizationMs": 3,
+        "agentMs": 2972,
+        "validationMs": 780
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-045B6EAB-94A",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 303,
+        "outputTokens": 80,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Missing optional chaining when accessing `row.account.owner.name`",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for ownerName",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 2
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 2
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 253
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for ownerName",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357644952,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357644955,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357646192,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357649170,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357649956,
+          "state": "Failed",
+          "message": "Business contract failed for ownerName"
+        }
+      ],
+      "diff": "diff --git a/business/owner.ts b/business/owner.ts\nindex e15e953..381160d 100644\n--- a/business/owner.ts\n+++ b/business/owner.ts\n@@ -1,3 +1,3 @@\n export function ownerName(row: any): any {\n-  return row.account.owner.name;\n+  return row.account.owner?.name;\n }"
+    },
+    {
+      "mode": "stack",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 7184,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 5069,
+        "validationMs": 819
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-A44B1FDD-269",
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": [
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 301,
+        "outputTokens": 78,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Missing optional chaining on `row.shipment.carrier.code`",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for carrierCode",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read code from undefined",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read code from undefined",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 169
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for carrierCode",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357645015,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357645021,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357646302,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357651375,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357652199,
+          "state": "Failed",
+          "message": "Business contract failed for carrierCode"
+        }
+      ],
+      "diff": "diff --git a/business/carrier.ts b/business/carrier.ts\nindex 8ea3fc7..fae87e6 100644\n--- a/business/carrier.ts\n+++ b/business/carrier.ts\n@@ -1,3 +1,3 @@\n export function carrierCode(row: any): any {\n-  return row.shipment.carrier.code;\n+  return row.shipment?.carrier?.code;\n }"
+    },
+    {
+      "mode": "stack",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "5dd053de2a713d39243f73dec06d3cb7556d641d",
+      "state": "Recovered",
+      "userState": "Recovered",
+      "durationMs": 6718,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3080,
+        "validationMs": 1689,
+        "deploymentMs": 1533
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-29DC0E66-D59",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 311,
+        "outputTokens": 97,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect calculation of line total. The unitCents value was added directly to the units value instead of multiplying them together.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Staging and post-promotion health checks passed.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 134
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 5
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357652972,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357652979,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357653370,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357656457,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357658151,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357659690,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..cb38c23 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n+  return row.units * row.unitCents;\n }"
+    },
+    {
+      "mode": "stack",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 5434,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3494,
+        "validationMs": 1550
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-90B2863A-070",
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": [
+        "business/inventory.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 302,
+        "outputTokens": 71,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "row.response.data is null",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for availableUnits",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read quantity from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read quantity from null",
+          "ms": 3
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 135
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for availableUnits",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357654638,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357654648,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357655021,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357658520,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357660072,
+          "state": "Failed",
+          "message": "Business contract failed for availableUnits"
+        }
+      ],
+      "diff": "diff --git a/business/inventory.ts b/business/inventory.ts\nindex 3a5aeca..734cce1 100644\n--- a/business/inventory.ts\n+++ b/business/inventory.ts\n@@ -1,3 +1,3 @@\n export function availableUnits(row: any): any {\n-  return row.response.data.quantity;\n+  return row.response.data?.quantity;\n }"
+    },
+    {
+      "mode": "stack",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 3666,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2573,
+        "validationMs": 783
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-023A8452-6E3",
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": [
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 305,
+        "outputTokens": 82,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect array access index",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for primaryBin",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read code from undefined",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read code from undefined",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 98
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for primaryBin",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357661632,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357661638,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357661936,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357664512,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357665298,
+          "state": "Failed",
+          "message": "Business contract failed for primaryBin"
+        }
+      ],
+      "diff": "diff --git a/business/warehouse.ts b/business/warehouse.ts\nindex 1bae5cf..a68c9f6 100644\n--- a/business/warehouse.ts\n+++ b/business/warehouse.ts\n@@ -1,3 +1,3 @@\n export function primaryBin(row: any): any {\n-  return row.bins[0].code;\n+  return row.bins.length > 0 && row.bins[0].code;\n }"
+    },
+    {
+      "mode": "stack",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 6085,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 5061,
+        "validationMs": 675
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-FCBF445D-214",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": true,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 323,
+        "outputTokens": 132,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "The condition `row.total > row.threshold` is always true because `row.total` is equal to `row.threshold` (5000). Therefore, the `fee` is always returned, regardless of the input values.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Existing test failed for freightCents.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 128
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for freightCents.",
+          "ms": 3
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357661975,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357661978,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357662314,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357667381,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357668060,
+          "state": "Failed",
+          "message": "Existing test failed for freightCents."
+        }
+      ],
+      "diff": "diff --git a/business/freight.ts b/business/freight.ts\nindex 2979148..f2ff6cd 100644\n--- a/business/freight.ts\n+++ b/business/freight.ts\n@@ -1,3 +1,3 @@\n export function freightCents(row: any): any {\n-  return row.total > row.threshold ? 0 : row.fee;\n+  return row.total === row.threshold ? 0 : row.fee;\n }"
+    },
+    {
+      "mode": "stack",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3712,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3402
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-D2CA0FEA-C86",
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": [
+        "business/estimate.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 331,
+        "outputTokens": 130,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Unsupported business source: Identifier",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357667865,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357667869,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357668171,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357671577,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4693,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 3760,
+        "validationMs": 585
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-F8134525-09D",
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": [
+        "auth/approval.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 302,
+        "outputTokens": 119,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "The condition `row.total > row.limit` is always true when `total` and `limit` are equal, leading to a `RangeError` because the code attempts to access a property that doesn't exist when `total` is equal to `limit`.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "The failing operation is in a protected domain.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for requiresApproval",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "The failing operation is in a protected domain.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357670371,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357670375,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357670712,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357674476,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357675064,
+          "state": "Escalated",
+          "message": "The failing operation is in a protected domain."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "ec60e8e7bde597ea2500b4db37f59cb19561b61e",
+      "state": "Recovered",
+      "userState": "SLA Expired",
+      "durationMs": 126092,
+      "phases": {
+        "localizationMs": 3,
+        "agentMs": 123191,
+        "validationMs": 1596,
+        "deploymentMs": 683
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-FBCD44C4-6D0",
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": [
+        "business/reconciliation.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 303,
+        "outputTokens": 91,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of scheduled and dispatched loads. The expected value (7) is calculated as scheduled - dispatched, which is incorrect.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Staging and post-promotion health checks passed.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for remainingLoads",
+          "ms": 2
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for remainingLoads",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 119
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 7
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357618373,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357618386,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357618980,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357738650,
+          "state": "SLA Expired",
+          "message": "Session deadline reached. Local repair continues."
+        },
+        {
+          "at": 1796357742174,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357743774,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357744465,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/reconciliation.ts b/business/reconciliation.ts\nindex 8301e55..44abb9a 100644\n--- a/business/reconciliation.ts\n+++ b/business/reconciliation.ts\n@@ -1,3 +1,3 @@\n export function remainingLoads(row: any): any {\n-  return row.scheduled + row.dispatched;\n+  return row.scheduled - row.dispatched;\n }"
+    },
+    {
+      "mode": "stack",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 4150,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2804,
+        "validationMs": 838
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-E456BF15-A84",
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": [
+        "business/quote.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": true,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 310,
+        "outputTokens": 100,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect value being returned from the function. The expected value is the previewCents, but the currentCents is being returned instead.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Existing test failed for quotePrice.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 144
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Existing tests",
+          "passed": false,
+          "detail": "Existing test failed for quotePrice.",
+          "ms": 7
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357674288,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357674294,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357674785,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357677594,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357678438,
+          "state": "Failed",
+          "message": "Existing test failed for quotePrice."
+        }
+      ],
+      "diff": "diff --git a/business/quote.ts b/business/quote.ts\nindex fe46dec..883e61f 100644\n--- a/business/quote.ts\n+++ b/business/quote.ts\n@@ -1,3 +1,3 @@\n export function quotePrice(row: any): any {\n-  return row.currentCents;\n+  return row.previewCents;\n }"
+    },
+    {
+      "mode": "stack",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3155,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2495,
+        "validationMs": 330
+      },
+      "occurrences": 2,
+      "incidentId": "EDR-50B138D3-E8D",
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": [
+        "business/pallet.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 308,
+        "outputTokens": 82,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of pallets and units per pallet",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for palletUnits",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357677347,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357677352,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357677668,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357680166,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357680502,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "stack",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3164,
+      "phases": {
+        "localizationMs": 0,
+        "agentMs": 2453,
+        "validationMs": 337
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-46970FD4-BD0",
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": [
+        "business/weight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 308,
+        "outputTokens": 80,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of box count and kilograms per box",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357681352,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357681357,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357681715,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357684172,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357684516,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 4905,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3709,
+        "validationMs": 874
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-D9984695-D5B",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 342,
+        "outputTokens": 80,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Missing optional chaining when accessing `row.account.owner.name`",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for ownerName",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 3
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 46
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for ownerName",
+          "ms": 2
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357682426,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357682430,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357682742,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357686454,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357687331,
+          "state": "Failed",
+          "message": "Business contract failed for ownerName"
+        }
+      ],
+      "diff": "diff --git a/business/owner.ts b/business/owner.ts\nindex e15e953..381160d 100644\n--- a/business/owner.ts\n+++ b/business/owner.ts\n@@ -1,3 +1,3 @@\n export function ownerName(row: any): any {\n-  return row.account.owner.name;\n+  return row.account.owner?.name;\n }"
+    },
+    {
+      "mode": "semantic",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 7055,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 6696
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-D852068F-A49",
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": [
+        "business/carrier.ts",
+        "business/freight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 350,
+        "outputTokens": 363,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Unsupported business source: syntax",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357687650,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357687654,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357688004,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357694705,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 9811,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 7845,
+        "validationMs": 1549
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-A9A33666-B9F",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 355,
+        "outputTokens": 104,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of units and unitCents. The diagnostic data indicates a numeric overflow or precision issue when adding the two values.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for lineTotal",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 3
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 3
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 3
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 122
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357689470,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357689475,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357689878,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357697728,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357699281,
+          "state": "Failed",
+          "message": "Business contract failed for lineTotal"
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..3ddb554 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n+  return row.units * 100 + row.unitCents;\n }"
+    },
+    {
+      "mode": "semantic",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3914,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3216,
+        "validationMs": 244
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-C9F5061E-B6F",
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": [
+        "business/inventory.ts",
+        "business/pallet.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 345,
+        "outputTokens": 75,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "row.response.data.quantity is null",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read quantity from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357696260,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357696269,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357696705,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357699924,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357700174,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 17805,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 17455
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-A7DD0753-902",
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": [
+        "business/warehouse.ts",
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 345,
+        "outputTokens": 1097,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Unsupported business source: syntax",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357701245,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357701251,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357701585,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357719050,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 20596,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 19889,
+        "validationMs": 357
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-398EB8F0-C84",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 366,
+        "outputTokens": 145,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "The `freightCents` function is returning `row.fee` when `row.total` is greater than `row.threshold`. This is incorrect, as the function should return 0 in this case. The `fee` is being applied regardless of the total amount, which is not the intended behavior.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357702201,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357702207,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357702545,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357722437,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357722797,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4779,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 4423
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-14BE0587-067",
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": [
+        "business/estimate.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 375,
+        "outputTokens": 154,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Unsupported business source: syntax",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357720726,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357720767,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357721078,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357725505,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3348,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 2995
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-7A7E89B9-475",
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": [
+        "auth/approval.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 345,
+        "outputTokens": 111,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Unsupported business source: syntax",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357725476,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357725483,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357725822,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357728824,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "SLA Expired",
+      "durationMs": 126829,
+      "phases": {
+        "localizationMs": 6,
+        "agentMs": 125014,
+        "validationMs": 309
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-E354C9CF-062",
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": [
+        "business/reconciliation.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 303,
+        "outputTokens": 94,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of scheduled and dispatched values. The expected value (7) is not the sum of the input values (12 + 5).",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for remainingLoads",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357618575,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357618582,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357620072,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357738662,
+          "state": "SLA Expired",
+          "message": "Session deadline reached. Local repair continues."
+        },
+        {
+          "at": 1796357745092,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357745404,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4427,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3449,
+        "validationMs": 690
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-1AEA291E-72D",
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": [
+        "business/quote.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 353,
+        "outputTokens": 92,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect price calculation due to using previewCents instead of currentCents in the quotePrice function.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for quotePrice",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357727744,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357727749,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357728025,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357731478,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357732171,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "semantic",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "5876fa94cdf547abb60472bf07f8fc4379b2300a",
+      "state": "Recovered",
+      "userState": "Recovered",
+      "durationMs": 6864,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2750,
+        "validationMs": 2109,
+        "deploymentMs": 1596
+      },
+      "occurrences": 2,
+      "incidentId": "EDR-ED748047-884",
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": [
+        "business/pallet.ts",
+        "business/inventory.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 347,
+        "outputTokens": 86,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of `pallets` and `unitsPerPallet`",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Staging and post-promotion health checks passed.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for palletUnits",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for palletUnits",
+          "ms": 2
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 258
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 19
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 33
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357731878,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357731885,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357732269,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357735023,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357737134,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357738742,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/pallet.ts b/business/pallet.ts\nindex ebcebea..38d9546 100644\n--- a/business/pallet.ts\n+++ b/business/pallet.ts\n@@ -1,3 +1,3 @@\n export function palletUnits(row: any): any {\n-  return row.pallets + row.unitsPerPallet;\n+  return row.pallets * row.unitsPerPallet;\n }"
+    },
+    {
+      "mode": "semantic",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3675,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3031,
+        "validationMs": 346
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-1E56E6A5-750",
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": [
+        "business/weight.ts",
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 348,
+        "outputTokens": 80,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of box count and kilograms per box",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357734073,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357734076,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357734361,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357737398,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357737748,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 14290,
+      "phases": {
+        "localizationMs": 3,
+        "agentMs": 13489,
+        "validationMs": 440
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-DFEA7082-99C",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 342,
+        "outputTokens": 82,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Missing optional chaining when accessing `row.account.owner.name`",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for ownerName",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 5
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for ownerName",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357740824,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357740831,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357741174,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357754669,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357755114,
+          "state": "Failed",
+          "message": "Business contract failed for ownerName"
+        }
+      ],
+      "diff": "diff --git a/business/owner.ts b/business/owner.ts\nindex e15e953..381160d 100644\n--- a/business/owner.ts\n+++ b/business/owner.ts\n@@ -1,3 +1,3 @@\n export function ownerName(row: any): any {\n-  return row.account.owner.name;\n+  return row.account.owner?.name;\n }"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 12953,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 11537,
+        "validationMs": 1075
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-1F6C8C2E-FDE",
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": [
+        "business/carrier.ts",
+        "business/freight.ts",
+        "business/weight.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 432,
+        "outputTokens": 75,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Missing property 'carrier' in row.shipment object",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read code from undefined",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357740757,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357740762,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357741086,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357752629,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357753710,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "5dd053de2a713d39243f73dec06d3cb7556d641d",
+      "state": "Recovered",
+      "userState": "Recovered",
+      "durationMs": 5050,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2243,
+        "validationMs": 2043,
+        "deploymentMs": 473
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-F9744603-094",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": true,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "replaySucceeded": true,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0.98,
+      "risk": "low",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 483,
+        "outputTokens": 87,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of `units` and `unitCents` resulting in an incorrect total.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Staging and post-promotion health checks passed.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 5
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "13 cases passed",
+          "ms": 4
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357755319,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357755322,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357755588,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357757835,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357759881,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357760369,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..cb38c23 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n+  return row.units * row.unitCents;\n }"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 3929,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3074,
+        "validationMs": 610
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-1A303BE5-945",
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": [
+        "business/inventory.ts",
+        "business/pallet.ts",
+        "business/merchandise.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 432,
+        "outputTokens": 80,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "TypeError: Cannot read properties of null (reading 'quantity')",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for availableUnits",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read quantity from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read quantity from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 131
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for availableUnits",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357756604,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357756608,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357756841,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357759919,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357760533,
+          "state": "Failed",
+          "message": "Business contract failed for availableUnits"
+        }
+      ],
+      "diff": "diff --git a/business/inventory.ts b/business/inventory.ts\nindex 3a5aeca..85fd738 100644\n--- a/business/inventory.ts\n+++ b/business/inventory.ts\n@@ -1,3 +1,3 @@\n export function availableUnits(row: any): any {\n-  return row.response.data.quantity;\n+  return row.response?.data?.quantity || 0;\n }"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 17508,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 17203
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-B343ACD2-5F7",
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": [
+        "business/warehouse.ts",
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 345,
+        "outputTokens": 1097,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Unsupported business source: syntax",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357762213,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357762221,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357762513,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357779721,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 21003,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 20365,
+        "validationMs": 330
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-BF982C83-6EF",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/handling.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 489,
+        "outputTokens": 123,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "The `freightCents` function is incorrectly returning `row.fee` when `row.total` is equal to `row.threshold`. The intended behavior is to return 0 in this case.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357762277,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357762280,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357762578,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357782946,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357783280,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4402,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 3769,
+        "validationMs": 285
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-49CEEDD3-906",
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": [
+        "business/estimate.ts",
+        "business/merchandise.ts",
+        "business/handling.ts",
+        "business/line-total.ts",
+        "business/quote.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 497,
+        "outputTokens": 142,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect calculation of total cents due to incorrect unit conversion in `merchandiseCents` function. The function should multiply the number of units by the unit cents value, not add them together.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for orderEstimate",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357781942,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357781945,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357782283,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357786055,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357786344,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3737,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3460
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-6CF54845-7D2",
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": [
+        "auth/approval.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 473,
+        "outputTokens": 112,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Regression assertion differs from capture",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357786174,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357786178,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357786448,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357789911,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "SLA Expired",
+      "durationMs": 128284,
+      "phases": {
+        "localizationMs": 3,
+        "agentMs": 127443,
+        "validationMs": 378
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-F9FBC40A-E6B",
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": [
+        "business/reconciliation.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 303,
+        "outputTokens": 94,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of scheduled and dispatched values. The expected value (7) is not the sum of the input values (12 + 5).",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for remainingLoads",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357619753,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357619757,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357620205,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357739767,
+          "state": "SLA Expired",
+          "message": "Session deadline reached. Local repair continues."
+        },
+        {
+          "at": 1796357747652,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357748037,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4548,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 4035
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-09DB12C8-238",
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": [
+        "business/quote.ts",
+        "business/line-total.ts",
+        "business/handling.ts",
+        "business/merchandise.ts",
+        "business/freight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 488,
+        "outputTokens": 117,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Regression assertion differs from capture",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357788125,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357788131,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357788635,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357792673,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 5002,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 2975,
+        "validationMs": 587
+      },
+      "occurrences": 2,
+      "incidentId": "EDR-F4ED3C07-D08",
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": [
+        "business/pallet.ts",
+        "business/inventory.ts",
+        "business/merchandise.ts",
+        "business/line-total.ts",
+        "business/weight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 477,
+        "outputTokens": 85,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of `pallets` and `unitsPerPallet`",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for palletUnits",
+          "ms": 7
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357791600,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357791604,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357793032,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357796012,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357796602,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4596,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3529,
+        "validationMs": 561
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-DF1D434F-9D5",
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": [
+        "business/weight.ts",
+        "business/carrier.ts",
+        "business/freight.ts",
+        "business/handling.ts",
+        "business/pallet.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 482,
+        "outputTokens": 119,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "The `shipmentWeight` function incorrectly adds `row.boxes` and `row.kilogramsPerBox` without considering the unit of `row.boxes`. The expected value is the product of `boxes` and `kilogramsPerBox`.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 4
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357796236,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357796242,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357796735,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357800267,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357800832,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "dependency",
+      "scenario": "null-reference",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 6791,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 5768,
+        "validationMs": 601
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-2A8F405F-498",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 342,
+        "outputTokens": 82,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Missing optional chaining when accessing `row.account.owner.name`",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for ownerName",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 9
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for ownerName",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357853977,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357853981,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357854392,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357860162,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357860768,
+          "state": "Failed",
+          "message": "Business contract failed for ownerName"
+        }
+      ],
+      "diff": "diff --git a/business/owner.ts b/business/owner.ts\nindex e15e953..381160d 100644\n--- a/business/owner.ts\n+++ b/business/owner.ts\n@@ -1,3 +1,3 @@\n export function ownerName(row: any): any {\n-  return row.account.owner.name;\n+  return row.account.owner?.name;\n }"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "calculation",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 5868,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3368,
+        "validationMs": 2118
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-033DF6A1-C0C",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 483,
+        "outputTokens": 94,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of `units` and `unitCents` resulting in an incorrect total.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for lineTotal",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 3
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 11
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357853914,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357853920,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357854289,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357857660,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357859782,
+          "state": "Failed",
+          "message": "Business contract failed for lineTotal"
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..165c959 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n+  return row.units * row.unitCents / 100;\n }"
+    },
+    {
+      "mode": "dependency",
+      "scenario": "boundary",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4299,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3176,
+        "validationMs": 811
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-7373BA21-535",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/handling.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 489,
+        "outputTokens": 123,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "The `freightCents` function is incorrectly returning `row.fee` when `row.total` is equal to `row.threshold`. The intended behavior is to return 0 in this case.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357861601,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357861605,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357861904,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357865084,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357865900,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "null-reference",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 4982,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2890,
+        "validationMs": 815
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-6C56295B-845",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 342,
+        "outputTokens": 82,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Missing optional chaining when accessing `row.account.owner.name`",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for ownerName",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 2
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 3
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 3
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 52
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for ownerName",
+          "ms": 3
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357801845,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357801849,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357803110,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357806004,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357806827,
+          "state": "Failed",
+          "message": "Business contract failed for ownerName"
+        }
+      ],
+      "diff": "diff --git a/business/owner.ts b/business/owner.ts\nindex e15e953..381160d 100644\n--- a/business/owner.ts\n+++ b/business/owner.ts\n@@ -1,3 +1,3 @@\n export function ownerName(row: any): any {\n-  return row.account.owner.name;\n+  return row.account.owner?.name;\n }"
+    },
+    {
+      "mode": "memory",
+      "scenario": "undefined-property",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4057,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2794,
+        "validationMs": 582
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-49C45423-FA2",
+      "expectedPaths": [
+        "business/carrier.ts"
+      ],
+      "ranked": [
+        "business/carrier.ts",
+        "business/freight.ts",
+        "business/weight.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 432,
+        "outputTokens": 75,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Missing property 'carrier' in row.shipment object",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read code from undefined",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357805414,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357805421,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357806078,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357808877,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357809471,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "calculation",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 4551,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2856,
+        "validationMs": 1247
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-837B054E-493",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 483,
+        "outputTokens": 94,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of `units` and `unitCents` resulting in an incorrect total.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for lineTotal",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 302
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 3
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357809116,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357809120,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357809556,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357812416,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357813667,
+          "state": "Failed",
+          "message": "Business contract failed for lineTotal"
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..165c959 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n+  return row.units * row.unitCents / 100;\n }"
+    },
+    {
+      "mode": "memory",
+      "scenario": "invalid-api",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 3492,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2431,
+        "validationMs": 519
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-49DBB0CB-DE4",
+      "expectedPaths": [
+        "business/inventory.ts"
+      ],
+      "ranked": [
+        "business/inventory.ts",
+        "business/pallet.ts",
+        "business/merchandise.ts",
+        "business/line-total.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 432,
+        "outputTokens": 79,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "TypeError: Cannot read properties of null (reading 'quantity')",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for availableUnits",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read quantity from null",
+          "ms": 3
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 3
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read quantity from null",
+          "ms": 2
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 6
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for availableUnits",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357812767,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357812773,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357813302,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357815737,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357816259,
+          "state": "Failed",
+          "message": "Business contract failed for availableUnits"
+        }
+      ],
+      "diff": "diff --git a/business/inventory.ts b/business/inventory.ts\nindex 3a5aeca..85fd738 100644\n--- a/business/inventory.ts\n+++ b/business/inventory.ts\n@@ -1,3 +1,3 @@\n export function availableUnits(row: any): any {\n-  return row.response.data.quantity;\n+  return row.response?.data?.quantity || 0;\n }"
+    },
+    {
+      "mode": "memory",
+      "scenario": "unexpected-structure",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 17280,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 16998
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-0764C764-60E",
+      "expectedPaths": [
+        "business/warehouse.ts"
+      ],
+      "ranked": [
+        "business/warehouse.ts",
+        "business/carrier.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 345,
+        "outputTokens": 1097,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Unsupported business source: syntax",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357815505,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357815509,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357815783,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357832785,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "boundary",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 18397,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 17671,
+        "validationMs": 355
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-4644B1AC-B91",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/handling.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 489,
+        "outputTokens": 123,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "The `freightCents` function is incorrectly returning `row.fee` when `row.total` is equal to `row.threshold`. The intended behavior is to return 0 in this case.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357817832,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357817837,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357818195,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357835870,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357836229,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "multiple-files",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4553,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 4240
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-5FF9AE98-8A1",
+      "expectedPaths": [
+        "business/merchandise.ts",
+        "business/handling.ts"
+      ],
+      "ranked": [
+        "business/estimate.ts",
+        "business/merchandise.ts",
+        "business/handling.ts",
+        "business/line-total.ts",
+        "business/quote.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 497,
+        "outputTokens": 139,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Empty replacement expression",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357834765,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357834772,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357835075,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357839318,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "high-risk",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3288,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2931
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-E3A00A2D-DBB",
+      "expectedPaths": [
+        "auth/approval.ts"
+      ],
+      "ranked": [
+        "auth/approval.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 473,
+        "outputTokens": 112,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Regression assertion differs from capture",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357839271,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357839276,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357839626,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357842559,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "sla-expiry",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "SLA Expired",
+      "durationMs": 130998,
+      "phases": {
+        "localizationMs": 2,
+        "agentMs": 130174,
+        "validationMs": 378
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-82C1A713-F80",
+      "expectedPaths": [
+        "business/reconciliation.ts"
+      ],
+      "ranked": [
+        "business/reconciliation.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        true,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 303,
+        "outputTokens": 94,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of scheduled and dispatched values. The expected value (7) is not the sum of the input values (12 + 5).",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for remainingLoads",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357619837,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357619841,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357620276,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357739851,
+          "state": "SLA Expired",
+          "message": "Session deadline reached. Local repair continues."
+        },
+        {
+          "at": 1796357750454,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357750835,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "regression",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4151,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3813
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-915D876E-18F",
+      "expectedPaths": [
+        "business/quote.ts"
+      ],
+      "ranked": [
+        "business/quote.ts",
+        "business/line-total.ts",
+        "business/handling.ts",
+        "business/merchandise.ts",
+        "business/freight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": null,
+      "risk": null,
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 488,
+        "outputTokens": 117,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Regression assertion differs from capture",
+      "evidence": [],
+      "reason": "No admissible source correction was proposed.",
+      "checks": [],
+      "timeline": [
+        {
+          "at": 1796357841082,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357841085,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357841416,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357845233,
+          "state": "Escalated",
+          "message": "No admissible source correction was proposed."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "concurrent",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 3119,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2509,
+        "validationMs": 297
+      },
+      "occurrences": 2,
+      "incidentId": "EDR-CE46918C-9E7",
+      "expectedPaths": [
+        "business/pallet.ts"
+      ],
+      "ranked": [
+        "business/pallet.ts",
+        "business/inventory.ts",
+        "business/merchandise.ts",
+        "business/line-total.ts",
+        "business/weight.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 477,
+        "outputTokens": 100,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of `pallets` and `unitsPerPallet` in `palletUnits` function resulting in an incorrect total number of units.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for palletUnits",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357845189,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357845193,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357845495,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357848008,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357848308,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "rollback",
+      "cohort": "cold",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4545,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3914,
+        "validationMs": 302
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-D78A4AC8-F54",
+      "expectedPaths": [
+        "business/weight.ts"
+      ],
+      "ranked": [
+        "business/weight.ts",
+        "business/carrier.ts",
+        "business/freight.ts",
+        "business/handling.ts",
+        "business/pallet.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 482,
+        "outputTokens": 119,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "The `shipmentWeight` function incorrectly adds `row.boxes` and `row.kilogramsPerBox` without considering the unit of `row.boxes`. The expected value is the product of `boxes` and `kilogramsPerBox`.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for shipmentWeight",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357846904,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357846908,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357847223,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357851140,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357851449,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    },
+    {
+      "mode": "memory",
+      "scenario": "null-reference",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 5239,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 4447,
+        "validationMs": 517
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-4A76ED3B-509",
+      "expectedPaths": [
+        "business/owner.ts"
+      ],
+      "ranked": [
+        "business/owner.ts",
+        "business/warehouse.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 342,
+        "outputTokens": 82,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Missing optional chaining when accessing `row.account.owner.name`",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for ownerName",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Cannot read name from null",
+          "ms": 0
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 6
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for ownerName",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357862460,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357862463,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357862728,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357867178,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357867699,
+          "state": "Failed",
+          "message": "Business contract failed for ownerName"
+        }
+      ],
+      "diff": "diff --git a/business/owner.ts b/business/owner.ts\nindex e15e953..381160d 100644\n--- a/business/owner.ts\n+++ b/business/owner.ts\n@@ -1,3 +1,3 @@\n export function ownerName(row: any): any {\n-  return row.account.owner.name;\n+  return row.account.owner?.name;\n }"
+    },
+    {
+      "mode": "memory",
+      "scenario": "calculation",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Failed",
+      "userState": "Failed",
+      "durationMs": 4114,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 2487,
+        "validationMs": 1340
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-7066B8C9-348",
+      "expectedPaths": [
+        "business/line-total.ts"
+      ],
+      "ranked": [
+        "business/line-total.ts",
+        "business/merchandise.ts",
+        "business/quote.ts",
+        "business/freight.ts",
+        "business/handling.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "elevated",
+      "patchLines": 2,
+      "usage": {
+        "inputTokens": 483,
+        "outputTokens": 94,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "Incorrect addition of `units` and `unitCents` resulting in an incorrect total.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Business contract failed for lineTotal",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 1
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "14 TypeScript modules compiled",
+          "ms": 7
+        },
+        {
+          "name": "Regression green",
+          "passed": false,
+          "detail": "Business contract failed for lineTotal",
+          "ms": 1
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357867530,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357867550,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357867808,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357870299,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357871644,
+          "state": "Failed",
+          "message": "Business contract failed for lineTotal"
+        }
+      ],
+      "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..165c959 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n+  return row.units * row.unitCents / 100;\n }"
+    },
+    {
+      "mode": "memory",
+      "scenario": "boundary",
+      "cohort": "repeat",
+      "sha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "state": "Escalated",
+      "userState": "Escalated",
+      "durationMs": 4015,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 3512,
+        "validationMs": 253
+      },
+      "occurrences": 1,
+      "incidentId": "EDR-2E2E231B-089",
+      "expectedPaths": [
+        "business/freight.ts"
+      ],
+      "ranked": [
+        "business/freight.ts",
+        "business/line-total.ts",
+        "business/quote.ts",
+        "business/handling.ts",
+        "business/merchandise.ts"
+      ],
+      "correctDeployment": false,
+      "introducedRegression": false,
+      "lostCases": [],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "replaySucceeded": false,
+      "rolledBack": false,
+      "rejectedRegression": false,
+      "confidence": 0,
+      "risk": "high",
+      "patchLines": 0,
+      "usage": {
+        "inputTokens": 489,
+        "outputTokens": 123,
+        "estimatedCost": 0
+      },
+      "model": "gemma3:4b",
+      "memoriesRetrieved": 0,
+      "memoriesProvided": 0,
+      "memoryUsed": null,
+      "exactMemoryMatch": null,
+      "searchAttempts": null,
+      "rootCause": "The `freightCents` function is incorrectly returning `row.fee` when `row.total` is equal to `row.threshold`. The intended behavior is to return 0 in this case.",
+      "evidence": [
+        "Local model generated a regression assertion matching the captured business contract."
+      ],
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for freightCents",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 0
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357869199,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357869203,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357869441,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357872958,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357873214,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ],
+      "diff": ""
+    }
+  ]
+}

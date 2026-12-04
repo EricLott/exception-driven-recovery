@@ -1,0 +1,116 @@
+{
+  "started": "2026-12-04T04:12:41.147Z",
+  "provider": "ollama",
+  "model": "gemma3:4b",
+  "scenarioId": "null-reference",
+  "slaMs": 120000,
+  "incident": "EDR-609149B5-652",
+  "state": "Failed",
+  "userState": "Failed",
+  "originalSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+  "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+  "originalObserved": true,
+  "replayPassed": false,
+  "durationMs": 4255,
+  "phases": {
+    "localizationMs": 6,
+    "agentMs": 2590,
+    "validationMs": 1318
+  },
+  "result": {
+    "ranked": [
+      {
+        "path": "business/owner.ts",
+        "symbol": "ownerName",
+        "score": 1.345461496622901,
+        "kind": "function",
+        "startLine": 1,
+        "endLine": 4
+      },
+      {
+        "path": "business/warehouse.ts",
+        "symbol": "primaryBin",
+        "score": 0.02007525924024609,
+        "kind": "function",
+        "startLine": 1,
+        "endLine": 4
+      }
+    ],
+    "memoriesRetrieved": 0,
+    "provider": "ollama",
+    "rootCause": "Missing optional chaining when accessing `row.account.owner.name`",
+    "agentConfidence": 1,
+    "usage": {
+      "inputTokens": 342,
+      "outputTokens": 80,
+      "estimatedCost": 0
+    },
+    "agentEvidence": [
+      "Local model generated a regression assertion matching the captured business contract."
+    ],
+    "agentRisk": "low",
+    "model": "gemma3:4b",
+    "memoriesProvided": 0,
+    "memoryUsed": null,
+    "memoryMatchIncidentId": null,
+    "searchAttempts": null,
+    "confidence": 0,
+    "risk": "elevated",
+    "checks": [
+      {
+        "name": "Original failure",
+        "passed": true,
+        "detail": "Cannot read name from null",
+        "ms": 1
+      },
+      {
+        "name": "File policy",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 1
+      },
+      {
+        "name": "Source grammar",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 0
+      },
+      {
+        "name": "Regression red",
+        "passed": true,
+        "detail": "Cannot read name from null",
+        "ms": 1
+      },
+      {
+        "name": "TypeScript build",
+        "passed": true,
+        "detail": "14 TypeScript modules compiled",
+        "ms": 176
+      },
+      {
+        "name": "Regression green",
+        "passed": false,
+        "detail": "Business contract failed for ownerName",
+        "ms": 1
+      }
+    ],
+    "diff": "diff --git a/business/owner.ts b/business/owner.ts\nindex e15e953..381160d 100644\n--- a/business/owner.ts\n+++ b/business/owner.ts\n@@ -1,3 +1,3 @@\n export function ownerName(row: any): any {\n-  return row.account.owner.name;\n+  return row.account.owner?.name;\n }",
+    "patchSize": {
+      "files": 1,
+      "added": 1,
+      "removed": 1,
+      "lines": 2
+    },
+    "reason": "Business contract failed for ownerName",
+    "regression": {
+      "operation": "ownerName",
+      "input": {
+        "account": {
+          "owner": null
+        },
+        "queueOwner": "West desk"
+      },
+      "expected": "West desk"
+    }
+  }
+}

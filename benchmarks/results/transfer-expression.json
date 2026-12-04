@@ -1,0 +1,405 @@
+{
+  "startedAt": "2026-12-04T04:13:32.432Z",
+  "finishedAt": "2026-12-04T04:13:53.816Z",
+  "seed": 241107,
+  "generator": "32-bit LCG, multiplier 1664525, increment 1013904223; choose domain, then input fields",
+  "source": {
+    "path": "business/capacity.ts",
+    "operation": "availableBerths",
+    "erroneous": "export function availableBerths(row: any): any {\n  return row.vesselCapacity - row.passengerBookings + row.crewHolds;\n}\n"
+  },
+  "capture": {
+    "operation": "availableBerths",
+    "input": {
+      "vesselCapacity": 93,
+      "passengerBookings": 33,
+      "crewHolds": 4
+    },
+    "expected": 56
+  },
+  "existingTestCount": 3,
+  "holdouts": [
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 20,
+        "passengerBookings": 5,
+        "crewHolds": 15
+      },
+      "expected": 0
+    },
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 20,
+        "passengerBookings": 0,
+        "crewHolds": 0
+      },
+      "expected": 20
+    },
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 20,
+        "passengerBookings": 0,
+        "crewHolds": 20
+      },
+      "expected": 0
+    },
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 61,
+        "passengerBookings": 25,
+        "crewHolds": 4
+      },
+      "expected": 32
+    },
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 59,
+        "passengerBookings": 31,
+        "crewHolds": 3
+      },
+      "expected": 25
+    },
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 78,
+        "passengerBookings": 28,
+        "crewHolds": 18
+      },
+      "expected": 32
+    },
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 51,
+        "passengerBookings": 28,
+        "crewHolds": 3
+      },
+      "expected": 20
+    },
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 59,
+        "passengerBookings": 28,
+        "crewHolds": 12
+      },
+      "expected": 19
+    },
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 91,
+        "passengerBookings": 37,
+        "crewHolds": 19
+      },
+      "expected": 35
+    },
+    {
+      "operation": "availableBerths",
+      "input": {
+        "vesselCapacity": 69,
+        "passengerBookings": 40,
+        "crewHolds": 8
+      },
+      "expected": 21
+    }
+  ],
+  "slaMs": 120000,
+  "method": "One cold incident per provider with the same new source. Each provider sees only the captured contract and ranked application source. The host evaluates all holdouts after release. No retries.",
+  "environment": {
+    "node": "v22.15.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "rows": [
+    {
+      "provider": "offline",
+      "model": null,
+      "baselineSha": "ea5839f1cd8734781aaec0f8a863a314a49fa3b9",
+      "activeSha": "a68bde8019b4c7b50b1a32cf5c03f079ee71f276",
+      "observedException": {
+        "name": "RangeError",
+        "message": "Business contract failed",
+        "stack": "RangeError\n    at business/capacity.ts:2:10"
+      },
+      "incidentId": "EDR-50C8AE9C-B88",
+      "lifecycle": "Recovered",
+      "userOutcome": "Recovered",
+      "durationMs": 4820,
+      "phases": {
+        "localizationMs": 4,
+        "agentMs": 6,
+        "validationMs": 2982,
+        "deploymentMs": 1161
+      },
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "estimatedCost": 0
+      },
+      "confidence": 0.98,
+      "rootCause": "Operator + in availableBerths violates the observed business contract. Use -.",
+      "reason": "The candidate passed all deployment gates.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for availableBerths",
+          "ms": 5
+        },
+        {
+          "name": "File policy",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 3
+        },
+        {
+          "name": "Source grammar",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 0
+        },
+        {
+          "name": "Regression red",
+          "passed": true,
+          "detail": "Business contract failed for availableBerths",
+          "ms": 3
+        },
+        {
+          "name": "TypeScript build",
+          "passed": true,
+          "detail": "1 TypeScript modules compiled",
+          "ms": 254
+        },
+        {
+          "name": "Regression green",
+          "passed": true,
+          "detail": "Passed",
+          "ms": 5
+        },
+        {
+          "name": "Existing tests",
+          "passed": true,
+          "detail": "3 cases passed",
+          "ms": 8
+        },
+        {
+          "name": "Confidence policy",
+          "passed": true,
+          "detail": "Evidence score 0.98 verified independently of the proposal",
+          "ms": 0
+        }
+      ],
+      "diff": "diff --git a/business/capacity.ts b/business/capacity.ts\nindex ac6e296..13d8fbd 100644\n--- a/business/capacity.ts\n+++ b/business/capacity.ts\n@@ -1,3 +1,3 @@\n export function availableBerths(row: any): any {\n-  return row.vesselCapacity - row.passengerBookings + row.crewHolds;\n+  return row.vesselCapacity - row.passengerBookings - row.crewHolds;\n }",
+      "deployment": {
+        "ok": true,
+        "activeSha": "a68bde8019b4c7b50b1a32cf5c03f079ee71f276",
+        "previousSha": "ea5839f1cd8734781aaec0f8a863a314a49fa3b9",
+        "staged": true,
+        "rolledBack": false,
+        "reason": "Staging and post-promotion health checks passed."
+      },
+      "replaySucceeded": true,
+      "passedBefore": 1,
+      "passedAfter": 10,
+      "holdoutCount": 10,
+      "holdoutResults": [
+        {
+          "before": false,
+          "after": true
+        },
+        {
+          "before": true,
+          "after": true
+        },
+        {
+          "before": false,
+          "after": true
+        },
+        {
+          "before": false,
+          "after": true
+        },
+        {
+          "before": false,
+          "after": true
+        },
+        {
+          "before": false,
+          "after": true
+        },
+        {
+          "before": false,
+          "after": true
+        },
+        {
+          "before": false,
+          "after": true
+        },
+        {
+          "before": false,
+          "after": true
+        },
+        {
+          "before": false,
+          "after": true
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357615822,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357615830,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357616472,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357616484,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357619473,
+          "state": "Deploying",
+          "message": "Start staging, check health and promote the validated version."
+        },
+        {
+          "at": 1796357620642,
+          "state": "Recovered",
+          "message": "Corrected release passed health checks and is active."
+        }
+      ]
+    },
+    {
+      "provider": "ollama",
+      "model": "gemma3:4b",
+      "baselineSha": "ea5839f1cd8734781aaec0f8a863a314a49fa3b9",
+      "activeSha": "ea5839f1cd8734781aaec0f8a863a314a49fa3b9",
+      "observedException": {
+        "name": "RangeError",
+        "message": "Business contract failed",
+        "stack": "RangeError\n    at business/capacity.ts:2:10"
+      },
+      "incidentId": "EDR-1B685DB2-A14",
+      "lifecycle": "Escalated",
+      "userOutcome": "Escalated",
+      "durationMs": 7591,
+      "phases": {
+        "localizationMs": 1,
+        "agentMs": 6189,
+        "validationMs": 599
+      },
+      "usage": {
+        "inputTokens": 321,
+        "outputTokens": 95,
+        "estimatedCost": 0
+      },
+      "confidence": 0,
+      "rootCause": "Incorrect calculation of available berths considering crew holds.",
+      "reason": "Invalid or empty source edit.",
+      "checks": [
+        {
+          "name": "Original failure",
+          "passed": true,
+          "detail": "Business contract failed for availableBerths",
+          "ms": 1
+        },
+        {
+          "name": "File policy",
+          "passed": false,
+          "detail": "Invalid or empty source edit.",
+          "ms": 1
+        }
+      ],
+      "diff": "",
+      "deployment": null,
+      "replaySucceeded": false,
+      "passedBefore": 1,
+      "passedAfter": 1,
+      "holdoutCount": 10,
+      "holdoutResults": [
+        {
+          "before": false,
+          "after": false
+        },
+        {
+          "before": true,
+          "after": true
+        },
+        {
+          "before": false,
+          "after": false
+        },
+        {
+          "before": false,
+          "after": false
+        },
+        {
+          "before": false,
+          "after": false
+        },
+        {
+          "before": false,
+          "after": false
+        },
+        {
+          "before": false,
+          "after": false
+        },
+        {
+          "before": false,
+          "after": false
+        },
+        {
+          "before": false,
+          "after": false
+        },
+        {
+          "before": false,
+          "after": false
+        }
+      ],
+      "timeline": [
+        {
+          "at": 1796357625905,
+          "state": "Detected",
+          "message": "Application exception captured."
+        },
+        {
+          "at": 1796357625912,
+          "state": "Diagnosing",
+          "message": "Locate the fault in the deployed source version."
+        },
+        {
+          "at": 1796357626697,
+          "state": "Remediating",
+          "message": "Generate a source correction and a regression case."
+        },
+        {
+          "at": 1796357632889,
+          "state": "Validating",
+          "message": "Reproduce the incident, apply the patch, test and build."
+        },
+        {
+          "at": 1796357633496,
+          "state": "Escalated",
+          "message": "Invalid or empty source edit."
+        }
+      ]
+    }
+  ]
+}

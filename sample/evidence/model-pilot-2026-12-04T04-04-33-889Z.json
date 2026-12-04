@@ -1,0 +1,96 @@
+{
+  "started": "2026-12-04T04:04:33.889Z",
+  "provider": "ollama",
+  "model": "gemma3:4b",
+  "scenarioId": "calculation",
+  "slaMs": 120000,
+  "incident": "EDR-D8849E71-300",
+  "state": "Escalated",
+  "userState": "Escalated",
+  "originalSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+  "activeSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+  "originalObserved": true,
+  "replayPassed": false,
+  "durationMs": 27381,
+  "phases": {
+    "localizationMs": 6,
+    "agentMs": 26779,
+    "validationMs": 206
+  },
+  "result": {
+    "ranked": [
+      {
+        "path": "business/line-total.ts",
+        "symbol": "lineTotal",
+        "score": 1.3230584044278746
+      },
+      {
+        "path": "business/merchandise.ts",
+        "symbol": "merchandiseCents",
+        "score": 0.21517483828143733
+      },
+      {
+        "path": "business/quote.ts",
+        "symbol": "quotePrice",
+        "score": 0.1867705580085198
+      },
+      {
+        "path": "business/freight.ts",
+        "symbol": "freightCents",
+        "score": 0.15224683268495315
+      },
+      {
+        "path": "business/handling.ts",
+        "symbol": "handlingCents",
+        "score": 0.14327256313075254
+      }
+    ],
+    "memoriesRetrieved": 0,
+    "provider": "ollama",
+    "rootCause": "Incorrect calculation of lineTotal. The function adds `row.units` and `row.unitCents` without considering the expected total. The expected total is `row.units * row.unitCents`.",
+    "agentConfidence": 1,
+    "usage": {
+      "inputTokens": 415,
+      "outputTokens": 204,
+      "estimatedCost": 0
+    },
+    "agentEvidence": [
+      "Local model generated a regression assertion matching the captured business contract."
+    ],
+    "agentRisk": "high",
+    "memoryUsed": false,
+    "searchAttempts": null,
+    "confidence": 0,
+    "risk": "high",
+    "checks": [
+      {
+        "name": "Original failure",
+        "passed": true,
+        "detail": "Business contract failed for lineTotal",
+        "ms": 1
+      },
+      {
+        "name": "File policy",
+        "passed": false,
+        "detail": "A repair must change one or two permitted source files.",
+        "ms": 1
+      }
+    ],
+    "diff": "",
+    "patchSize": {
+      "files": 0,
+      "added": 0,
+      "removed": 0,
+      "lines": 0
+    },
+    "reason": "A repair must change one or two permitted source files.",
+    "regression": {
+      "operation": "lineTotal",
+      "input": {
+        "units": 7,
+        "unitCents": 230
+      },
+      "expected": 1610
+    }
+  }
+}

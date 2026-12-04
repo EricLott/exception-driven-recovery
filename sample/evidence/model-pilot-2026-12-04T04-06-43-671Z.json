@@ -1,0 +1,141 @@
+{
+  "started": "2026-12-04T04:06:43.671Z",
+  "provider": "ollama",
+  "model": "gemma3:4b",
+  "scenarioId": "calculation",
+  "slaMs": 120000,
+  "incident": "EDR-1A437AEE-0EA",
+  "state": "Recovered",
+  "userState": "Recovered",
+  "originalSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+  "activeSha": "40a718ac68410efa98efe93a3aeaa687938fa661",
+  "originalObserved": true,
+  "replayPassed": true,
+  "durationMs": 5846,
+  "phases": {
+    "localizationMs": 5,
+    "agentMs": 3150,
+    "validationMs": 1775,
+    "deploymentMs": 588
+  },
+  "result": {
+    "ranked": [
+      {
+        "path": "business/line-total.ts",
+        "symbol": "lineTotal",
+        "score": 1.3230584044278746
+      },
+      {
+        "path": "business/merchandise.ts",
+        "symbol": "merchandiseCents",
+        "score": 0.21517483828143733
+      },
+      {
+        "path": "business/quote.ts",
+        "symbol": "quotePrice",
+        "score": 0.1867705580085198
+      },
+      {
+        "path": "business/freight.ts",
+        "symbol": "freightCents",
+        "score": 0.15224683268495315
+      },
+      {
+        "path": "business/handling.ts",
+        "symbol": "handlingCents",
+        "score": 0.14327256313075254
+      }
+    ],
+    "memoriesRetrieved": 0,
+    "provider": "ollama",
+    "rootCause": "The function `lineTotal` is performing arithmetic on `row.units` and `row.unitCents` without multiplying them. The expected total is the product of the units and unit cents, which is missing in the original code.",
+    "agentConfidence": 1,
+    "usage": {
+      "inputTokens": 483,
+      "outputTokens": 135,
+      "estimatedCost": 0
+    },
+    "agentEvidence": [
+      "Local model generated a regression assertion matching the captured business contract."
+    ],
+    "agentRisk": "high",
+    "memoryUsed": false,
+    "searchAttempts": null,
+    "confidence": 0.98,
+    "risk": "low",
+    "checks": [
+      {
+        "name": "Original failure",
+        "passed": true,
+        "detail": "Business contract failed for lineTotal",
+        "ms": 1
+      },
+      {
+        "name": "File policy",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 2
+      },
+      {
+        "name": "Source grammar",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 0
+      },
+      {
+        "name": "Regression red",
+        "passed": true,
+        "detail": "Business contract failed for lineTotal",
+        "ms": 4
+      },
+      {
+        "name": "TypeScript build",
+        "passed": true,
+        "detail": "14 TypeScript modules compiled",
+        "ms": 184
+      },
+      {
+        "name": "Regression green",
+        "passed": true,
+        "detail": "Passed",
+        "ms": 1
+      },
+      {
+        "name": "Existing tests",
+        "passed": true,
+        "detail": "13 cases passed",
+        "ms": 6
+      },
+      {
+        "name": "Confidence policy",
+        "passed": true,
+        "detail": "Evidence score 0.98 verified independently of the proposal",
+        "ms": 0
+      }
+    ],
+    "diff": "diff --git a/business/line-total.ts b/business/line-total.ts\nindex a5903e5..0b2c6b7 100644\n--- a/business/line-total.ts\n+++ b/business/line-total.ts\n@@ -1,3 +1,3 @@\n export function lineTotal(row: any): any {\n-  return row.units + row.unitCents;\n-}\n+  return row.units * row.unitCents;\n+}\n\\ No newline at end of file",
+    "patchSize": {
+      "files": 1,
+      "added": 2,
+      "removed": 2,
+      "lines": 4
+    },
+    "reason": "The candidate passed all deployment gates.",
+    "regression": {
+      "operation": "lineTotal",
+      "input": {
+        "units": 7,
+        "unitCents": 230
+      },
+      "expected": 1610
+    },
+    "deployment": {
+      "ok": true,
+      "activeSha": "40a718ac68410efa98efe93a3aeaa687938fa661",
+      "previousSha": "f07995a949af264b92d4d597fbf9dd9cd2885340",
+      "staged": true,
+      "rolledBack": false,
+      "reason": "Staging and post-promotion health checks passed."
+    }
+  }
+}

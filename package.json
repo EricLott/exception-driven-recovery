@@ -1,0 +1,30 @@
+{
+  "name": "exception-driven-recovery",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.15.0" },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "serve": "node apps/server/main.mjs",
+    "build": "tsc --noEmit -p apps/console/tsconfig.json && vite build apps/console --outDir ../../dist/console --emptyOutDir",
+    "test": "vitest run --config vitest.config.mjs",
+    "test:browser": "playwright test --config playwright.config.ts",
+    "benchmark": "node benchmarks/run.mjs"
+  },
+  "dependencies": {
+    "@fluentui/react-components": "^9.60.0",
+    "@fluentui/react-icons": "^2.0.290",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "~5.8.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "vite": "^6.4.1",
+    "vitest": "^3.2.4"
+  }
+}
