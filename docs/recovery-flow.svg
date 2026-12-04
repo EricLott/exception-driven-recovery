@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="648" viewBox="0 0 720 648" role="img" aria-labelledby="title description">
+  <title id="title">Exception-driven recovery flow</title>
+  <desc id="description">The repair worker and browser deadline run independently. A healthy release reloads a waiting browser. Failed validation blocks promotion. Failed health restores the previous release.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#526680"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="718" height="646" rx="20" fill="#f4f7fb" stroke="#c9d5e4"/>
+  <g fill="none" stroke="#526680" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M216 71v25"/>
+    <path d="M216 151v30"/>
+    <path d="M216 249v31"/>
+    <path d="M216 335v39"/>
+    <path d="M216 429v38"/>
+    <path d="M216 522v43"/>
+    <path d="M388 123h82" stroke-dasharray="5 4"/>
+    <path d="M388 308h82"/>
+    <path d="M388 402h82"/>
+  </g>
+  <g stroke-width="1.5">
+    <g fill="#fff" stroke="#9bb3d2">
+      <rect x="44" y="24" width="344" height="47" rx="9"/>
+      <rect x="44" y="97" width="344" height="54" rx="9"/>
+      <rect x="44" y="182" width="344" height="67" rx="9"/>
+      <rect x="44" y="281" width="344" height="54" rx="9"/>
+      <rect x="44" y="375" width="344" height="54" rx="9"/>
+      <rect x="44" y="468" width="344" height="54" rx="9"/>
+    </g>
+    <rect x="44" y="566" width="344" height="58" rx="9" fill="#e3f4ed" stroke="#56a58a"/>
+    <g fill="#fff3de" stroke="#c69b55">
+      <rect x="472" y="97" width="224" height="76" rx="9"/>
+      <rect x="472" y="281" width="224" height="54" rx="9"/>
+      <rect x="472" y="375" width="224" height="54" rx="9"/>
+    </g>
+  </g>
+  <g fill="#172c46" font-family="Arial, sans-serif" font-size="19" text-anchor="middle">
+    <g font-weight="bold">
+      <text x="216" y="54">Request throws an exception</text>
+      <text x="216" y="131">Open incident and start countdown</text>
+      <text x="216" y="210">Locate fault at deployed commit</text>
+      <text x="216" y="315">Policy and tests pass?</text>
+      <text x="216" y="409">Staging and health checks pass?</text>
+      <text x="216" y="502">Activate corrected release</text>
+      <text x="216" y="591">Browser reloads and retries</text>
+      <text x="584" y="120">Deadline expires</text>
+      <text x="584" y="315">Reject or escalate</text>
+      <text x="584" y="397">Restore previous</text>
+      <text x="584" y="419">release</text>
+    </g>
+    <g font-size="16">
+      <text x="216" y="235">Propose patch and regression test</text>
+      <text x="216" y="613">If the session is still waiting</text>
+      <text x="584" y="143">Browser shows incident reference</text>
+      <text x="584" y="162">Repair continues</text>
+      <text x="238" y="358">Yes</text>
+      <text x="238" y="452">Yes</text>
+      <text x="429" y="299">No</text>
+      <text x="429" y="393">No</text>
+    </g>
+  </g>
+</svg>

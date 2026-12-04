@@ -66,19 +66,9 @@ Repairs persist. To repeat the first failure after it is fixed, stop the server,
 
 ## 3. Follow the repair
 
-```mermaid
-flowchart LR
-  A[Request throws] --> B[Open incident and start countdown]
-  B --> C[Locate fault at deployed commit]
-  C --> D[Propose patch and regression test in a Git worktree]
-  D --> E{Policy and tests pass?}
-  E -->|No| F[Reject or escalate]
-  E -->|Yes| G[Stage and check release]
-  G -->|Healthy| K[Activate corrected release]
-  K -->|Session is still waiting| H[Reload and retry]
-  G -->|Health check fails| I[Restore previous release]
-  B -.->|Deadline expires| J[Show incident reference while repair continues]
-```
+![Recovery flow. An exception starts an incident and a countdown. The worker locates the fault and proposes a patch and regression test. Failed policy or tests block the patch. A failed health check restores the previous release. A healthy release lets a waiting browser reload and retry. If the countdown expires, the browser shows an incident reference while repair continues.](docs/recovery-flow.svg)
+
+[View the architecture and state diagrams](ARCHITECTURE.md)
 
 <details>
 <summary><strong>Why does the regression test need to fail first?</strong></summary>
