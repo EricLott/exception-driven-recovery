@@ -2,7 +2,9 @@
 
 **Can a broken request recover while the user is still waiting?**
 
-A shipment arrives without a carrier code. The app crashes while reading the missing field. With exception-driven recovery (EDR), the same failure can start a repair while the browser shows a countdown. If the repair passes validation and the release is healthy, the browser reloads and retries the read-only request.
+This local demo app teaches exception-driven recovery (EDR) with 12 sample failures and a recovery console.
+
+A shipment arrives without a carrier code. The app crashes while reading the missing field. With EDR, the same failure can start a repair while the browser shows a countdown. If the repair passes validation and the release is healthy, the browser reloads and retries the read-only request.
 
 [Take the two-minute tour](#1-predict-the-outcome) · [Run the lab](#2-trigger-the-same-exception-twice) · [Read the measured results](#what-the-experiment-found)
 
