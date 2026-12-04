@@ -1,5 +1,7 @@
 # Architecture
 
+This page describes the runnable local example. For Copilot triage and an existing repository's release process, see the [GitHub-native reference architecture](docs/github-reference-architecture.md).
+
 The lab can keep a browser session waiting while a separate worker repairs a business operation. The browser owns the user deadline. The host owns the source, tests, policy and active release. Read-only operations can be replayed safely after reload.
 
 ```mermaid

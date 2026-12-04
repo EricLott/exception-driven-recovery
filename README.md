@@ -122,3 +122,7 @@ The offline agent searches a small set of TypeScript business-rule edits. Its me
 | `node benchmarks/transfer.mjs` | Run the separate seeded transfer experiment |
 
 The server listens on loopback. The default issue provider stores incidents locally. The optional local model proposes edits. The host controls validation, staging, and deployment. [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Provider guide](packages/repair/README.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+## Try EDR with an existing GitHub repository
+
+Start with a synthetic issue and let Copilot triage it. Keep the repository's own tests, approvals, and release steps. The guide covers manual releases, GitHub Actions, and external pipelines. This repo provides the local demo and a sample adoption profile. [Human getting-started guide](docs/github-getting-started.md) · [GitHub reference architecture](docs/github-reference-architecture.md)

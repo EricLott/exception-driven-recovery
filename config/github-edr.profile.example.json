@@ -1,0 +1,26 @@
+{
+  "profileVersion": 1,
+  "mode": "observe",
+  "service": "accounts-demo",
+  "repository": "example-owner/legacy-accounts",
+  "environment": "disposable-staging",
+  "owner": "example-owner/accounts-maintainers",
+  "releaseEvidence": {
+    "source": "maintainer-verified release record",
+    "requiresSourceCommit": true
+  },
+  "repair": {
+    "allowedPaths": ["sample/application/business/owner.ts"],
+    "requiredCheckIds": ["reproduce-owner-failure", "owner-regression", "existing-suite", "build"]
+  },
+  "delivery": {
+    "mode": "manual",
+    "runbookRef": "example://accounts/staging-release",
+    "requiresHealthEvidence": true,
+    "requiresRollbackOwner": true
+  },
+  "session": {
+    "deadlineSeconds": 120,
+    "allowedReplayOperations": []
+  }
+}
